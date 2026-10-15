@@ -1,0 +1,4 @@
+# OpenMC binary outputs (statepoints, summaries, depletion results): large and regenerable
+*.h5
+__pycache__/
+.DS_Store

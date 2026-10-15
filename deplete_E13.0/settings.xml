@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<settings>
+  <run_mode>eigenvalue</run_mode>
+  <particles>10000</particles>
+  <batches>150</batches>
+  <inactive>50</inactive>
+  <source type="independent" strength="1.0" particle="neutron">
+    <space type="box">
+      <parameters>-53.550000000000004 -53.550000000000004 -60.0 53.550000000000004 53.550000000000004 60.0</parameters>
+    </space>
+    <constraints>
+      <fissionable>true</fissionable>
+    </constraints>
+  </source>
+  <entropy_mesh>1</entropy_mesh>
+  <mesh id="1">
+    <dimension>10 10 10</dimension>
+    <lower_left>-53.550000000000004 -53.550000000000004 -60.0</lower_left>
+    <upper_right>53.550000000000004 53.550000000000004 60.0</upper_right>
+  </mesh>
+  <temperature_method>interpolation</temperature_method>
+</settings>

@@ -1,0 +1,211 @@
+"""
+NUCE 403 final project, OpenMC model v2: HALEU micro-PWR.
+
+  Fuel: UO2 (enrichment is a CLI argument)   Clad: Zircaloy-4
+  Coolant/moderator: light water             Reflector: water (radial + axial)
+  Controls: B4C rods (90% B-10) in the 25 guide tubes of each 17x17 assembly
+  Core: 21 assemblies (5x5 minus corners), active height 120 cm
+
+Usage:
+  python openmc_microPWR.py --state CZP --rods ACO --enr 19.75
+    --state  CZP  : fuel 293.6 K, water 293.6 K, 0.998 g/cc
+             HFP  : fuel 900 K,   water 565 K,   0.72 g/cc
+             FUEL : fuel 900 K,   water cold     (isolates fuel Doppler)
+             MOD  : fuel cold,    water hot      (isolates moderator T + density)
+    --rods   ACO | ACI
+    --enr    wt% U-235 (< 19.75)
+  Writes keff.json in the run directory.
+
+v2 changes: enrichment is an argument; U-234 set explicitly (0.0089 x U-235 wt%)
+instead of add_element's low-enrichment default; FUEL/MOD states for decomposed
+coefficients; higher-resolution core + assembly plots; build_model() for depletion.
+"""
+import argparse
+import json
+import numpy as np
+import openmc
+
+H_ACT = 120.0
+T_AX = 20.0
+R_OUT = 80.0
+PITCH = 1.26
+N = 17
+A_PITCH = N * PITCH
+N_ASM = 21
+R_FUEL = 0.4096
+
+GT_POS = {(2, 5), (2, 8), (2, 11), (3, 3), (3, 13), (5, 2), (5, 5), (5, 8), (5, 11),
+          (5, 14), (8, 2), (8, 5), (8, 8), (8, 11), (8, 14), (11, 2), (11, 5), (11, 8),
+          (11, 11), (11, 14), (13, 3), (13, 13), (14, 5), (14, 8), (14, 11)}
+N_FUEL_PINS = N * N - len(GT_POS)
+
+STATES = {  # (T_fuel K, T_water K, rho_water g/cc)
+    "CZP": (293.6, 293.6, 0.998),
+    "HFP": (900.0, 565.0, 0.72),
+    "FUEL": (900.0, 293.6, 0.998),
+    "MOD": (293.6, 565.0, 0.72),
+}
+
+
+def make_fuel(enr, T):
+    w235 = enr / 100.0
+    w234 = 0.0089 * w235
+    w238 = 1.0 - w235 - w234
+    M_U = 1.0 / (w234 / 234.041 + w235 / 235.044 + w238 / 238.051)
+    fU = M_U / (M_U + 2 * 15.999)
+    fuel = openmc.Material(name="UO2")
+    fuel.add_nuclide("U234", w234 * fU, "wo")
+    fuel.add_nuclide("U235", w235 * fU, "wo")
+    fuel.add_nuclide("U238", w238 * fU, "wo")
+    fuel.add_element("O", 1.0 - fU, "wo")
+    fuel.set_density("g/cm3", 10.4)
+    fuel.temperature = T
+    fuel.volume = np.pi * R_FUEL ** 2 * H_ACT * N_FUEL_PINS * N_ASM  # needed for depletion
+    return fuel
+
+
+def build_model(state="CZP", rods="ACO", enr=19.75, particles=20000, inactive=50, batches=250):
+    T_fuel, T_mod, rho_w = STATES[state]
+
+    fuel = make_fuel(enr, T_fuel)
+
+    gap = openmc.Material(name="He gap")
+    gap.add_element("He", 1.0)
+    gap.set_density("g/cm3", 0.001)
+    gap.temperature = T_fuel
+
+    clad = openmc.Material(name="Zircaloy-4")
+    clad.add_element("Zr", 0.9823, "wo")
+    clad.add_element("Sn", 0.0145, "wo")
+    clad.add_element("Fe", 0.0021, "wo")
+    clad.add_element("Cr", 0.0011, "wo")
+    clad.set_density("g/cm3", 6.56)
+    clad.temperature = T_mod
+
+    water = openmc.Material(name="H2O")
+    water.add_element("H", 2.0)
+    water.add_element("O", 1.0)
+    water.set_density("g/cm3", rho_w)
+    water.add_s_alpha_beta("c_H_in_H2O")
+    water.temperature = T_mod
+
+    b4c = openmc.Material(name="B4C")
+    b4c.add_element("B", 4.0, enrichment=90.0, enrichment_target="B10", enrichment_type="ao")
+    b4c.add_element("C", 1.0)
+    b4c.set_density("g/cm3", 2.52)
+    b4c.temperature = T_mod
+
+    materials = openmc.Materials([fuel, gap, clad, water, b4c])
+
+    fuel_or = openmc.ZCylinder(r=R_FUEL)
+    clad_ir = openmc.ZCylinder(r=0.4180)
+    clad_or = openmc.ZCylinder(r=0.4750)
+    fuel_pin = openmc.Universe(name="fuel pin", cells=[
+        openmc.Cell(fill=fuel, region=-fuel_or),
+        openmc.Cell(fill=gap, region=+fuel_or & -clad_ir),
+        openmc.Cell(fill=clad, region=+clad_ir & -clad_or),
+        openmc.Cell(fill=water, region=+clad_or),
+    ])
+
+    rod_or = openmc.ZCylinder(r=0.433)
+    gt_ir = openmc.ZCylinder(r=0.561)
+    gt_or = openmc.ZCylinder(r=0.602)
+    guide_tube = openmc.Universe(name="guide tube", cells=[
+        openmc.Cell(fill=b4c if rods == "ACI" else water, region=-rod_or),
+        openmc.Cell(fill=water, region=+rod_or & -gt_ir),
+        openmc.Cell(fill=clad, region=+gt_ir & -gt_or),
+        openmc.Cell(fill=water, region=+gt_or),
+    ])
+
+    water_u = openmc.Universe(name="water", cells=[openmc.Cell(fill=water)])
+
+    asm = openmc.RectLattice(name="17x17 assembly")
+    asm.pitch = (PITCH, PITCH)
+    asm.lower_left = (-A_PITCH / 2, -A_PITCH / 2)
+    asm.universes = [[guide_tube if (i, j) in GT_POS else fuel_pin for j in range(N)]
+                     for i in range(N)]
+    asm.outer = water_u
+    asm_u = openmc.Universe(name="assembly", cells=[openmc.Cell(fill=asm)])
+
+    layout = [[0, 1, 1, 1, 0],
+              [1, 1, 1, 1, 1],
+              [1, 1, 1, 1, 1],
+              [1, 1, 1, 1, 1],
+              [0, 1, 1, 1, 0]]
+    core = openmc.RectLattice(name="core")
+    core.pitch = (A_PITCH, A_PITCH)
+    core.lower_left = (-2.5 * A_PITCH, -2.5 * A_PITCH)
+    core.universes = [[asm_u if v else water_u for v in row] for row in layout]
+    core.outer = water_u
+
+    outer = openmc.ZCylinder(r=R_OUT, boundary_type="vacuum")
+    z_act_lo = openmc.ZPlane(z0=-H_ACT / 2)
+    z_act_hi = openmc.ZPlane(z0=H_ACT / 2)
+    z_lo = openmc.ZPlane(z0=-H_ACT / 2 - T_AX, boundary_type="vacuum")
+    z_hi = openmc.ZPlane(z0=H_ACT / 2 + T_AX, boundary_type="vacuum")
+    geometry = openmc.Geometry([
+        openmc.Cell(name="core", fill=core, region=-outer & +z_act_lo & -z_act_hi),
+        openmc.Cell(name="bottom reflector", fill=water, region=-outer & +z_lo & -z_act_lo),
+        openmc.Cell(name="top reflector", fill=water, region=-outer & +z_act_hi & -z_hi),
+    ])
+
+    settings = openmc.Settings()
+    settings.run_mode = "eigenvalue"
+    settings.particles = particles
+    settings.inactive = inactive
+    settings.batches = batches
+    settings.temperature = {"method": "interpolation"}
+    half = 2.5 * A_PITCH
+    settings.source = openmc.IndependentSource(
+        space=openmc.stats.Box([-half, -half, -H_ACT / 2], [half, half, H_ACT / 2]),
+        constraints={"fissionable": True})
+    ent = openmc.RegularMesh()
+    ent.lower_left = (-half, -half, -H_ACT / 2)
+    ent.upper_right = (half, half, H_ACT / 2)
+    ent.dimension = (10, 10, 10)
+    settings.entropy_mesh = ent
+
+    tallies = openmc.Tallies()
+    asm_mesh = openmc.RegularMesh()
+    asm_mesh.lower_left = (-half, -half, -H_ACT / 2)
+    asm_mesh.upper_right = (half, half, H_ACT / 2)
+    asm_mesh.dimension = (5, 5, 1)
+    t_pow = openmc.Tally(name="assembly power")
+    t_pow.filters = [openmc.MeshFilter(asm_mesh)]
+    t_pow.scores = ["kappa-fission"]
+    tallies.append(t_pow)
+    t_spec = openmc.Tally(name="fuel flux spectrum")
+    t_spec.filters = [openmc.MaterialFilter([fuel]),
+                      openmc.EnergyFilter(np.logspace(-5, np.log10(2e7), 301))]
+    t_spec.scores = ["flux"]
+    tallies.append(t_spec)
+
+    return openmc.Model(geometry, materials, settings, tallies)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--state", default="CZP", choices=list(STATES))
+    ap.add_argument("--rods", default="ACO", choices=["ACO", "ACI"])
+    ap.add_argument("--enr", type=float, default=19.75)
+    ap.add_argument("--particles", type=int, default=20000)
+    ap.add_argument("--no-plot", action="store_true")
+    a = ap.parse_args()
+    assert a.enr < 19.75 + 1e-9, "enrichment must be below 19.75 wt%"
+
+    model = build_model(a.state, a.rods, a.enr, particles=a.particles)
+    if not a.no_plot:
+        ru = model.geometry.root_universe
+        ru.plot(origin=(0, 0, 0), width=(2 * R_OUT, 2 * R_OUT), pixels=(4000, 4000),
+                color_by="material").figure.savefig("core_xy.png", dpi=300)
+        ru.plot(origin=(0, 0, 0), width=(A_PITCH, A_PITCH), pixels=(1500, 1500),
+                color_by="material").figure.savefig("assembly_xy.png", dpi=300)
+        ru.plot(basis="xz", origin=(0, 0, 0), width=(2 * R_OUT, H_ACT + 2 * T_AX),
+                pixels=(2000, 2000), color_by="material").figure.savefig("core_xz.png", dpi=300)
+    sp = model.run()
+    with openmc.StatePoint(sp) as s:
+        out = {"state": a.state, "rods": a.rods, "enr": a.enr,
+               "k": s.keff.n, "sigma": s.keff.s}
+    with open("keff.json", "w") as f:
+        json.dump(out, f, indent=2)
+    print(out)

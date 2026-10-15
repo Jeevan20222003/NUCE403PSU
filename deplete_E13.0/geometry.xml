@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<geometry>
+  <cell id="1" material="1" region="-1" universe="1"/>
+  <cell id="2" material="2" region="1 -2" universe="1"/>
+  <cell id="3" material="3" region="2 -3" universe="1"/>
+  <cell id="4" material="4" region="3" universe="1"/>
+  <cell id="5" material="4" region="-4" universe="2"/>
+  <cell id="6" material="4" region="4 -5" universe="2"/>
+  <cell id="7" material="3" region="5 -6" universe="2"/>
+  <cell id="8" material="4" region="6" universe="2"/>
+  <cell id="9" material="4" universe="3"/>
+  <cell id="10" fill="4" universe="5"/>
+  <cell id="11" name="core" fill="6" region="-7 8 -9" universe="7"/>
+  <cell id="12" name="bottom reflector" material="4" region="-7 10 -8" universe="7"/>
+  <cell id="13" name="top reflector" material="4" region="-7 9 -11" universe="7"/>
+  <lattice id="4" name="17x17 assembly">
+    <pitch>1.26 1.26</pitch>
+    <outer>3</outer>
+    <dimension>17 17</dimension>
+    <lower_left>-10.71 -10.71</lower_left>
+    <universes>
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 2 1 1 2 1 1 2 1 1 1 1 1 
+1 1 1 2 1 1 1 1 1 1 1 1 1 2 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 2 1 1 2 1 1 2 1 1 2 1 1 2 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 2 1 1 1 1 1 1 1 1 1 2 1 1 1 
+1 1 1 1 1 2 1 1 2 1 1 2 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
+1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 </universes>
+  </lattice>
+  <lattice id="6" name="core">
+    <pitch>21.42 21.42</pitch>
+    <outer>3</outer>
+    <dimension>5 5</dimension>
+    <lower_left>-53.550000000000004 -53.550000000000004</lower_left>
+    <universes>
+3 5 5 5 3 
+5 5 5 5 5 
+5 5 5 5 5 
+5 5 5 5 5 
+3 5 5 5 3 </universes>
+  </lattice>
+  <surface id="1" type="z-cylinder" coeffs="0.0 0.0 0.4096"/>
+  <surface id="2" type="z-cylinder" coeffs="0.0 0.0 0.418"/>
+  <surface id="3" type="z-cylinder" coeffs="0.0 0.0 0.475"/>
+  <surface id="4" type="z-cylinder" coeffs="0.0 0.0 0.433"/>
+  <surface id="5" type="z-cylinder" coeffs="0.0 0.0 0.561"/>
+  <surface id="6" type="z-cylinder" coeffs="0.0 0.0 0.602"/>
+  <surface id="7" type="z-cylinder" boundary="vacuum" coeffs="0.0 0.0 80.0"/>
+  <surface id="8" type="z-plane" coeffs="-60.0"/>
+  <surface id="9" type="z-plane" coeffs="60.0"/>
+  <surface id="10" type="z-plane" boundary="vacuum" coeffs="-80.0"/>
+  <surface id="11" type="z-plane" boundary="vacuum" coeffs="80.0"/>
+</geometry>
