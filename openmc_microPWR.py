@@ -9,8 +9,8 @@ NUCE 403 final project, OpenMC model v2: HALEU micro-PWR.
 Usage:
   python openmc_microPWR.py --state CZP --rods ACO --enr 19.75
     --state  CZP  : fuel 293.6 K, water 293.6 K, 0.998 g/cc
-             HFP  : fuel 900 K,   water 565 K,   0.72 g/cc
-             FUEL : fuel 900 K,   water cold     (isolates fuel Doppler)
+             HFP  : fuel 650 K,   water 565 K,   0.7427 g/cc
+             FUEL : fuel 650 K,   water cold     (isolates fuel Doppler)
              MOD  : fuel cold,    water hot      (isolates moderator T + density)
     --rods   ACO | ACI
     --enr    wt% U-235 (< 19.75)
@@ -39,11 +39,14 @@ GT_POS = {(2, 5), (2, 8), (2, 11), (3, 3), (3, 13), (5, 2), (5, 5), (5, 8), (5, 
           (11, 11), (11, 14), (13, 3), (13, 13), (14, 5), (14, 8), (14, 11)}
 N_FUEL_PINS = N * N - len(GT_POS)
 
+# HFP fuel 650 K: average fuel temperature at this core's 30 W/cm (estimated 629-664 K core
+# average, 640-689 K power-weighted); the earlier 900 K is a ~170 W/cm commercial-PWR value.
+# HFP water 0.7427 g/cc: IAPWS-IF97 density at 565 K and 15.5 MPa (0.72 g/cc would be 576 K).
 STATES = {  # (T_fuel K, T_water K, rho_water g/cc)
     "CZP": (293.6, 293.6, 0.998),
-    "HFP": (900.0, 565.0, 0.72),
-    "FUEL": (900.0, 293.6, 0.998),
-    "MOD": (293.6, 565.0, 0.72),
+    "HFP": (650.0, 565.0, 0.7427),
+    "FUEL": (650.0, 293.6, 0.998),
+    "MOD": (293.6, 565.0, 0.7427),
 }
 
 
