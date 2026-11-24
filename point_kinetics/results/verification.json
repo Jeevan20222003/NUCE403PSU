@@ -1,0 +1,135 @@
+[
+  {
+    "check": "IF97 density, 300 K 3 MPa",
+    "error": -3.1263333485744556e-10,
+    "tolerance": 1e-08,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IF97 cp, 300 K 3 MPa",
+    "error": 9.747843573587215e-10,
+    "tolerance": 1e-08,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IF97 density, 300 K 80 MPa",
+    "error": 2.2271348431648684e-11,
+    "tolerance": 1e-08,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IF97 cp, 300 K 80 MPa",
+    "error": -8.819524794534106e-11,
+    "tolerance": 1e-08,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IF97 density, 500 K 3 MPa",
+    "error": 2.8096211618213283e-09,
+    "tolerance": 1e-08,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IF97 cp, 500 K 3 MPa",
+    "error": 4.534571701605512e-10,
+    "tolerance": 1e-08,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IF97 saturation temperature at 10 MPa",
+    "error": -1.4717898011440411e-09,
+    "tolerance": 1e-05,
+    "pass": true,
+    "detail": "K"
+  },
+  {
+    "check": "water density at 565 K, 15.5 MPa vs model state 0.7427",
+    "error": -9.142940756712292e-06,
+    "tolerance": 0.0001,
+    "pass": true,
+    "detail": "g/cm3"
+  },
+  {
+    "check": "decay-heat groups vs Way-Wigner, 1 s - 1e7 s (max rel.)",
+    "error": 0.00227125746019885,
+    "tolerance": 0.02,
+    "pass": true,
+    "detail": "(14 groups, 7.96% of power at steady state)"
+  },
+  {
+    "check": "steady state, 1 h: max |P_heat/P0 - 1|",
+    "error": 1.199040866595169e-13,
+    "tolerance": 1e-06,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "steady state, 1 h: max temperature drift",
+    "error": 4.888534022029489e-12,
+    "tolerance": 1e-05,
+    "pass": true,
+    "detail": "K"
+  },
+  {
+    "check": "kinetics vs matrix exponential, +0.3 $ (max rel.)",
+    "error": 1.4057643937803732e-11,
+    "tolerance": 1e-06,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "asymptotic period vs inhour root, +0.3 $",
+    "error": 3.104914192419983e-08,
+    "tolerance": 0.002,
+    "pass": true,
+    "detail": "(period 13.52 s)"
+  },
+  {
+    "check": "prompt jump at 10 ms vs beta/(beta - rho), +0.3 $",
+    "error": -0.004023186935281586,
+    "tolerance": 0.01,
+    "pass": true,
+    "detail": "(P/P0 1.4228 vs 1.4286)"
+  },
+  {
+    "check": "kinetics vs matrix exponential, -1.0 $ (max rel.)",
+    "error": 2.433031554005538e-11,
+    "tolerance": 1e-06,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "prompt jump at 10 ms vs beta/(beta - rho), -1.0 $",
+    "error": -0.0020141108059306134,
+    "tolerance": 0.01,
+    "pass": true,
+    "detail": "(P/P0 0.4990 vs 0.5000)"
+  },
+  {
+    "check": "kinetics vs matrix exponential, +0.8 $ (max rel.)",
+    "error": 4.848088597242395e-11,
+    "tolerance": 1e-06,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "asymptotic period vs inhour root, +0.8 $",
+    "error": 3.311285778906381e-07,
+    "tolerance": 0.002,
+    "pass": true,
+    "detail": "(period 0.74 s)"
+  },
+  {
+    "check": "energy balance, ULOHS 2 t, 600 s (rel.)",
+    "error": -4.680843788275406e-15,
+    "tolerance": 1e-05,
+    "pass": true,
+    "detail": "(0.484 GJ stored)"
+  }
+]

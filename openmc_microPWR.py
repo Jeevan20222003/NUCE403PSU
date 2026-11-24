@@ -13,6 +13,8 @@ Usage:
              FUEL : fuel 650 K,   water cold     (isolates fuel Doppler)
              MOD  : fuel cold,    water hot      (isolates moderator T + density)
     --rods   ACO | ACI
+    --depth  rod insertion from the top of the core in cm, all rods together (overrides --rods)
+    --hold   guide-tube groups (GT_GROUPS) held fully inserted; --depth then moves only the rest
     --enr    wt% U-235 (< 19.75)
   Writes keff.json in the run directory.
 
@@ -38,6 +40,18 @@ GT_POS = {(2, 5), (2, 8), (2, 11), (3, 3), (3, 13), (5, 2), (5, 5), (5, 8), (5, 
           (5, 14), (8, 2), (8, 5), (8, 8), (8, 11), (8, 14), (11, 2), (11, 5), (11, 8),
           (11, 11), (11, 14), (13, 3), (13, 13), (14, 5), (14, 8), (14, 11)}
 N_FUEL_PINS = N * N - len(GT_POS)
+
+# Guide tubes grouped by the assembly's 8-fold symmetry (row, column offsets from the centre tube),
+# used to assign rods to the holding bank. Each group keeps the assembly symmetric.
+GT_GROUPS = {
+    "center": {(8, 8)},
+    "diag3": {(5, 5), (5, 11), (11, 5), (11, 11)},
+    "axis3": {(5, 8), (8, 5), (8, 11), (11, 8)},
+    "axis6": {(2, 8), (8, 2), (8, 14), (14, 8)},
+    "diag5": {(3, 3), (3, 13), (13, 3), (13, 13)},
+    "off63": {(2, 5), (2, 11), (5, 2), (11, 2), (5, 14), (11, 14), (14, 5), (14, 11)},
+}
+assert set().union(*GT_GROUPS.values()) == GT_POS
 
 # HFP fuel 650 K: average fuel temperature at this core's 30 W/cm (estimated 629-664 K core
 # average, 640-689 K power-weighted); the earlier 900 K is a ~170 W/cm commercial-PWR value.
@@ -67,7 +81,15 @@ def make_fuel(enr, T):
     return fuel
 
 
-def build_model(state="CZP", rods="ACO", enr=19.75, particles=20000, inactive=50, batches=250):
+def build_model(state="CZP", rods="ACO", enr=19.75, particles=20000, inactive=50, batches=250,
+                depth=None, hold=None):
+    """depth: rod insertion in cm from the top of the active core (0 = all out, H_ACT = all in).
+    If depth is None, `rods` (ACO/ACI) sets full in/out.
+    hold: GT_GROUPS names forming a holding bank that is fully inserted; the other guide tubes form
+    the regulating bank that `depth` (or `rods`) controls. hold=None: all rods move as one bank."""
+    if depth is not None and not 0.0 <= depth <= H_ACT:
+        raise ValueError(f"depth must be between 0 and {H_ACT} cm")
+    hold_pos = set().union(*(GT_GROUPS[g] for g in hold)) if hold else set()
     T_fuel, T_mod, rho_w = STATES[state]
 
     fuel = make_fuel(enr, T_fuel)
@@ -113,20 +135,37 @@ def build_model(state="CZP", rods="ACO", enr=19.75, particles=20000, inactive=50
     rod_or = openmc.ZCylinder(r=0.433)
     gt_ir = openmc.ZCylinder(r=0.561)
     gt_or = openmc.ZCylinder(r=0.602)
-    guide_tube = openmc.Universe(name="guide tube", cells=[
-        openmc.Cell(fill=b4c if rods == "ACI" else water, region=-rod_or),
+    if depth is None:
+        rod_cells = [openmc.Cell(fill=b4c if rods == "ACI" else water, region=-rod_or)]
+    else:
+        # B4C above the rod tip, water below it (rods enter from the top of the core)
+        rod_tip = openmc.ZPlane(z0=H_ACT / 2 - depth)
+        rod_cells = [openmc.Cell(fill=b4c, region=-rod_or & +rod_tip),
+                     openmc.Cell(fill=water, region=-rod_or & -rod_tip)]
+    guide_tube = openmc.Universe(name="guide tube", cells=rod_cells + [
         openmc.Cell(fill=water, region=+rod_or & -gt_ir),
         openmc.Cell(fill=clad, region=+gt_ir & -gt_or),
         openmc.Cell(fill=water, region=+gt_or),
     ])
+    if hold_pos:
+        guide_tube_hold = openmc.Universe(name="guide tube, holding bank", cells=[
+            openmc.Cell(fill=b4c, region=-rod_or),
+            openmc.Cell(fill=water, region=+rod_or & -gt_ir),
+            openmc.Cell(fill=clad, region=+gt_ir & -gt_or),
+            openmc.Cell(fill=water, region=+gt_or),
+        ])
 
     water_u = openmc.Universe(name="water", cells=[openmc.Cell(fill=water)])
+
+    def lattice_universe(i, j):
+        if (i, j) in hold_pos:
+            return guide_tube_hold
+        return guide_tube if (i, j) in GT_POS else fuel_pin
 
     asm = openmc.RectLattice(name="17x17 assembly")
     asm.pitch = (PITCH, PITCH)
     asm.lower_left = (-A_PITCH / 2, -A_PITCH / 2)
-    asm.universes = [[guide_tube if (i, j) in GT_POS else fuel_pin for j in range(N)]
-                     for i in range(N)]
+    asm.universes = [[lattice_universe(i, j) for j in range(N)] for i in range(N)]
     asm.outer = water_u
     asm_u = openmc.Universe(name="assembly", cells=[openmc.Cell(fill=asm)])
 
@@ -192,11 +231,16 @@ if __name__ == "__main__":
     ap.add_argument("--rods", default="ACO", choices=["ACO", "ACI"])
     ap.add_argument("--enr", type=float, default=19.75)
     ap.add_argument("--particles", type=int, default=20000)
+    ap.add_argument("--depth", type=float, default=None,
+                    help="rod insertion from the top of the core, cm (overrides --rods)")
+    ap.add_argument("--hold", default=None,
+                    help="comma-separated GT_GROUPS fully inserted as a holding bank, e.g. off63,diag3")
     ap.add_argument("--no-plot", action="store_true")
     a = ap.parse_args()
     assert a.enr < 19.75 + 1e-9, "enrichment must be below 19.75 wt%"
+    hold = a.hold.split(",") if a.hold else None
 
-    model = build_model(a.state, a.rods, a.enr, particles=a.particles)
+    model = build_model(a.state, a.rods, a.enr, particles=a.particles, depth=a.depth, hold=hold)
     if not a.no_plot:
         ru = model.geometry.root_universe
         ru.plot(origin=(0, 0, 0), width=(2 * R_OUT, 2 * R_OUT), pixels=(4000, 4000),
@@ -207,8 +251,8 @@ if __name__ == "__main__":
                 pixels=(2000, 2000), color_by="material").figure.savefig("core_xz.png", dpi=300)
     sp = model.run()
     with openmc.StatePoint(sp) as s:
-        out = {"state": a.state, "rods": a.rods, "enr": a.enr,
-               "k": s.keff.n, "sigma": s.keff.s}
+        out = {"state": a.state, "rods": a.rods if a.depth is None else f"depth {a.depth} cm",
+               "hold": a.hold, "enr": a.enr, "k": s.keff.n, "sigma": s.keff.s}
     with open("keff.json", "w") as f:
         json.dump(out, f, indent=2)
     print(out)

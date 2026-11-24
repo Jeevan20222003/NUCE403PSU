@@ -1,0 +1,67 @@
+{
+  "_about": "Inputs for pk_solver.py. kinetics and feedback come from OpenMC 0.15.3 / ENDF/B-VIII.0 runs at the HFP two-bank critical state (13.00 wt%, BOL, xenon-free; holding bank off63+diag3+axis3, regulating bank at 50.62 cm). plant values are PLACEHOLDERS until the group fixes them.",
+  "kinetics": {
+    "source": "IFP tallies, 20,000 particles x 250 batches (openmc-work/two_bank/summary.json)",
+    "Lambda_s": 1.2149445202306193e-05,
+    "Lambda_sigma_s": 6.957476653025109e-08,
+    "beta_i": [
+      0.00022661720710972187,
+      0.0011860017285793064,
+      0.0011580100938601704,
+      0.00284939503558772,
+      0.0011215826240201972,
+      0.0005157362835238172
+    ],
+    "beta_i_sigma": [
+      2.807164185687304e-05,
+      7.007949227243797e-05,
+      6.674897504764341e-05,
+      0.00010820165734522014,
+      6.39434226960446e-05,
+      4.347814530533556e-05
+    ],
+    "lambda_i_per_s": [
+      0.013336,
+      0.032739,
+      0.12078,
+      0.30278,
+      0.84949,
+      2.853
+    ],
+    "lambda_source": "U-235 delayed-neutron decay constants, ENDF/B-VIII.0 (U-238 values differ by <7%)"
+  },
+  "feedback": {
+    "source": "100,000 particles x 450 batches, one temperature changed at a time (openmc-work/coefficients)",
+    "T_fuel_ref_K": 650.0,
+    "T_cool_ref_K": 565.0,
+    "rho_water_ref_gcc": 0.7427,
+    "fuel_A_pcm_per_sqrtK": -108.7709096259219,
+    "fuel_A_sigma": 5.4750028018015655,
+    "fuel_valid_K": [
+      550.0,
+      750.0
+    ],
+    "cool_g1_pcm_per_gcc": 48006.112948787486,
+    "cool_g2_pcm_per_gcc2": -49659.16161518751,
+    "cool_valid_K": [
+      555.0,
+      605.0
+    ],
+    "alpha_fuel_linear_pcm_per_K": -2.1440291439299153,
+    "alpha_cool_linear_pcm_per_K": -91.83730614972573
+  },
+  "plant": {
+    "PLACEHOLDER": "group decisions: inlet/outlet temperature, primary inventory, decay-heat model",
+    "P0_W": 20000000.0,
+    "pressure_MPa": 15.5,
+    "T_in_K": 545.0,
+    "T_out_K": 585.0,
+    "primary_inventory_kg": 10000.0,
+    "fuel_mass_kg": 3646.8,
+    "fuel_mass_note": "UO2 10.4 g/cm3, r 0.4096 cm, 120 cm, 21 x 264 pins",
+    "T_fuel_avg_K": 650.0,
+    "core_flow_area_cm2": 5108.0,
+    "core_flow_area_note": "21 assemblies x (17^2 x 1.26^2 - 264 pi 0.475^2 - 25 pi 0.602^2)",
+    "core_height_cm": 120.0
+  }
+}
