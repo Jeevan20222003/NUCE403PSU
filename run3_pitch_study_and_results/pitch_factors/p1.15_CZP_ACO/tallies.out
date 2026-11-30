@@ -1,0 +1,3318 @@
+ ====================>     TALLY 1: ASSEMBLY POWER     <====================
+
+ Mesh Index (1, 1, 1)
+   Total Material
+     Kappa-Fission Rate                   0 +/- 0
+ Mesh Index (2, 1, 1)
+   Total Material
+     Kappa-Fission Rate                   3.5472e+06 +/- 16884.7
+ Mesh Index (3, 1, 1)
+   Total Material
+     Kappa-Fission Rate                   4.36791e+06 +/- 19962.4
+ Mesh Index (4, 1, 1)
+   Total Material
+     Kappa-Fission Rate                   3.59103e+06 +/- 19400.8
+ Mesh Index (5, 1, 1)
+   Total Material
+     Kappa-Fission Rate                   0 +/- 0
+ Mesh Index (1, 2, 1)
+   Total Material
+     Kappa-Fission Rate                   3.58517e+06 +/- 15886.1
+ Mesh Index (2, 2, 1)
+   Total Material
+     Kappa-Fission Rate                   6.47698e+06 +/- 22557.5
+ Mesh Index (3, 2, 1)
+   Total Material
+     Kappa-Fission Rate                   7.82421e+06 +/- 25356.5
+ Mesh Index (4, 2, 1)
+   Total Material
+     Kappa-Fission Rate                   6.4999e+06 +/- 21117.1
+ Mesh Index (5, 2, 1)
+   Total Material
+     Kappa-Fission Rate                   3.67925e+06 +/- 20231.1
+ Mesh Index (1, 3, 1)
+   Total Material
+     Kappa-Fission Rate                   4.40521e+06 +/- 20084.6
+ Mesh Index (2, 3, 1)
+   Total Material
+     Kappa-Fission Rate                   7.81217e+06 +/- 26088.7
+ Mesh Index (3, 3, 1)
+   Total Material
+     Kappa-Fission Rate                   9.31099e+06 +/- 29037.8
+ Mesh Index (4, 3, 1)
+   Total Material
+     Kappa-Fission Rate                   7.93542e+06 +/- 24978.2
+ Mesh Index (5, 3, 1)
+   Total Material
+     Kappa-Fission Rate                   4.52752e+06 +/- 21454
+ Mesh Index (1, 4, 1)
+   Total Material
+     Kappa-Fission Rate                   3.55265e+06 +/- 20222.9
+ Mesh Index (2, 4, 1)
+   Total Material
+     Kappa-Fission Rate                   6.39702e+06 +/- 22475.6
+ Mesh Index (3, 4, 1)
+   Total Material
+     Kappa-Fission Rate                   7.86573e+06 +/- 22733.1
+ Mesh Index (4, 4, 1)
+   Total Material
+     Kappa-Fission Rate                   6.58739e+06 +/- 23648.7
+ Mesh Index (5, 4, 1)
+   Total Material
+     Kappa-Fission Rate                   3.66536e+06 +/- 16843.3
+ Mesh Index (1, 5, 1)
+   Total Material
+     Kappa-Fission Rate                   0 +/- 0
+ Mesh Index (2, 5, 1)
+   Total Material
+     Kappa-Fission Rate                   3.55028e+06 +/- 20193.8
+ Mesh Index (3, 5, 1)
+   Total Material
+     Kappa-Fission Rate                   4.40952e+06 +/- 19124.7
+ Mesh Index (4, 5, 1)
+   Total Material
+     Kappa-Fission Rate                   3.63067e+06 +/- 16503.9
+ Mesh Index (5, 5, 1)
+   Total Material
+     Kappa-Fission Rate                   0 +/- 0
+ ==================>     TALLY 2: FUEL FLUX SPECTRUM     <==================
+
+ Material 1
+   Incoming Energy [1e-05, 1.0990145276672787e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [1.0990145276672787e-05, 1.2078329320237293e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [1.2078329320237293e-05, 1.3274259392890431e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [1.3274259392890431e-05, 1.4588603916810415e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [1.4588603916810415e-05, 1.6033087642958375e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [1.6033087642958375e-05, 1.7620596242973984e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [1.7620596242973984e-05, 1.9365291257187878e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [1.9365291257187878e-05, 2.1282736424157573e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [2.1282736424157573e-05, 2.3390036518662722e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [2.3390036518662722e-05, 2.570598993667851e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [2.570598993667851e-05, 2.8251256388478496e-05)
+     Total Material
+       Flux                                 2.15377e-09 +/- 2.15377e-09
+   Incoming Energy [2.8251256388478496e-05, 3.1048541195790885e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [3.1048541195790885e-05, 3.412279783705016e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [3.412279783705016e-05, 3.750145054757165e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [3.750145054757165e-05, 4.121463896037726e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [4.121463896037726e-05, 4.529548697001644e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [4.529548697001644e-05, 4.978039821781189e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [4.978039821781189e-05, 5.4709380834437574e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [5.4709380834437574e-05, 6.0126404336728683e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [6.0126404336728683e-05, 6.607979186246155e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [6.607979186246155e-05, 7.262265124207526e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [7.262265124207526e-05, 7.981334875275487e-05)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [7.981334875275487e-05, 8.77160297810525e-05)
+     Total Material
+       Flux                                 6.78261e-09 +/- 4.81217e-09
+   Incoming Energy [8.77160297810525e-05, 9.640119103867236e-05)
+     Total Material
+       Flux                                 7.56279e-09 +/- 5.35029e-09
+   Incoming Energy [9.640119103867236e-05, 0.0001059463094359295)
+     Total Material
+       Flux                                 0 +/- 0
+   Incoming Energy [0.0001059463094359295, 0.00011643653322281929)
+     Total Material
+       Flux                                 2.40725e-08 +/- 1.69933e-08
+   Incoming Energy [0.00011643653322281929, 0.00012796544156309215)
+     Total Material
+       Flux                                 4.48459e-08 +/- 2.2772e-08
+   Incoming Energy [0.00012796544156309215, 0.00014063587931719632)
+     Total Material
+       Flux                                 5.67495e-09 +/- 4.06391e-09
+   Incoming Energy [0.00014063587931719632, 0.00015456087448086075)
+     Total Material
+       Flux                                 6.17122e-08 +/- 4.45914e-08
+   Incoming Energy [0.00015456087448086075, 0.00016986464646342474)
+     Total Material
+       Flux                                 8.17356e-08 +/- 4.81989e-08
+   Incoming Energy [0.00016986464646342474, 0.0001866837142003698)
+     Total Material
+       Flux                                 7.6475e-08 +/- 5.03961e-08
+   Incoming Energy [0.0001866837142003698, 0.00020516811398509248)
+     Total Material
+       Flux                                 8.15896e-08 +/- 3.78455e-08
+   Incoming Energy [0.00020516811398509248, 0.0002254827378837128)
+     Total Material
+       Flux                                 1.27819e-07 +/- 4.78222e-08
+   Incoming Energy [0.0002254827378837128, 0.0002478088046723932)
+     Total Material
+       Flux                                 1.98107e-07 +/- 8.45101e-08
+   Incoming Energy [0.0002478088046723932, 0.00027234547641882286)
+     Total Material
+       Flux                                 5.83239e-08 +/- 2.12839e-08
+   Incoming Energy [0.00027234547641882286, 0.00029931163512875256)
+     Total Material
+       Flux                                 4.0042e-07 +/- 1.30197e-07
+   Incoming Energy [0.00029931163512875256, 0.0003289478353063465)
+     Total Material
+       Flux                                 2.32522e-07 +/- 7.39738e-08
+   Incoming Energy [0.0003289478353063465, 0.00036151844984637783)
+     Total Material
+       Flux                                 2.66195e-07 +/- 6.92978e-08
+   Incoming Energy [0.00036151844984637783, 0.0003973140284009237)
+     Total Material
+       Flux                                 3.65296e-07 +/- 9.25933e-08
+   Incoming Energy [0.0003973140284009237, 0.0004366538892586245)
+     Total Material
+       Flux                                 5.1933e-07 +/- 1.12931e-07
+   Incoming Energy [0.0004366538892586245, 0.0004798889678576469)
+     Total Material
+       Flux                                 4.98229e-07 +/- 1.12164e-07
+   Incoming Energy [0.0004798889678576469, 0.0005274049473428096)
+     Total Material
+       Flux                                 7.78782e-07 +/- 1.23448e-07
+   Incoming Energy [0.0005274049473428096, 0.0005796256990933434)
+     Total Material
+       Flux                                 9.01542e-07 +/- 1.42923e-07
+   Incoming Energy [0.0005796256990933434, 0.0006370170639128863)
+     Total Material
+       Flux                                 9.30573e-07 +/- 1.61804e-07
+   Incoming Energy [0.0006370170639128863, 0.0007000910076122174)
+     Total Material
+       Flux                                 1.26618e-06 +/- 1.7128e-07
+   Incoming Energy [0.0007000910076122174, 0.0007694101880550496)
+     Total Material
+       Flux                                 1.55071e-06 +/- 2.28814e-07
+   Incoming Energy [0.0007694101880550496, 0.0008455929744077116)
+     Total Material
+       Flux                                 2.11703e-06 +/- 2.41308e-07
+   Incoming Energy [0.0008455929744077116, 0.0009293189633674604)
+     Total Material
+       Flux                                 2.74946e-06 +/- 3.21452e-07
+   Incoming Energy [0.0009293189633674604, 0.0010213350415775335)
+     Total Material
+       Flux                                 3.32936e-06 +/- 3.70071e-07
+   Incoming Energy [0.0010213350415775335, 0.0011224620483093722)
+     Total Material
+       Flux                                 3.89815e-06 +/- 3.63228e-07
+   Incoming Energy [0.0011224620483093722, 0.0012336020978471708)
+     Total Material
+       Flux                                 5.08419e-06 +/- 4.82344e-07
+   Incoming Energy [0.0012336020978471708, 0.0013557466268948712)
+     Total Material
+       Flux                                 7.05856e-06 +/- 5.8368e-07
+   Incoming Energy [0.0013557466268948712, 0.0014899852387933717)
+     Total Material
+       Flux                                 8.04969e-06 +/- 5.83554e-07
+   Incoming Energy [0.0014899852387933717, 0.0016375154234437147)
+     Total Material
+       Flux                                 1.03002e-05 +/- 7.0362e-07
+   Incoming Energy [0.0016375154234437147, 0.0017996532396438764)
+     Total Material
+       Flux                                 1.37584e-05 +/- 8.7351e-07
+   Incoming Energy [0.0017996532396438764, 0.0019778450551321005)
+     Total Material
+       Flux                                 1.73071e-05 +/- 9.52011e-07
+   Incoming Energy [0.0019778450551321005, 0.0021736804490650684)
+     Total Material
+       Flux                                 1.88006e-05 +/- 9.18711e-07
+   Incoming Energy [0.0021736804490650684, 0.002388906392028842)
+     Total Material
+       Flux                                 2.37943e-05 +/- 1.24445e-06
+   Incoming Energy [0.002388906392028842, 0.0026254428300769178)
+     Total Material
+       Flux                                 3.24435e-05 +/- 1.55508e-06
+   Incoming Energy [0.0026254428300769178, 0.002885399811814427)
+     Total Material
+       Flux                                 4.05733e-05 +/- 1.61562e-06
+   Incoming Energy [0.002885399811814427, 0.0031710963113124845)
+     Total Material
+       Flux                                 4.79851e-05 +/- 1.85117e-06
+   Incoming Energy [0.0031710963113124845, 0.003485080914764536)
+     Total Material
+       Flux                                 5.99494e-05 +/- 1.98212e-06
+   Incoming Energy [0.003485080914764536, 0.003830154555422194)
+     Total Material
+       Flux                                 7.80119e-05 +/- 2.38139e-06
+   Incoming Energy [0.003830154555422194, 0.004209395499619994)
+     Total Material
+       Flux                                 9.36705e-05 +/- 2.63954e-06
+   Incoming Energy [0.004209395499619994, 0.004626186806779632)
+     Total Material
+       Flux                                 0.000117512 +/- 3.15633e-06
+   Incoming Energy [0.004626186806779632, 0.0050842465083535135)
+     Total Material
+       Flux                                 0.000145294 +/- 3.513e-06
+   Incoming Energy [0.0050842465083535135, 0.005587660774922142)
+     Total Material
+       Flux                                 0.000173837 +/- 3.88708e-06
+   Incoming Energy [0.005587660774922142, 0.006140920367316031)
+     Total Material
+       Flux                                 0.000228362 +/- 4.53265e-06
+   Incoming Energy [0.006140920367316031, 0.0067489606969282)
+     Total Material
+       Flux                                 0.000270479 +/- 5.10831e-06
+   Incoming Energy [0.0067489606969282, 0.007417205852579566)
+     Total Material
+       Flux                                 0.000335973 +/- 5.57207e-06
+   Incoming Energy [0.007417205852579566, 0.008151616986683699)
+     Total Material
+       Flux                                 0.000411554 +/- 6.32124e-06
+   Incoming Energy [0.008151616986683699, 0.00895874549234475)
+     Total Material
+       Flux                                 0.000495017 +/- 6.22134e-06
+   Incoming Energy [0.00895874549234475, 0.009845791445760617)
+     Total Material
+       Flux                                 0.000597883 +/- 7.3871e-06
+   Incoming Energy [0.009845791445760617, 0.010820667835273128)
+     Total Material
+       Flux                                 0.000738439 +/- 9.05835e-06
+   Incoming Energy [0.010820667835273128, 0.011892071150027212)
+     Total Material
+       Flux                                 0.000896071 +/- 1.05194e-05
+   Incoming Energy [0.011892071150027212, 0.013069558957932813)
+     Total Material
+       Flux                                 0.00110063 +/- 1.15503e-05
+   Incoming Energy [0.013069558957932813, 0.014363635164972167)
+     Total Material
+       Flux                                 0.00131909 +/- 1.25547e-05
+   Incoming Energy [0.014363635164972167, 0.015785843716417003)
+     Total Material
+       Flux                                 0.0015854 +/- 1.39809e-05
+   Incoming Energy [0.015785843716417003, 0.01734887157582749)
+     Total Material
+       Flux                                 0.00192439 +/- 1.66839e-05
+   Incoming Energy [0.01734887157582749, 0.01906666190046831)
+     Total Material
+       Flux                                 0.00227419 +/- 1.6286e-05
+   Incoming Energy [0.01906666190046831, 0.020954538422734877)
+     Total Material
+       Flux                                 0.00270485 +/- 1.91117e-05
+   Incoming Energy [0.020954538422734877, 0.02302934214714779)
+     Total Material
+       Flux                                 0.00317423 +/- 2.13339e-05
+   Incoming Energy [0.02302934214714779, 0.025309581582335757)
+     Total Material
+       Flux                                 0.0037562 +/- 2.2835e-05
+   Incoming Energy [0.025309581582335757, 0.027815597848167187)
+     Total Material
+       Flux                                 0.00437297 +/- 2.72128e-05
+   Incoming Energy [0.027815597848167187, 0.030569746130886404)
+     Total Material
+       Flux                                 0.00511221 +/- 2.51709e-05
+   Incoming Energy [0.030569746130886404, 0.033596595104944706)
+     Total Material
+       Flux                                 0.00585208 +/- 2.85904e-05
+   Incoming Energy [0.033596595104944706, 0.036923146100489614)
+     Total Material
+       Flux                                 0.00670064 +/- 3.14876e-05
+   Incoming Energy [0.036923146100489614, 0.04057907397161947)
+     Total Material
+       Flux                                 0.0075317 +/- 3.52936e-05
+   Incoming Energy [0.04057907397161947, 0.04459699181409489)
+     Total Material
+       Flux                                 0.00851077 +/- 3.91309e-05
+   Incoming Energy [0.04459699181409489, 0.04901274189394899)
+     Total Material
+       Flux                                 0.0093821 +/- 4.11134e-05
+   Incoming Energy [0.04901274189394899, 0.05386571538225654)
+     Total Material
+       Flux                                 0.010405 +/- 4.58574e-05
+   Incoming Energy [0.05386571538225654, 0.05919920374829068)
+     Total Material
+       Flux                                 0.0113644 +/- 5.06118e-05
+   Incoming Energy [0.05919920374829068, 0.06506078494570668)
+     Total Material
+       Flux                                 0.0119981 +/- 5.12299e-05
+   Incoming Energy [0.06506078494570668, 0.07150274783676815)
+     Total Material
+       Flux                                 0.0128944 +/- 5.44298e-05
+   Incoming Energy [0.07150274783676815, 0.0785825586407382)
+     Total Material
+       Flux                                 0.0132552 +/- 5.28707e-05
+   Incoming Energy [0.0785825586407382, 0.08636337356743712)
+     Total Material
+       Flux                                 0.0138598 +/- 5.71246e-05
+   Incoming Energy [0.08636337356743712, 0.09491460220896955)
+     Total Material
+       Flux                                 0.0140598 +/- 5.45112e-05
+   Incoming Energy [0.09491460220896955, 0.1043125267154182)
+     Total Material
+       Flux                                 0.0142512 +/- 5.36593e-05
+   Incoming Energy [0.1043125267154182, 0.11464098227792573)
+     Total Material
+       Flux                                 0.0142247 +/- 5.8133e-05
+   Incoming Energy [0.11464098227792573, 0.12599210498948715)
+     Total Material
+       Flux                                 0.0141747 +/- 5.68497e-05
+   Incoming Energy [0.12599210498948715, 0.1384671537548274)
+     Total Material
+       Flux                                 0.0141528 +/- 5.55777e-05
+   Incoming Energy [0.1384671537548274, 0.1521774135812941)
+     Total Material
+       Flux                                 0.0140591 +/- 6.2808e-05
+   Incoming Energy [0.1521774135812941, 0.16724518830867371)
+     Total Material
+       Flux                                 0.0139025 +/- 6.42618e-05
+   Incoming Energy [0.16724518830867371, 0.1838048916336821)
+     Total Material
+       Flux                                 0.0137092 +/- 5.59323e-05
+   Incoming Energy [0.1838048916336821, 0.2020042461617265)
+     Total Material
+       Flux                                 0.0134867 +/- 5.7044e-05
+   Incoming Energy [0.2020042461617265, 0.22200560118221407)
+     Total Material
+       Flux                                 0.0132935 +/- 6.09246e-05
+   Incoming Energy [0.22200560118221407, 0.24398738092276126)
+     Total Material
+       Flux                                 0.013113 +/- 5.52826e-05
+   Incoming Energy [0.24398738092276126, 0.26814567620160484)
+     Total Material
+       Flux                                 0.0128204 +/- 5.53055e-05
+   Incoming Energy [0.26814567620160484, 0.2946959936767292)
+     Total Material
+       Flux                                 0.0127727 +/- 6.0613e-05
+   Incoming Energy [0.2946959936767292, 0.32387517829606993)
+     Total Material
+       Flux                                 0.0134306 +/- 5.99867e-05
+   Incoming Energy [0.32387517829606993, 0.35594352609821095)
+     Total Material
+       Flux                                 0.0143878 +/- 7.04456e-05
+   Incoming Energy [0.35594352609821095, 0.3911871062110502)
+     Total Material
+       Flux                                 0.0155931 +/- 7.02787e-05
+   Incoming Energy [0.3911871062110502, 0.4299203127620669)
+     Total Material
+       Flux                                 0.0165405 +/- 7.23755e-05
+   Incoming Energy [0.4299203127620669, 0.4724886694647717)
+     Total Material
+       Flux                                 0.0175433 +/- 7.32535e-05
+   Incoming Energy [0.4724886694647717, 0.5192719118999659)
+     Total Material
+       Flux                                 0.0180698 +/- 7.88814e-05
+   Incoming Energy [0.5192719118999659, 0.5706873749876258)
+     Total Material
+       Flux                                 0.0185918 +/- 7.35081e-05
+   Incoming Energy [0.5706873749876258, 0.6271937158677048)
+     Total Material
+       Flux                                 0.0189265 +/- 7.93609e-05
+   Incoming Energy [0.6271937158677048, 0.6892950054002295)
+     Total Material
+       Flux                                 0.0191229 +/- 8.11706e-05
+   Incoming Energy [0.6892950054002295, 0.7575452247833475)
+     Total Material
+       Flux                                 0.0193618 +/- 8.40885e-05
+   Incoming Energy [0.7575452247833475, 0.8325532074018732)
+     Total Material
+       Flux                                 0.0194644 +/- 8.25851e-05
+   Incoming Energy [0.8325532074018732, 0.9149880699906457)
+     Total Material
+       Flux                                 0.0192667 +/- 8.0737e-05
+   Incoming Energy [0.9149880699906457, 1.0055851815619643)
+     Total Material
+       Flux                                 0.0189977 +/- 7.52453e-05
+   Incoming Energy [1.0055851815619643, 1.105152723343537)
+     Total Material
+       Flux                                 0.0178528 +/- 7.54362e-05
+   Incoming Energy [1.105152723343537, 1.2145788982456016)
+     Total Material
+       Flux                                 0.017674 +/- 7.84128e-05
+   Incoming Energy [1.2145788982456016, 1.3348398541700335)
+     Total Material
+       Flux                                 0.0209172 +/- 8.99194e-05
+   Incoming Energy [1.3348398541700335, 1.4670083918421386)
+     Total Material
+       Flux                                 0.0217741 +/- 9.34044e-05
+   Incoming Energy [1.4670083918421386, 1.6122635348443186)
+     Total Material
+       Flux                                 0.0220752 +/- 9.41953e-05
+   Incoming Energy [1.6122635348443186, 1.771901047222106)
+     Total Material
+       Flux                                 0.0222392 +/- 9.14142e-05
+   Incoming Energy [1.771901047222106, 1.9473449924859594)
+     Total Material
+       Flux                                 0.0220049 +/- 9.37983e-05
+   Incoming Energy [1.9473449924859594, 2.1401604371221925)
+     Total Material
+       Flux                                 0.0207774 +/- 8.76607e-05
+   Incoming Energy [2.1401604371221925, 2.352067411936043)
+     Total Material
+       Flux                                 0.0223889 +/- 9.42232e-05
+   Incoming Energy [2.352067411936043, 2.5849562557704893)
+     Total Material
+       Flux                                 0.0224728 +/- 9.18833e-05
+   Incoming Energy [2.5849562557704893, 2.8409044784761757)
+     Total Material
+       Flux                                 0.0221886 +/- 9.0882e-05
+   Incoming Energy [2.8409044784761757, 3.1221952935603507)
+     Total Material
+       Flux                                 0.0212586 +/- 9.36879e-05
+   Incoming Energy [3.1221952935603507, 3.4313379858372293)
+     Total Material
+       Flux                                 0.0209534 +/- 9.27677e-05
+   Incoming Energy [3.4313379858372293, 3.7710902957716863)
+     Total Material
+       Flux                                 0.019638 +/- 8.44565e-05
+   Incoming Energy [3.7710902957716863, 4.144483020198178)
+     Total Material
+       Flux                                 0.0227026 +/- 9.21375e-05
+   Incoming Energy [4.144483020198178, 4.554847048868157)
+     Total Material
+       Flux                                 0.0224551 +/- 9.82793e-05
+   Incoming Energy [4.554847048868157, 5.005843078008526)
+     Total Material
+       Flux                                 0.0200528 +/- 8.69968e-05
+   Incoming Energy [5.005843078008526, 5.501494265954056)
+     Total Material
+       Flux                                 0.0191101 +/- 8.5354e-05
+   Incoming Energy [5.501494265954056, 6.04622212216174)
+     Total Material
+       Flux                                 0.0194964 +/- 8.28693e-05
+   Incoming Energy [6.04622212216174, 6.644885949759022)
+     Total Material
+       Flux                                 0.00991959 +/- 4.82421e-05
+   Incoming Energy [6.644885949759022, 7.302826193477348)
+     Total Material
+       Flux                                 0.0106678 +/- 5.23383e-05
+   Incoming Energy [7.302826193477348, 8.025912079660738)
+     Total Material
+       Flux                                 0.0228208 +/- 9.03846e-05
+   Incoming Energy [8.025912079660738, 8.820593973327435)
+     Total Material
+       Flux                                 0.0186465 +/- 8.11939e-05
+   Incoming Energy [8.820593973327435, 9.693960919341295)
+     Total Material
+       Flux                                 0.0191825 +/- 7.85255e-05
+   Incoming Energy [9.693960919341295, 10.653803880994934)
+     Total Material
+       Flux                                 0.023437 +/- 9.85224e-05
+   Incoming Energy [10.653803880994934, 11.708685240131443)
+     Total Material
+       Flux                                 0.0223189 +/- 9.00904e-05
+   Incoming Energy [11.708685240131443, 12.868015178787894)
+     Total Material
+       Flux                                 0.0194744 +/- 8.00858e-05
+   Incoming Energy [12.868015178787894, 14.142135623730951)
+     Total Material
+       Flux                                 0.0231617 +/- 9.11856e-05
+   Incoming Energy [14.142135623730951, 15.542412502721236)
+     Total Material
+       Flux                                 0.0236964 +/- 9.98855e-05
+   Incoming Energy [15.542412502721236, 17.081337135488184)
+     Total Material
+       Flux                                 0.0229677 +/- 8.92914e-05
+   Incoming Energy [17.081337135488184, 18.772637663884094)
+     Total Material
+       Flux                                 0.0233524 +/- 9.20489e-05
+   Incoming Energy [18.772637663884094, 20.6314015152425)
+     Total Material
+       Flux                                 0.0171658 +/- 7.26826e-05
+   Incoming Energy [20.6314015152425, 22.674209991388217)
+     Total Material
+       Flux                                 0.016576 +/- 7.52265e-05
+   Incoming Energy [22.674209991388217, 24.919286183914213)
+     Total Material
+       Flux                                 0.0224348 +/- 8.42233e-05
+   Incoming Energy [24.919286183914213, 27.386657535220166)
+     Total Material
+       Flux                                 0.0252894 +/- 9.90698e-05
+   Incoming Energy [27.386657535220166, 30.09833449545551)
+     Total Material
+       Flux                                 0.0259072 +/- 0.000105362
+   Incoming Energy [30.09833449545551, 33.078506869094795)
+     Total Material
+       Flux                                 0.0245043 +/- 8.79207e-05
+   Incoming Energy [33.078506869094795, 36.35375960267698)
+     Total Material
+       Flux                                 0.019439 +/- 8.23377e-05
+   Incoming Energy [36.35375960267698, 39.95330993866583)
+     Total Material
+       Flux                                 0.0175276 +/- 7.55596e-05
+   Incoming Energy [39.95330993866583, 43.90926805098722)
+     Total Material
+       Flux                                 0.0261083 +/- 9.26662e-05
+   Incoming Energy [43.90926805098722, 48.25692348727156)
+     Total Material
+       Flux                                 0.0266515 +/- 0.000105286
+   Incoming Energy [48.25692348727156, 53.03505997303976)
+     Total Material
+       Flux                                 0.0251236 +/- 8.8733e-05
+   Incoming Energy [53.03505997303976, 58.28630138607608)
+     Total Material
+       Flux                                 0.0251824 +/- 9.05979e-05
+   Incoming Energy [58.28630138607608, 64.05749198729093)
+     Total Material
+       Flux                                 0.028489 +/- 0.000101345
+   Incoming Energy [64.05749198729093, 70.40011429996304)
+     Total Material
+       Flux                                 0.0251053 +/- 8.64695e-05
+   Incoming Energy [70.40011429996304, 77.3707483650963)
+     Total Material
+       Flux                                 0.0284586 +/- 0.000103495
+   Incoming Energy [77.3707483650963, 85.03157646973001)
+     Total Material
+       Flux                                 0.0271571 +/- 0.000102741
+   Incoming Energy [85.03157646973001, 93.45093785068443)
+     Total Material
+       Flux                                 0.0284154 +/- 0.000102661
+   Incoming Energy [93.45093785068443, 102.70393832203415)
+     Total Material
+       Flux                                 0.0294727 +/- 0.000105995
+   Incoming Energy [102.70393832203415, 112.87312026455946)
+     Total Material
+       Flux                                 0.0267715 +/- 9.39388e-05
+   Incoming Energy [112.87312026455946, 124.04919895388676)
+     Total Material
+       Flux                                 0.0279986 +/- 9.90002e-05
+   Incoming Energy [124.04919895388676, 136.33187179581014)
+     Total Material
+       Flux                                 0.0293172 +/- 0.000100741
+   Incoming Energy [136.33187179581014, 149.83070768766797)
+     Total Material
+       Flux                                 0.0304628 +/- 0.000105934
+   Incoming Energy [149.83070768766797, 164.6661244394165)
+     Total Material
+       Flux                                 0.0308657 +/- 0.000119231
+   Incoming Energy [164.6661244394165, 180.97046297358665)
+     Total Material
+       Flux                                 0.029864 +/- 0.000107133
+   Incoming Energy [180.97046297358665, 198.88916788664469)
+     Total Material
+       Flux                                 0.0300229 +/- 0.000111681
+   Incoming Energy [198.88916788664469, 218.5820849030789)
+     Total Material
+       Flux                                 0.0301315 +/- 0.000103076
+   Incoming Energy [218.5820849030789, 240.22488679628626)
+     Total Material
+       Flux                                 0.0302562 +/- 0.000107149
+   Incoming Energy [240.22488679628626, 264.0106404963455)
+     Total Material
+       Flux                                 0.031906 +/- 0.000109447
+   Incoming Energy [264.0106404963455, 290.15152936422686)
+     Total Material
+       Flux                                 0.0329081 +/- 0.000106003
+   Incoming Energy [290.15152936422686, 318.88074599616436)
+     Total Material
+       Flux                                 0.0303555 +/- 9.85585e-05
+   Incoming Energy [318.88074599616436, 350.45457244316333)
+     Total Material
+       Flux                                 0.032531 +/- 0.000115476
+   Incoming Energy [350.45457244316333, 385.1546664024612)
+     Total Material
+       Flux                                 0.0336977 +/- 0.00010888
+   Incoming Energy [385.1546664024612, 423.2905737751492)
+     Total Material
+       Flux                                 0.0331769 +/- 0.000107899
+   Incoming Energy [423.2905737751492, 465.20249000350606)
+     Total Material
+       Flux                                 0.0332594 +/- 0.000120879
+   Incoming Energy [465.20249000350606, 511.2642948208451)
+     Total Material
+       Flux                                 0.0337648 +/- 0.000114568
+   Incoming Energy [511.2642948208451, 561.8868874856754)
+     Total Material
+       Flux                                 0.0334339 +/- 0.000116259
+   Incoming Energy [561.8868874856754, 617.5218522525057)
+     Total Material
+       Flux                                 0.0339518 +/- 0.000116813
+   Incoming Energy [617.5218522525057, 678.6654867775105)
+     Total Material
+       Flux                                 0.0343478 +/- 0.000119088
+   Incoming Energy [678.6654867775105, 745.8632293948696)
+     Total Material
+       Flux                                 0.0334883 +/- 0.000103313
+   Incoming Energy [745.8632293948696, 819.714524757792)
+     Total Material
+       Flux                                 0.0352501 +/- 0.000119073
+   Incoming Energy [819.714524757792, 900.8781712486926)
+     Total Material
+       Flux                                 0.0343517 +/- 0.000113873
+   Incoming Energy [900.8781712486926, 990.0781978606417)
+     Total Material
+       Flux                                 0.035921 +/- 0.000124691
+   Incoming Energy [990.0781978606417, 1088.1103229754835)
+     Total Material
+       Flux                                 0.0339205 +/- 9.64694e-05
+   Incoming Energy [1088.1103229754835, 1195.8490526547887)
+     Total Material
+       Flux                                 0.0347897 +/- 0.000115865
+   Incoming Energy [1195.8490526547887, 1314.255481764768)
+     Total Material
+       Flux                                 0.0358052 +/- 0.00012266
+   Incoming Energy [1314.255481764768, 1444.3858675258355)
+     Total Material
+       Flux                                 0.0360846 +/- 0.000132375
+   Incoming Energy [1444.3858675258355, 1587.4010519681954)
+     Total Material
+       Flux                                 0.0366043 +/- 0.000114384
+   Incoming Energy [1587.4010519681954, 1744.576817347371)
+     Total Material
+       Flux                                 0.0358115 +/- 0.000119229
+   Incoming Energy [1744.576817347371, 1917.3152668963014)
+     Total Material
+       Flux                                 0.0362715 +/- 0.000119714
+   Incoming Energy [1917.3152668963014, 2107.1573324372966)
+     Total Material
+       Flux                                 0.0366054 +/- 0.000124878
+   Incoming Energy [2107.1573324372966, 2315.796520429223)
+     Total Material
+       Flux                                 0.0368988 +/- 0.000120327
+   Incoming Energy [2315.796520429223, 2545.0940190730453)
+     Total Material
+       Flux                                 0.0381461 +/- 0.000125482
+   Incoming Energy [2545.0940190730453, 2797.095301240373)
+     Total Material
+       Flux                                 0.0354871 +/- 0.000117878
+   Incoming Energy [2797.095301240373, 3074.0483713330595)
+     Total Material
+       Flux                                 0.0374974 +/- 0.000126892
+   Incoming Energy [3074.0483713330595, 3378.4238188469626)
+     Total Material
+       Flux                                 0.0373748 +/- 0.000125788
+   Incoming Energy [3378.4238188469626, 3712.936857529971)
+     Total Material
+       Flux                                 0.0383311 +/- 0.000125777
+   Incoming Energy [3712.936857529971, 4080.5715467367395)
+     Total Material
+       Flux                                 0.0378296 +/- 0.000132694
+   Incoming Energy [4080.5715467367395, 4484.6074110494055)
+     Total Material
+       Flux                                 0.0381034 +/- 0.00012188
+   Incoming Energy [4484.6074110494055, 4928.648695627629)
+     Total Material
+       Flux                                 0.0383965 +/- 0.000129902
+   Incoming Energy [4928.648695627629, 5416.656518263159)
+     Total Material
+       Flux                                 0.039163 +/- 0.000118962
+   Incoming Energy [5416.656518263159, 5952.984204954861)
+     Total Material
+       Flux                                 0.0384754 +/- 0.000126653
+   Incoming Energy [5952.984204954861, 6542.416124219223)
+     Total Material
+       Flux                                 0.0398911 +/- 0.000126351
+   Incoming Energy [6542.416124219223, 7190.210366561592)
+     Total Material
+       Flux                                 0.0394238 +/- 0.00012856
+   Incoming Energy [7190.210366561592, 7902.145649835043)
+     Total Material
+       Flux                                 0.0390766 +/- 0.000117652
+   Incoming Energy [7902.145649835043, 8684.572868911484)
+     Total Material
+       Flux                                 0.0405266 +/- 0.000132811
+   Incoming Energy [8684.572868911484, 9544.471749518836)
+     Total Material
+       Flux                                 0.0403077 +/- 0.000136539
+   Incoming Energy [9544.471749518836, 10489.513111631108)
+     Total Material
+       Flux                                 0.0409396 +/- 0.000133411
+   Incoming Energy [10489.513111631108, 11528.127297838964)
+     Total Material
+       Flux                                 0.0412933 +/- 0.000127127
+   Incoming Energy [11528.127297838964, 12669.579377122778)
+     Total Material
+       Flux                                 0.041735 +/- 0.000133233
+   Incoming Energy [12669.579377122778, 13924.051794891657)
+     Total Material
+       Flux                                 0.0418837 +/- 0.000134734
+   Incoming Energy [13924.051794891657, 15302.735206577547)
+     Total Material
+       Flux                                 0.0423264 +/- 0.000135549
+   Incoming Energy [15302.735206577547, 16817.928305074292)
+     Total Material
+       Flux                                 0.0436455 +/- 0.000142276
+   Incoming Energy [16817.928305074292, 18483.147532543342)
+     Total Material
+       Flux                                 0.0424815 +/- 0.000134864
+   Incoming Energy [18483.147532543342, 20313.247655282707)
+     Total Material
+       Flux                                 0.0437936 +/- 0.000141931
+   Incoming Energy [20313.247655282707, 22324.554277259027)
+     Total Material
+       Flux                                 0.044469 +/- 0.00013357
+   Incoming Energy [22324.554277259027, 24535.009474404305)
+     Total Material
+       Flux                                 0.0449666 +/- 0.000135764
+   Incoming Energy [24535.009474404305, 26964.3318488246)
+     Total Material
+       Flux                                 0.0458787 +/- 0.000139282
+   Incoming Energy [26964.3318488246, 29634.192430699786)
+     Total Material
+       Flux                                 0.0465759 +/- 0.00013877
+   Incoming Energy [29634.192430699786, 32568.407997026705)
+     Total Material
+       Flux                                 0.0477549 +/- 0.000155193
+   Incoming Energy [32568.407997026705, 35793.153531727454)
+     Total Material
+       Flux                                 0.0486604 +/- 0.000141157
+   Incoming Energy [35793.153531727454, 39337.19572239392)
+     Total Material
+       Flux                                 0.0496561 +/- 0.000146938
+   Incoming Energy [39337.19572239392, 43232.14957660196)
+     Total Material
+       Flux                                 0.0503566 +/- 0.000152832
+   Incoming Energy [43232.14957660196, 47512.76044697024)
+     Total Material
+       Flux                                 0.051478 +/- 0.000154096
+   Incoming Energy [47512.76044697024, 52217.21398079567)
+     Total Material
+       Flux                                 0.0528687 +/- 0.000146787
+   Incoming Energy [52217.21398079567, 57387.47675920526)
+     Total Material
+       Flux                                 0.054744 +/- 0.000166143
+   Incoming Energy [57387.47675920526, 63069.67066453477)
+     Total Material
+       Flux                                 0.0556658 +/- 0.000165705
+   Incoming Energy [63069.67066453477, 69314.48431551465)
+     Total Material
+       Flux                                 0.0571754 +/- 0.000167567
+   Incoming Energy [69314.48431551465, 76177.62524051616)
+     Total Material
+       Flux                                 0.0591664 +/- 0.000178521
+   Incoming Energy [76177.62524051616, 83720.31682252068)
+     Total Material
+       Flux                                 0.0616392 +/- 0.00016981
+   Incoming Energy [83720.31682252068, 92009.84444885768)
+     Total Material
+       Flux                                 0.0635714 +/- 0.000164847
+   Incoming Energy [92009.84444885768, 101120.15573770089)
+     Total Material
+       Flux                                 0.0660208 +/- 0.000179148
+   Incoming Energy [101120.15573770089, 111132.52019571078)
+     Total Material
+       Flux                                 0.0684659 +/- 0.000185943
+   Incoming Energy [111132.52019571078, 122136.25419136364)
+     Total Material
+       Flux                                 0.0711115 +/- 0.000191905
+   Incoming Energy [122136.25419136364, 134229.51771117194)
+     Total Material
+       Flux                                 0.0745868 +/- 0.000187942
+   Incoming Energy [134229.51771117194, 147520.19000634993)
+     Total Material
+       Flux                                 0.0778418 +/- 0.000199895
+   Incoming Energy [147520.19000634993, 162126.8319412162)
+     Total Material
+       Flux                                 0.0816284 +/- 0.000209697
+   Incoming Energy [162126.8319412162, 178179.74362806763)
+     Total Material
+       Flux                                 0.0846935 +/- 0.000221713
+   Incoming Energy [178179.74362806763, 195822.12678327717)
+     Total Material
+       Flux                                 0.0892072 +/- 0.000204459
+   Incoming Energy [195822.12678327717, 215211.36217352576)
+     Total Material
+       Flux                                 0.0947761 +/- 0.000229156
+   Incoming Energy [215211.36217352576, 236520.41354776858)
+     Total Material
+       Flux                                 0.100305 +/- 0.000228287
+   Incoming Energy [236520.41354776858, 259939.37057886977)
+     Total Material
+       Flux                                 0.106715 +/- 0.000257534
+   Incoming Energy [259939.37057886977, 285677.14457886684)
+     Total Material
+       Flux                                 0.115837 +/- 0.000271726
+   Incoming Energy [285677.14457886684, 313963.3321146796)
+     Total Material
+       Flux                                 0.122103 +/- 0.000269905
+   Incoming Energy [313963.3321146796, 345050.26314885885)
+     Total Material
+       Flux                                 0.134082 +/- 0.000266454
+   Incoming Energy [345050.26314885885, 379215.2519760141)
+     Total Material
+       Flux                                 0.119792 +/- 0.000261542
+   Incoming Energy [379215.2519760141, 416763.07103464636)
+     Total Material
+       Flux                                 0.110329 +/- 0.000239381
+   Incoming Energy [416763.07103464636, 458028.66966230544)
+     Total Material
+       Flux                                 0.0925292 +/- 0.000188149
+   Incoming Energy [458028.66966230544, 503380.16204699164)
+     Total Material
+       Flux                                 0.133423 +/- 0.000270214
+   Incoming Energy [503380.16204699164, 553222.1110291516)
+     Total Material
+       Flux                                 0.154239 +/- 0.000320878
+   Incoming Energy [553222.1110291516, 607999.1370477966)
+     Total Material
+       Flux                                 0.164553 +/- 0.000348185
+   Incoming Energy [607999.1370477966, 668199.8844246987)
+     Total Material
+       Flux                                 0.175151 +/- 0.000404775
+   Incoming Energy [668199.8844246987, 734361.3803683389)
+     Total Material
+       Flux                                 0.18549 +/- 0.000375413
+   Incoming Energy [734361.3803683389, 807073.825582599)
+     Total Material
+       Flux                                 0.209441 +/- 0.000411495
+   Incoming Energy [807073.825582599, 886985.8592152856)
+     Total Material
+       Flux                                 0.196154 +/- 0.000403617
+   Incoming Energy [886985.8592152856, 974810.3451130404)
+     Total Material
+       Flux                                 0.155597 +/- 0.000324592
+   Incoming Energy [974810.3451130404, 1071330.730999583)
+     Total Material
+       Flux                                 0.1324 +/- 0.000300492
+   Incoming Energy [1071330.730999583, 1177408.0373049495)
+     Total Material
+       Flux                                 0.166648 +/- 0.000362656
+   Incoming Energy [1177408.0373049495, 1293988.537990354)
+     Total Material
+       Flux                                 0.184272 +/- 0.000398703
+   Incoming Energy [1293988.537990354, 1422112.2018863384)
+     Total Material
+       Flux                                 0.165972 +/- 0.000408252
+   Incoming Energy [1422112.2018863384, 1562921.969845991)
+     Total Material
+       Flux                                 0.183546 +/- 0.000391378
+   Incoming Energy [1562921.969845991, 1717673.950471101)
+     Total Material
+       Flux                                 0.174372 +/- 0.0004074
+   Incoming Energy [1717673.950471101, 1887748.625363382)
+     Total Material
+       Flux                                 0.176072 +/- 0.000411681
+   Incoming Energy [1887748.625363382, 2074663.1638582961)
+     Total Material
+       Flux                                 0.161158 +/- 0.000386575
+   Incoming Energy [2074663.1638582961, 2280084.9570964226)
+     Total Material
+       Flux                                 0.175322 +/- 0.000442911
+   Incoming Energy [2280084.9570964226, 2505846.492164587)
+     Total Material
+       Flux                                 0.195416 +/- 0.000502448
+   Incoming Energy [2505846.492164587, 2753961.698992977)
+     Total Material
+       Flux                                 0.184398 +/- 0.000470743
+   Incoming Energy [2753961.698992977, 3026643.9158325363)
+     Total Material
+       Flux                                 0.162323 +/- 0.000430816
+   Incoming Energy [3026643.9158325363, 3326325.633575731)
+     Total Material
+       Flux                                 0.145029 +/- 0.000408206
+   Incoming Energy [3326325.633575731, 3655680.195051801)
+     Total Material
+       Flux                                 0.111356 +/- 0.00037171
+   Incoming Energy [3655680.195051801, 4017645.642867472)
+     Total Material
+       Flux                                 0.100528 +/- 0.000376958
+   Incoming Energy [4017645.642867472, 4415450.928530486)
+     Total Material
+       Flux                                 0.0963873 +/- 0.000360837
+   Incoming Energy [4415450.928530486, 4852644.716656989)
+     Total Material
+       Flux                                 0.0814105 +/- 0.000322062
+   Incoming Energy [4852644.716656989, 5333127.041213886)
+     Total Material
+       Flux                                 0.0656548 +/- 0.000322375
+   Incoming Energy [5333127.041213886, 5861184.096189258)
+     Total Material
+       Flux                                 0.0496585 +/- 0.000261271
+   Incoming Energy [5861184.096189258, 6441526.471044417)
+     Total Material
+       Flux                                 0.0375409 +/- 0.00023283
+   Incoming Energy [6441526.471044417, 7079331.172031137)
+     Total Material
+       Flux                                 0.0280109 +/- 0.000203645
+   Incoming Energy [7079331.172031137, 7780287.804230027)
+     Total Material
+       Flux                                 0.0177716 +/- 0.000184177
+   Incoming Energy [7780287.804230027, 8550649.326281369)
+     Total Material
+       Flux                                 0.0112928 +/- 0.000153847
+   Incoming Energy [8550649.326281369, 9397287.830571635)
+     Total Material
+       Flux                                 0.00703919 +/- 0.000103769
+   Incoming Energy [9397287.830571635, 10327755.84646913)
+     Total Material
+       Flux                                 0.00391603 +/- 8.10358e-05
+   Incoming Energy [10327755.84646913, 11350353.713470269)
+     Total Material
+       Flux                                 0.00216271 +/- 5.879e-05
+   Incoming Energy [11350353.713470269, 12474203.625266045)
+     Total Material
+       Flux                                 0.00109198 +/- 4.61237e-05
+   Incoming Energy [12474203.625266045, 13709331.00524719)
+     Total Material
+       Flux                                 0.000527756 +/- 3.35382e-05
+   Incoming Energy [13709331.00524719, 15066753.93936615)
+     Total Material
+       Flux                                 0.000258099 +/- 2.2285e-05
+   Incoming Energy [15066753.93936615, 16558581.464151567)
+     Total Material
+       Flux                                 6.58617e-05 +/- 1.07493e-05
+   Incoming Energy [16558581.464151567, 18198121.586664654)
+     Total Material
+       Flux                                 2.89786e-05 +/- 8.02881e-06
+   Incoming Energy [18198121.586664654, 20000000.000000004)
+     Total Material
+       Flux                                 1.4707e-05 +/- 5.15082e-06
+ =======================>     TALLY 3: 6F CORE     <========================
+
+ Mesh Index (1, 1, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.00492955 +/- 3.86159e-05
+       Nu-Fission Rate                      0 +/- 0
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      7.96314e-05 +/- 7.62135e-07
+       Nu-Fission Rate                      0 +/- 0
+ Mesh Index (2, 1, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0148695 +/- 8.7077e-05
+       Nu-Fission Rate                      0.0289466 +/- 0.000171271
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0131791 +/- 5.83313e-05
+       Nu-Fission Rate                      0.0158965 +/- 6.88578e-05
+ Mesh Index (3, 1, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0175374 +/- 0.00010195
+       Nu-Fission Rate                      0.034094 +/- 0.000199877
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0176177 +/- 7.43175e-05
+       Nu-Fission Rate                      0.0211433 +/- 8.72326e-05
+ Mesh Index (4, 1, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0149652 +/- 9.80844e-05
+       Nu-Fission Rate                      0.029129 +/- 0.000192657
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0135521 +/- 6.63235e-05
+       Nu-Fission Rate                      0.016267 +/- 7.47498e-05
+ Mesh Index (5, 1, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0050821 +/- 4.33149e-05
+       Nu-Fission Rate                      0 +/- 0
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      7.9986e-05 +/- 7.88961e-07
+       Nu-Fission Rate                      0 +/- 0
+ Mesh Index (1, 2, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0149838 +/- 8.51292e-05
+       Nu-Fission Rate                      0.0291655 +/- 0.000166612
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.013422 +/- 6.29395e-05
+       Nu-Fission Rate                      0.0161618 +/- 7.01434e-05
+ Mesh Index (2, 2, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0251973 +/- 0.000115789
+       Nu-Fission Rate                      0.0489315 +/- 0.000226678
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0275155 +/- 8.73471e-05
+       Nu-Fission Rate                      0.0330011 +/- 9.93449e-05
+ Mesh Index (3, 2, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0303426 +/- 0.000131183
+       Nu-Fission Rate                      0.0589118 +/- 0.000256231
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0334236 +/- 9.53491e-05
+       Nu-Fission Rate                      0.0400634 +/- 0.000110471
+ Mesh Index (4, 2, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0252445 +/- 0.000105273
+       Nu-Fission Rate                      0.0490213 +/- 0.000205587
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.027747 +/- 8.38194e-05
+       Nu-Fission Rate                      0.0332035 +/- 9.99635e-05
+ Mesh Index (5, 2, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0153713 +/- 0.000100736
+       Nu-Fission Rate                      0.0299211 +/- 0.000197371
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0137561 +/- 7.22941e-05
+       Nu-Fission Rate                      0.016592 +/- 8.82392e-05
+ Mesh Index (1, 3, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0177196 +/- 9.89731e-05
+       Nu-Fission Rate                      0.0344436 +/- 0.000193931
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0177137 +/- 7.74229e-05
+       Nu-Fission Rate                      0.021267 +/- 8.54225e-05
+ Mesh Index (2, 3, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.030374 +/- 0.000128959
+       Nu-Fission Rate                      0.0589746 +/- 0.000252349
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0332919 +/- 0.000101217
+       Nu-Fission Rate                      0.0398433 +/- 0.000115352
+ Mesh Index (3, 3, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0361481 +/- 0.000149287
+       Nu-Fission Rate                      0.0701847 +/- 0.000292562
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0397556 +/- 0.000110678
+       Nu-Fission Rate                      0.0475957 +/- 0.000125128
+ Mesh Index (4, 3, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0307996 +/- 0.000122246
+       Nu-Fission Rate                      0.0598083 +/- 0.000239406
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0338697 +/- 9.93219e-05
+       Nu-Fission Rate                      0.0405729 +/- 0.000116593
+ Mesh Index (5, 3, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0182351 +/- 0.000102907
+       Nu-Fission Rate                      0.03545 +/- 0.000200889
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0180936 +/- 8.68739e-05
+       Nu-Fission Rate                      0.0218059 +/- 0.000102893
+ Mesh Index (1, 4, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0148328 +/- 0.000105334
+       Nu-Fission Rate                      0.0288677 +/- 0.000206055
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0133361 +/- 6.34648e-05
+       Nu-Fission Rate                      0.0160443 +/- 7.41544e-05
+ Mesh Index (2, 4, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0248785 +/- 0.000113897
+       Nu-Fission Rate                      0.0483105 +/- 0.000222977
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0272996 +/- 9.0014e-05
+       Nu-Fission Rate                      0.032607 +/- 9.97812e-05
+ Mesh Index (3, 4, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0305844 +/- 0.000118053
+       Nu-Fission Rate                      0.0593841 +/- 0.00023037
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0335344 +/- 9.1245e-05
+       Nu-Fission Rate                      0.040108 +/- 0.000105929
+ Mesh Index (4, 4, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0255747 +/- 0.000117821
+       Nu-Fission Rate                      0.0496579 +/- 0.000230095
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0280279 +/- 8.97472e-05
+       Nu-Fission Rate                      0.0336683 +/- 0.000107595
+ Mesh Index (5, 4, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0152841 +/- 8.20931e-05
+       Nu-Fission Rate                      0.0297402 +/- 0.000161013
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0137777 +/- 6.55395e-05
+       Nu-Fission Rate                      0.0165992 +/- 7.88645e-05
+ Mesh Index (1, 5, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.00499403 +/- 4.58873e-05
+       Nu-Fission Rate                      0 +/- 0
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      7.82201e-05 +/- 8.09442e-07
+       Nu-Fission Rate                      0 +/- 0
+ Mesh Index (2, 5, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0148294 +/- 9.94038e-05
+       Nu-Fission Rate                      0.0288627 +/- 0.000194467
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0133364 +/- 7.18886e-05
+       Nu-Fission Rate                      0.0160206 +/- 8.68557e-05
+ Mesh Index (3, 5, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0177513 +/- 9.61278e-05
+       Nu-Fission Rate                      0.0345112 +/- 0.000188279
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0177018 +/- 7.12332e-05
+       Nu-Fission Rate                      0.021255 +/- 8.2954e-05
+ Mesh Index (4, 5, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.0151539 +/- 9.05028e-05
+       Nu-Fission Rate                      0.0294949 +/- 0.000177784
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.0136286 +/- 5.55033e-05
+       Nu-Fission Rate                      0.0164053 +/- 6.24229e-05
+ Mesh Index (5, 5, 1)
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.00508886 +/- 4.55722e-05
+       Nu-Fission Rate                      0 +/- 0
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      8.1038e-05 +/- 7.95172e-07
+       Nu-Fission Rate                      0 +/- 0
+ =======================>     TALLY 4: 6F FUEL     <========================
+
+ Material 1
+   Incoming Energy [0, 0.625)
+     Total Material
+       Absorption Rate                      0.437364 +/- 0.000377384
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Absorption Rate                      0.453759 +/- 0.000250986
+ =======================>     TALLY 5: 6F LEAK     <========================
+
+ Mesh Index (1, 1, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0013165 +/- 3.72249e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000716 +/- 1.46687e-05
+ Mesh Index (1, 1, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00124775 +/- 3.51098e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0002845 +/- 9.0531e-06
+ Mesh Index (1, 1, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00266075 +/- 3.12127e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0034015 +/- 3.03475e-05
+ Mesh Index (1, 1, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0011605 +/- 2.22158e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.007976 +/- 4.53406e-05
+ Mesh Index (1, 1, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00136775 +/- 3.99951e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000704 +/- 1.31829e-05
+ Mesh Index (1, 1, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0013005 +/- 3.85885e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000279 +/- 9.09442e-06
+ Mesh Index (1, 1, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.002664 +/- 3.51864e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0035085 +/- 3.58758e-05
+ Mesh Index (1, 1, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00115325 +/- 2.4623e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.008093 +/- 5.4197e-05
+ Mesh Index (1, 1, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000142 +/- 1.21156e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000106 +/- 5.59926e-06
+ Mesh Index (1, 1, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000137 +/- 1.16925e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              4.275e-05 +/- 3.40701e-06
+ Mesh Index (1, 1, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00016725 +/- 1.37758e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0001185 +/- 6.12178e-06
+ Mesh Index (1, 1, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00016675 +/- 1.347e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              5.15e-05 +/- 3.76625e-06
+ Mesh Index (2, 1, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0011605 +/- 2.22158e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.007976 +/- 4.53406e-05
+ Mesh Index (2, 1, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00266075 +/- 3.12127e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0034015 +/- 3.03475e-05
+ Mesh Index (2, 1, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00068375 +/- 1.5327e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0118418 +/- 7.69869e-05
+ Mesh Index (2, 1, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00070575 +/- 1.47175e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0126528 +/- 8.02768e-05
+ Mesh Index (2, 1, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00082225 +/- 1.97653e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0061835 +/- 4.92929e-05
+ Mesh Index (2, 1, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0018765 +/- 3.00354e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00205625 +/- 2.66278e-05
+ Mesh Index (2, 1, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00085775 +/- 1.71715e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0140518 +/- 7.94488e-05
+ Mesh Index (2, 1, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000869 +/- 1.79074e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0168105 +/- 8.41194e-05
+ Mesh Index (2, 1, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              6.775e-05 +/- 4.93548e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00057475 +/- 1.36816e-05
+ Mesh Index (2, 1, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000174 +/- 8.06662e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0001815 +/- 8.06156e-06
+ Mesh Index (2, 1, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.4e-05 +/- 5.42144e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0006245 +/- 1.48569e-05
+ Mesh Index (2, 1, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00018825 +/- 8.72513e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000195 +/- 7.86986e-06
+ Mesh Index (3, 1, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00070575 +/- 1.47175e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0126528 +/- 8.02768e-05
+ Mesh Index (3, 1, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00068375 +/- 1.5327e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0118418 +/- 7.69869e-05
+ Mesh Index (3, 1, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00071125 +/- 1.55891e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.012713 +/- 7.27426e-05
+ Mesh Index (3, 1, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00072225 +/- 1.49232e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0119805 +/- 7.02488e-05
+ Mesh Index (3, 1, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001115 +/- 2.3377e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.008335 +/- 6.31233e-05
+ Mesh Index (3, 1, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00254425 +/- 3.74337e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00277675 +/- 3.17454e-05
+ Mesh Index (3, 1, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00105025 +/- 1.76029e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.018213 +/- 8.17047e-05
+ Mesh Index (3, 1, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00111 +/- 1.7526e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0211297 +/- 9.10064e-05
+ Mesh Index (3, 1, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              8.75e-05 +/- 6.0333e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0007375 +/- 1.62531e-05
+ Mesh Index (3, 1, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0002215 +/- 9.07472e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000253 +/- 8.5921e-06
+ Mesh Index (3, 1, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000101 +/- 6.81743e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00079325 +/- 1.64373e-05
+ Mesh Index (3, 1, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0002435 +/- 1.06528e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00028 +/- 9.29013e-06
+ Mesh Index (4, 1, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00072225 +/- 1.49232e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0119805 +/- 7.02488e-05
+ Mesh Index (4, 1, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00071125 +/- 1.55891e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.012713 +/- 7.27426e-05
+ Mesh Index (4, 1, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00118775 +/- 2.29963e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00805675 +/- 6.20744e-05
+ Mesh Index (4, 1, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0027125 +/- 3.58629e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00346475 +/- 3.87554e-05
+ Mesh Index (4, 1, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000818 +/- 2.15482e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00612375 +/- 4.88369e-05
+ Mesh Index (4, 1, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00187175 +/- 3.29126e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.002013 +/- 2.53078e-05
+ Mesh Index (4, 1, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00084575 +/- 1.59686e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0143135 +/- 8.00147e-05
+ Mesh Index (4, 1, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00087025 +/- 1.72409e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0170488 +/- 8.17095e-05
+ Mesh Index (4, 1, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.3e-05 +/- 5.43162e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00059025 +/- 1.51819e-05
+ Mesh Index (4, 1, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001785 +/- 8.58383e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00020475 +/- 7.62334e-06
+ Mesh Index (4, 1, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.525e-05 +/- 5.44499e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0006025 +/- 1.55662e-05
+ Mesh Index (4, 1, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00018475 +/- 8.6399e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00019125 +/- 7.59725e-06
+ Mesh Index (5, 1, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0027125 +/- 3.58629e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00346475 +/- 3.87554e-05
+ Mesh Index (5, 1, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00118775 +/- 2.29963e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00805675 +/- 6.20744e-05
+ Mesh Index (5, 1, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00140125 +/- 3.62006e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0007315 +/- 1.3879e-05
+ Mesh Index (5, 1, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001322 +/- 3.55514e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000301 +/- 8.86782e-06
+ Mesh Index (5, 1, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00138275 +/- 4.05267e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000718 +/- 1.64387e-05
+ Mesh Index (5, 1, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00131025 +/- 4.04642e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0002935 +/- 1.00646e-05
+ Mesh Index (5, 1, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.002678 +/- 3.64361e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00350275 +/- 3.32933e-05
+ Mesh Index (5, 1, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00117625 +/- 2.35161e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0081995 +/- 5.93685e-05
+ Mesh Index (5, 1, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00016 +/- 1.11409e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              9.425e-05 +/- 6.2222e-06
+ Mesh Index (5, 1, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001525 +/- 1.11226e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              4.275e-05 +/- 3.87294e-06
+ Mesh Index (5, 1, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001785 +/- 1.21108e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              9.725e-05 +/- 5.31894e-06
+ Mesh Index (5, 1, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000168 +/- 1.20564e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              4.175e-05 +/- 3.30177e-06
+ Mesh Index (1, 2, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00086475 +/- 1.92863e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.006258 +/- 4.99239e-05
+ Mesh Index (1, 2, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001951 +/- 3.1017e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0020405 +/- 2.59841e-05
+ Mesh Index (1, 2, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008625 +/- 1.46943e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0141683 +/- 7.97083e-05
+ Mesh Index (1, 2, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00087575 +/- 1.50334e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0169262 +/- 8.2169e-05
+ Mesh Index (1, 2, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00115325 +/- 2.4623e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.008093 +/- 5.4197e-05
+ Mesh Index (1, 2, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.002664 +/- 3.51864e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0035085 +/- 3.58758e-05
+ Mesh Index (1, 2, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00071 +/- 1.71455e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0121087 +/- 7.15465e-05
+ Mesh Index (1, 2, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00071875 +/- 1.66075e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0128925 +/- 7.55613e-05
+ Mesh Index (1, 2, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              6.7e-05 +/- 5.4731e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00058275 +/- 1.50693e-05
+ Mesh Index (1, 2, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00015975 +/- 8.4227e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00019625 +/- 7.6754e-06
+ Mesh Index (1, 2, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              8.2e-05 +/- 5.63817e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00064925 +/- 1.46932e-05
+ Mesh Index (1, 2, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00020425 +/- 9.19346e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00020475 +/- 8.17981e-06
+ Mesh Index (2, 2, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00087575 +/- 1.50334e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0169262 +/- 8.2169e-05
+ Mesh Index (2, 2, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008625 +/- 1.46943e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0141683 +/- 7.97083e-05
+ Mesh Index (2, 2, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00127725 +/- 2.1177e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.02326 +/- 9.33438e-05
+ Mesh Index (2, 2, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00127875 +/- 2.0164e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0244115 +/- 9.75554e-05
+ Mesh Index (2, 2, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000869 +/- 1.79074e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0168105 +/- 8.41194e-05
+ Mesh Index (2, 2, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00085775 +/- 1.71715e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0140518 +/- 7.94488e-05
+ Mesh Index (2, 2, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012555 +/- 2.06666e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0231385 +/- 9.18204e-05
+ Mesh Index (2, 2, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012835 +/- 1.98174e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0242587 +/- 9.37812e-05
+ Mesh Index (2, 2, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00013975 +/- 7.99102e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00121425 +/- 2.27516e-05
+ Mesh Index (2, 2, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000352 +/- 1.18186e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00041625 +/- 1.23187e-05
+ Mesh Index (2, 2, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00014 +/- 7.23788e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00124425 +/- 2.24313e-05
+ Mesh Index (2, 2, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00035775 +/- 1.27997e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00040425 +/- 1.22052e-05
+ Mesh Index (3, 2, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00127875 +/- 2.0164e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0244115 +/- 9.75554e-05
+ Mesh Index (3, 2, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00127725 +/- 2.1177e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.02326 +/- 9.33438e-05
+ Mesh Index (3, 2, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012695 +/- 2.06332e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0243262 +/- 9.61004e-05
+ Mesh Index (3, 2, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00125425 +/- 2.1174e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0232235 +/- 9.00369e-05
+ Mesh Index (3, 2, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00111 +/- 1.7526e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0211297 +/- 9.10064e-05
+ Mesh Index (3, 2, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00105025 +/- 1.76029e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.018213 +/- 8.17047e-05
+ Mesh Index (3, 2, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00150025 +/- 2.13387e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0275803 +/- 0.000108027
+ Mesh Index (3, 2, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001497 +/- 2.01646e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0288475 +/- 0.000109595
+ Mesh Index (3, 2, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000186 +/- 8.98184e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00149175 +/- 2.30816e-05
+ Mesh Index (3, 2, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00044275 +/- 1.32969e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00049775 +/- 1.29081e-05
+ Mesh Index (3, 2, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00018525 +/- 8.33348e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0015415 +/- 2.35726e-05
+ Mesh Index (3, 2, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00045875 +/- 1.34334e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00052325 +/- 1.2019e-05
+ Mesh Index (4, 2, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00125425 +/- 2.1174e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0232235 +/- 9.00369e-05
+ Mesh Index (4, 2, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012695 +/- 2.06332e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0243262 +/- 9.61004e-05
+ Mesh Index (4, 2, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00087375 +/- 1.58191e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.017162 +/- 8.88121e-05
+ Mesh Index (4, 2, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008495 +/- 1.60009e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0144367 +/- 8.34574e-05
+ Mesh Index (4, 2, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00087025 +/- 1.72409e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0170488 +/- 8.17095e-05
+ Mesh Index (4, 2, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00084575 +/- 1.59686e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0143135 +/- 8.00147e-05
+ Mesh Index (4, 2, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0013145 +/- 2.06964e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.02357 +/- 9.99604e-05
+ Mesh Index (4, 2, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00130325 +/- 2.03983e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0247462 +/- 9.93142e-05
+ Mesh Index (4, 2, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000151 +/- 8.16722e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.001204 +/- 2.23757e-05
+ Mesh Index (4, 2, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00037175 +/- 1.28069e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00040325 +/- 1.13148e-05
+ Mesh Index (4, 2, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00014275 +/- 7.87303e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.001167 +/- 2.05467e-05
+ Mesh Index (4, 2, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00035025 +/- 1.17955e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00038475 +/- 1.06344e-05
+ Mesh Index (5, 2, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008495 +/- 1.60009e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0144367 +/- 8.34574e-05
+ Mesh Index (5, 2, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00087375 +/- 1.58191e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.017162 +/- 8.88121e-05
+ Mesh Index (5, 2, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00087625 +/- 1.90771e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.006431 +/- 5.27731e-05
+ Mesh Index (5, 2, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0019765 +/- 2.90553e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.002121 +/- 2.80644e-05
+ Mesh Index (5, 2, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00117625 +/- 2.35161e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0081995 +/- 5.93685e-05
+ Mesh Index (5, 2, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.002678 +/- 3.64361e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00350275 +/- 3.32933e-05
+ Mesh Index (5, 2, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00076225 +/- 1.47743e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0123795 +/- 7.38762e-05
+ Mesh Index (5, 2, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00076425 +/- 1.59395e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0131418 +/- 7.51237e-05
+ Mesh Index (5, 2, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.375e-05 +/- 5.80177e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000617 +/- 1.65355e-05
+ Mesh Index (5, 2, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000177 +/- 9.35643e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00020725 +/- 9.27929e-06
+ Mesh Index (5, 2, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              8.3e-05 +/- 6.46249e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00060225 +/- 1.53039e-05
+ Mesh Index (5, 2, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001865 +/- 9.2271e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00020775 +/- 8.77623e-06
+ Mesh Index (1, 3, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00119525 +/- 2.1611e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0085425 +/- 5.96174e-05
+ Mesh Index (1, 3, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0026725 +/- 3.38686e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00287975 +/- 3.13116e-05
+ Mesh Index (1, 3, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00102775 +/- 1.87341e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0179212 +/- 8.96317e-05
+ Mesh Index (1, 3, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00109425 +/- 1.90878e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0208915 +/- 8.8354e-05
+ Mesh Index (1, 3, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00071875 +/- 1.66075e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0128925 +/- 7.55613e-05
+ Mesh Index (1, 3, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00071 +/- 1.71455e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0121087 +/- 7.15465e-05
+ Mesh Index (1, 3, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00071825 +/- 1.39551e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0127913 +/- 7.2537e-05
+ Mesh Index (1, 3, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00070175 +/- 1.34891e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0120228 +/- 7.13604e-05
+ Mesh Index (1, 3, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              9.625e-05 +/- 6.31996e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000798 +/- 1.72873e-05
+ Mesh Index (1, 3, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00022725 +/- 9.91039e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00027525 +/- 8.34252e-06
+ Mesh Index (1, 3, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              9.325e-05 +/- 6.44534e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00077325 +/- 1.75935e-05
+ Mesh Index (1, 3, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00023075 +/- 1.00918e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0002535 +/- 9.23935e-06
+ Mesh Index (2, 3, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00109425 +/- 1.90878e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0208915 +/- 8.8354e-05
+ Mesh Index (2, 3, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00102775 +/- 1.87341e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0179212 +/- 8.96317e-05
+ Mesh Index (2, 3, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00150775 +/- 2.233e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.02768 +/- 0.00011487
+ Mesh Index (2, 3, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001534 +/- 2.35263e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.02873 +/- 0.00011069
+ Mesh Index (2, 3, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012835 +/- 1.98174e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0242587 +/- 9.37812e-05
+ Mesh Index (2, 3, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012555 +/- 2.06666e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0231385 +/- 9.18204e-05
+ Mesh Index (2, 3, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00126275 +/- 1.91824e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0239467 +/- 0.000101531
+ Mesh Index (2, 3, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001246 +/- 1.94276e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0228407 +/- 9.67175e-05
+ Mesh Index (2, 3, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001675 +/- 7.69838e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0014885 +/- 2.28709e-05
+ Mesh Index (2, 3, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00042075 +/- 1.30195e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0004875 +/- 1.20184e-05
+ Mesh Index (2, 3, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000163 +/- 8.31418e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00144725 +/- 2.30174e-05
+ Mesh Index (2, 3, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00042 +/- 1.32335e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000499 +/- 1.38048e-05
+ Mesh Index (3, 3, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001534 +/- 2.35263e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.02873 +/- 0.00011069
+ Mesh Index (3, 3, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00150775 +/- 2.233e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.02768 +/- 0.00011487
+ Mesh Index (3, 3, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00156125 +/- 2.33674e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0291123 +/- 0.000113905
+ Mesh Index (3, 3, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00154875 +/- 2.2238e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.028006 +/- 0.000106728
+ Mesh Index (3, 3, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001497 +/- 2.01646e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0288475 +/- 0.000109595
+ Mesh Index (3, 3, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00150025 +/- 2.13387e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0275803 +/- 0.000108027
+ Mesh Index (3, 3, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001538 +/- 2.4439e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0289103 +/- 0.000120242
+ Mesh Index (3, 3, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0015225 +/- 2.21681e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.027763 +/- 0.000106895
+ Mesh Index (3, 3, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0002215 +/- 9.21212e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00173475 +/- 2.22853e-05
+ Mesh Index (3, 3, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0005255 +/- 1.47423e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00059475 +/- 1.30586e-05
+ Mesh Index (3, 3, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00019275 +/- 8.64136e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0016935 +/- 2.31917e-05
+ Mesh Index (3, 3, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00047775 +/- 1.43918e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0005495 +/- 1.20509e-05
+ Mesh Index (4, 3, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00154875 +/- 2.2238e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.028006 +/- 0.000106728
+ Mesh Index (4, 3, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00156125 +/- 2.33674e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0291123 +/- 0.000113905
+ Mesh Index (4, 3, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00109275 +/- 2.00326e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0212997 +/- 9.81087e-05
+ Mesh Index (4, 3, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001059 +/- 1.87845e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0184062 +/- 9.18603e-05
+ Mesh Index (4, 3, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00130325 +/- 2.03983e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0247462 +/- 9.93142e-05
+ Mesh Index (4, 3, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0013145 +/- 2.06964e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.02357 +/- 9.99604e-05
+ Mesh Index (4, 3, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00127825 +/- 2.00426e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0247005 +/- 0.000100206
+ Mesh Index (4, 3, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00128075 +/- 2.06693e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0234745 +/- 0.000100594
+ Mesh Index (4, 3, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001775 +/- 8.97897e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00146825 +/- 2.20927e-05
+ Mesh Index (4, 3, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000428 +/- 1.39121e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00051025 +/- 1.29567e-05
+ Mesh Index (4, 3, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001545 +/- 7.81531e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00142775 +/- 2.23261e-05
+ Mesh Index (4, 3, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000404 +/- 1.29473e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000485 +/- 1.21548e-05
+ Mesh Index (5, 3, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001059 +/- 1.87845e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0184062 +/- 9.18603e-05
+ Mesh Index (5, 3, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00109275 +/- 2.00326e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0212997 +/- 9.81087e-05
+ Mesh Index (5, 3, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00120875 +/- 2.36028e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0090215 +/- 6.36529e-05
+ Mesh Index (5, 3, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0027745 +/- 3.34679e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00303925 +/- 3.27467e-05
+ Mesh Index (5, 3, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00076425 +/- 1.59395e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0131418 +/- 7.51237e-05
+ Mesh Index (5, 3, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00076225 +/- 1.47743e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0123795 +/- 7.38762e-05
+ Mesh Index (5, 3, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000739 +/- 1.47643e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0131025 +/- 8.08573e-05
+ Mesh Index (5, 3, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0007325 +/- 1.5996e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0124832 +/- 7.96161e-05
+ Mesh Index (5, 3, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              9.725e-05 +/- 5.85844e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00079725 +/- 1.77581e-05
+ Mesh Index (5, 3, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000233 +/- 9.12944e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00026075 +/- 9.20098e-06
+ Mesh Index (5, 3, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00010425 +/- 6.72296e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000789 +/- 1.66367e-05
+ Mesh Index (5, 3, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000243 +/- 1.03703e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000263 +/- 9.29851e-06
+ Mesh Index (1, 4, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000845 +/- 2.07037e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00618825 +/- 5.03792e-05
+ Mesh Index (1, 4, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001912 +/- 2.97566e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00201 +/- 2.43509e-05
+ Mesh Index (1, 4, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008625 +/- 1.55258e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.01398 +/- 7.73875e-05
+ Mesh Index (1, 4, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00089125 +/- 1.64593e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.016762 +/- 8.60439e-05
+ Mesh Index (1, 4, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00070175 +/- 1.34891e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0120228 +/- 7.13604e-05
+ Mesh Index (1, 4, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00071825 +/- 1.39551e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0127913 +/- 7.2537e-05
+ Mesh Index (1, 4, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00117175 +/- 2.30593e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.007977 +/- 6.13764e-05
+ Mesh Index (1, 4, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.002673 +/- 3.81495e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00340675 +/- 3.4566e-05
+ Mesh Index (1, 4, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              8.425e-05 +/- 5.39376e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0006145 +/- 1.54236e-05
+ Mesh Index (1, 4, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001945 +/- 8.67323e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00019925 +/- 8.39117e-06
+ Mesh Index (1, 4, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.9e-05 +/- 6.09143e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00057775 +/- 1.46127e-05
+ Mesh Index (1, 4, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00017775 +/- 9.11745e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00020675 +/- 7.83528e-06
+ Mesh Index (2, 4, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00089125 +/- 1.64593e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.016762 +/- 8.60439e-05
+ Mesh Index (2, 4, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008625 +/- 1.55258e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.01398 +/- 7.73875e-05
+ Mesh Index (2, 4, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012595 +/- 2.00858e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0230032 +/- 9.87402e-05
+ Mesh Index (2, 4, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00127625 +/- 1.84681e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0242312 +/- 9.46585e-05
+ Mesh Index (2, 4, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001246 +/- 1.94276e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0228407 +/- 9.67175e-05
+ Mesh Index (2, 4, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00126275 +/- 1.91824e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0239467 +/- 0.000101531
+ Mesh Index (2, 4, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00085525 +/- 1.68663e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0168945 +/- 8.25685e-05
+ Mesh Index (2, 4, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00084725 +/- 1.60839e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.014164 +/- 8.01836e-05
+ Mesh Index (2, 4, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000147 +/- 7.66477e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00125625 +/- 2.17366e-05
+ Mesh Index (2, 4, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0003615 +/- 1.25048e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00041275 +/- 1.06214e-05
+ Mesh Index (2, 4, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00014375 +/- 7.78913e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0011835 +/- 1.9575e-05
+ Mesh Index (2, 4, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0003475 +/- 1.2034e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0003905 +/- 1.08807e-05
+ Mesh Index (3, 4, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00127625 +/- 1.84681e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0242312 +/- 9.46585e-05
+ Mesh Index (3, 4, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012595 +/- 2.00858e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0230032 +/- 9.87402e-05
+ Mesh Index (3, 4, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0013 +/- 1.97249e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0245505 +/- 0.000103538
+ Mesh Index (3, 4, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012985 +/- 2.01655e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0236037 +/- 8.99853e-05
+ Mesh Index (3, 4, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0015225 +/- 2.21681e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.027763 +/- 0.000106895
+ Mesh Index (3, 4, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.001538 +/- 2.4439e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0289103 +/- 0.000120242
+ Mesh Index (3, 4, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0010725 +/- 1.85083e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0211695 +/- 8.85441e-05
+ Mesh Index (3, 4, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00104925 +/- 1.77237e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0181665 +/- 8.94716e-05
+ Mesh Index (3, 4, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00019475 +/- 8.42792e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00148675 +/- 2.53555e-05
+ Mesh Index (3, 4, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000456 +/- 1.29483e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000517 +/- 1.3283e-05
+ Mesh Index (3, 4, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00017375 +/- 7.98819e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00149625 +/- 2.57157e-05
+ Mesh Index (3, 4, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0004425 +/- 1.28909e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00049925 +/- 1.23571e-05
+ Mesh Index (4, 4, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012985 +/- 2.01655e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0236037 +/- 8.99853e-05
+ Mesh Index (4, 4, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0013 +/- 1.97249e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0245505 +/- 0.000103538
+ Mesh Index (4, 4, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00086475 +/- 1.72216e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0173228 +/- 9.64566e-05
+ Mesh Index (4, 4, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008425 +/- 1.69197e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0144775 +/- 8.49821e-05
+ Mesh Index (4, 4, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00128075 +/- 2.06693e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0234745 +/- 0.000100594
+ Mesh Index (4, 4, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00127825 +/- 2.00426e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0247005 +/- 0.000100206
+ Mesh Index (4, 4, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008945 +/- 1.76787e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0173573 +/- 8.62722e-05
+ Mesh Index (4, 4, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00085825 +/- 1.78765e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0145415 +/- 7.58587e-05
+ Mesh Index (4, 4, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000149 +/- 7.33238e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0012935 +/- 2.23053e-05
+ Mesh Index (4, 4, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0003835 +/- 1.2878e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0004425 +/- 1.2625e-05
+ Mesh Index (4, 4, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00015225 +/- 8.32217e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0012115 +/- 2.3654e-05
+ Mesh Index (4, 4, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00035775 +/- 1.27751e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000412 +/- 1.20209e-05
+ Mesh Index (5, 4, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008425 +/- 1.69197e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0144775 +/- 8.49821e-05
+ Mesh Index (5, 4, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00086475 +/- 1.72216e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0173228 +/- 9.64566e-05
+ Mesh Index (5, 4, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00088075 +/- 1.94254e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00644375 +/- 4.95507e-05
+ Mesh Index (5, 4, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.002015 +/- 2.83575e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.002094 +/- 2.75657e-05
+ Mesh Index (5, 4, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0007325 +/- 1.5996e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0124832 +/- 7.96161e-05
+ Mesh Index (5, 4, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.000739 +/- 1.47643e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0131025 +/- 8.08573e-05
+ Mesh Index (5, 4, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00118075 +/- 2.28873e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00827675 +/- 5.89724e-05
+ Mesh Index (5, 4, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00272125 +/- 3.4999e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0035515 +/- 3.35334e-05
+ Mesh Index (5, 4, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.275e-05 +/- 5.5569e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00061025 +/- 1.48455e-05
+ Mesh Index (5, 4, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00018475 +/- 8.79125e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0001975 +/- 8.08832e-06
+ Mesh Index (5, 4, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.85e-05 +/- 5.82955e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00058975 +/- 1.42276e-05
+ Mesh Index (5, 4, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00019075 +/- 9.36473e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00018525 +/- 7.34811e-06
+ Mesh Index (1, 5, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0013205 +/- 4.23615e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00068675 +/- 1.54638e-05
+ Mesh Index (1, 5, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012645 +/- 4.07647e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00028225 +/- 9.47688e-06
+ Mesh Index (1, 5, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00264825 +/- 3.6339e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00343875 +/- 3.42754e-05
+ Mesh Index (1, 5, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0011695 +/- 2.35984e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0079815 +/- 5.95664e-05
+ Mesh Index (1, 5, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.002673 +/- 3.81495e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00340675 +/- 3.4566e-05
+ Mesh Index (1, 5, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00117175 +/- 2.30593e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.007977 +/- 6.13764e-05
+ Mesh Index (1, 5, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0013215 +/- 3.60181e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00070675 +/- 1.598e-05
+ Mesh Index (1, 5, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0012495 +/- 3.60102e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00029375 +/- 9.53002e-06
+ Mesh Index (1, 5, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00017275 +/- 1.25253e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0001005 +/- 5.4449e-06
+ Mesh Index (1, 5, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00017175 +/- 1.22247e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              4.575e-05 +/- 3.81378e-06
+ Mesh Index (1, 5, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00016525 +/- 1.13984e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0001055 +/- 5.86479e-06
+ Mesh Index (1, 5, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00015875 +/- 1.13168e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              4.4e-05 +/- 3.72685e-06
+ Mesh Index (2, 5, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0011695 +/- 2.35984e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0079815 +/- 5.95664e-05
+ Mesh Index (2, 5, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00264825 +/- 3.6339e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00343875 +/- 3.42754e-05
+ Mesh Index (2, 5, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00072225 +/- 1.6563e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0119835 +/- 8.15438e-05
+ Mesh Index (2, 5, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0007555 +/- 1.59805e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0127467 +/- 7.95118e-05
+ Mesh Index (2, 5, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00084725 +/- 1.60839e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.014164 +/- 8.01836e-05
+ Mesh Index (2, 5, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00085525 +/- 1.68663e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0168945 +/- 8.25685e-05
+ Mesh Index (2, 5, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00085175 +/- 1.79662e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0061205 +/- 5.60052e-05
+ Mesh Index (2, 5, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00191075 +/- 2.86262e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.001998 +/- 2.82194e-05
+ Mesh Index (2, 5, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.225e-05 +/- 5.20554e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000592 +/- 1.41663e-05
+ Mesh Index (2, 5, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00017375 +/- 8.327e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0002015 +/- 8.25101e-06
+ Mesh Index (2, 5, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.675e-05 +/- 5.69181e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0005745 +/- 1.46654e-05
+ Mesh Index (2, 5, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00018225 +/- 7.94056e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000188 +/- 7.93535e-06
+ Mesh Index (3, 5, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0007555 +/- 1.59805e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0127467 +/- 7.95118e-05
+ Mesh Index (3, 5, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00072225 +/- 1.6563e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0119835 +/- 8.15438e-05
+ Mesh Index (3, 5, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00073575 +/- 1.47397e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0130068 +/- 7.02604e-05
+ Mesh Index (3, 5, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00072875 +/- 1.57972e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.012265 +/- 6.80027e-05
+ Mesh Index (3, 5, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00104925 +/- 1.77237e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0181665 +/- 8.94716e-05
+ Mesh Index (3, 5, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0010725 +/- 1.85083e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0211695 +/- 8.85441e-05
+ Mesh Index (3, 5, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0011735 +/- 2.27089e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.008479 +/- 6.14261e-05
+ Mesh Index (3, 5, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00260875 +/- 3.66421e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00282875 +/- 3.13824e-05
+ Mesh Index (3, 5, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001085 +/- 6.86472e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00078625 +/- 1.55508e-05
+ Mesh Index (3, 5, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00023925 +/- 9.89821e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000266 +/- 8.42317e-06
+ Mesh Index (3, 5, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              8.875e-05 +/- 6.18433e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00080825 +/- 1.73197e-05
+ Mesh Index (3, 5, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0002345 +/- 9.55932e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00027725 +/- 9.60133e-06
+ Mesh Index (4, 5, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00072875 +/- 1.57972e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.012265 +/- 6.80027e-05
+ Mesh Index (4, 5, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00073575 +/- 1.47397e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0130068 +/- 7.02604e-05
+ Mesh Index (4, 5, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00117075 +/- 2.28395e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00815575 +/- 5.54699e-05
+ Mesh Index (4, 5, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00270625 +/- 3.44591e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00350725 +/- 3.43486e-05
+ Mesh Index (4, 5, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00085825 +/- 1.78765e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0145415 +/- 7.58587e-05
+ Mesh Index (4, 5, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008945 +/- 1.76787e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0173573 +/- 8.62722e-05
+ Mesh Index (4, 5, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0008855 +/- 2.10126e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00637 +/- 5.16536e-05
+ Mesh Index (4, 5, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00198475 +/- 3.01758e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00206625 +/- 2.47727e-05
+ Mesh Index (4, 5, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              7.2e-05 +/- 5.52109e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0006085 +/- 1.60249e-05
+ Mesh Index (4, 5, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00017875 +/- 8.64891e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0002045 +/- 8.13045e-06
+ Mesh Index (4, 5, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              8.225e-05 +/- 5.81215e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00060325 +/- 1.51793e-05
+ Mesh Index (4, 5, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00018975 +/- 9.05245e-06
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0002025 +/- 7.71468e-06
+ Mesh Index (5, 5, 1) Outgoing, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00270625 +/- 3.44591e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00350725 +/- 3.43486e-05
+ Mesh Index (5, 5, 1) Incoming, x-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00117075 +/- 2.28395e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00815575 +/- 5.54699e-05
+ Mesh Index (5, 5, 1) Outgoing, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00135525 +/- 4.36716e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0007425 +/- 1.48093e-05
+ Mesh Index (5, 5, 1) Incoming, x-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00129275 +/- 4.32002e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00030375 +/- 9.19456e-06
+ Mesh Index (5, 5, 1) Outgoing, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00272125 +/- 3.4999e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0035515 +/- 3.35334e-05
+ Mesh Index (5, 5, 1) Incoming, y-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00118075 +/- 2.28873e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00827675 +/- 5.89724e-05
+ Mesh Index (5, 5, 1) Outgoing, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00134125 +/- 3.79027e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.000721 +/- 1.47226e-05
+ Mesh Index (5, 5, 1) Incoming, y-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00127625 +/- 3.6552e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.0002995 +/- 9.91794e-06
+ Mesh Index (5, 5, 1) Outgoing, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00017475 +/- 1.28286e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00010875 +/- 5.79635e-06
+ Mesh Index (5, 5, 1) Incoming, z-min
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001655 +/- 1.28598e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              4.525e-05 +/- 3.6076e-06
+ Mesh Index (5, 5, 1) Outgoing, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.0001695 +/- 1.33554e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              0.00010425 +/- 5.39609e-06
+ Mesh Index (5, 5, 1) Incoming, z-max
+   Incoming Energy [0, 0.625)
+     Total Material
+       Current                              0.00016825 +/- 1.36041e-05
+   Incoming Energy [0.625, 20000000)
+     Total Material
+       Current                              4.2e-05 +/- 3.1591e-06

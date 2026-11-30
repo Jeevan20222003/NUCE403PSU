@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material id="1" name="UO2" depletable="true" volume="350650.31734626595" temperature="293.6">
+      <density value="10.4" units="g/cm3"/>
+      <nuclide name="U234" wo="0.001019704181746283"/>
+      <nuclide name="U235" wo="0.11457350356699808"/>
+      <nuclide name="U238" wo="0.7657414350743178"/>
+      <nuclide name="O16" wo="0.11835052289123328"/>
+      <nuclide name="O17" wo="4.778469259671388e-05"/>
+      <nuclide name="O18" wo="0.0002670495931078231"/>
+    </material>
+    <material id="2" temperature="293.6">
+      <density value="0.001" units="g/cm3"/>
+      <nuclide name="He3" ao="2e-06"/>
+      <nuclide name="He4" ao="0.999998"/>
+    </material>
+    <material id="3" temperature="293.6">
+      <density value="6.56" units="g/cm3"/>
+      <nuclide name="Zr90" wo="0.49808619229319734"/>
+      <nuclide name="Zr91" wo="0.109829857451809"/>
+      <nuclide name="Zr92" wo="0.1697227906772194"/>
+      <nuclide name="Zr94" wo="0.17574431795483936"/>
+      <nuclide name="Zr96" wo="0.02891684162293497"/>
+      <nuclide name="Sn112" wo="0.00013258696500899892"/>
+      <nuclide name="Sn114" wo="9.18244938630758e-05"/>
+      <nuclide name="Sn115" wo="4.771905899254868e-05"/>
+      <nuclide name="Sn116" wo="0.0020584231441515095"/>
+      <nuclide name="Sn117" wo="0.0010966473380910862"/>
+      <nuclide name="Sn118" wo="0.003487981278597598"/>
+      <nuclide name="Sn119" wo="0.0012475771051862219"/>
+      <nuclide name="Sn120" wo="0.004771539508846636"/>
+      <nuclide name="Sn122" wo="0.000689409486231945"/>
+      <nuclide name="Sn124" wo="0.0008762916210303822"/>
+      <nuclide name="Fe54" wo="0.00011855672267684395"/>
+      <nuclide name="Fe56" wo="0.0019299321043708116"/>
+      <nuclide name="Fe57" wo="4.5367740887167366e-05"/>
+      <nuclide name="Fe58" wo="6.143432065177235e-06"/>
+      <nuclide name="Cr50" wo="4.5910552849901444e-05"/>
+      <nuclide name="Cr52" wo="0.0009206929858648049"/>
+      <nuclide name="Cr53" wo="0.00010640945500542703"/>
+      <nuclide name="Cr54" wo="2.6987006279866758e-05"/>
+    </material>
+    <material id="4" temperature="293.6">
+      <density value="0.998" units="g/cm3"/>
+      <nuclide name="H1" ao="1.99968852"/>
+      <nuclide name="H2" ao="0.00031148"/>
+      <nuclide name="O16" ao="0.9976206"/>
+      <nuclide name="O17" ao="0.000379"/>
+      <nuclide name="O18" ao="0.0020004"/>
+      <sab name="c_H_in_H2O"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="1" material="1" region="-1 8 -9" universe="1"/>
+    <cell id="2" material="2" region="1 -2 8 -9" universe="1"/>
+    <cell id="3" material="3" region="2 -3 8 -9" universe="1"/>
+    <cell id="4" material="4" region="3 4 -5 6 -7 8 -9" universe="1"/>
+    <surface id="1" type="z-cylinder" coeffs="0.0 0.0 0.4096"/>
+    <surface id="2" type="z-cylinder" coeffs="0.0 0.0 0.418"/>
+    <surface id="3" type="z-cylinder" coeffs="0.0 0.0 0.475"/>
+    <surface id="4" name="minimum x" type="x-plane" boundary="reflective" coeffs="-0.5"/>
+    <surface id="5" name="maximum x" type="x-plane" boundary="reflective" coeffs="0.5"/>
+    <surface id="6" name="minimum y" type="y-plane" boundary="reflective" coeffs="-0.5"/>
+    <surface id="7" name="maximum y" type="y-plane" boundary="reflective" coeffs="0.5"/>
+    <surface id="8" type="z-plane" boundary="reflective" coeffs="-1"/>
+    <surface id="9" type="z-plane" boundary="reflective" coeffs="1"/>
+  </geometry>
+  <settings>
+    <run_mode>eigenvalue</run_mode>
+    <particles>20000</particles>
+    <batches>150</batches>
+    <inactive>30</inactive>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="point">
+        <parameters>0.0 0.0 0.0</parameters>
+      </space>
+    </source>
+    <output>
+      <tallies>false</tallies>
+    </output>
+    <temperature_method>interpolation</temperature_method>
+  </settings>
+  </model>
