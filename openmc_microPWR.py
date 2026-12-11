@@ -82,15 +82,20 @@ def make_fuel(enr, T):
 
 
 def build_model(state="CZP", rods="ACO", enr=19.75, particles=20000, inactive=50, batches=250,
-                depth=None, hold=None):
+                depth=None, hold=None, pitch=PITCH, factors=False):
     """depth: rod insertion in cm from the top of the active core (0 = all out, H_ACT = all in).
     If depth is None, `rods` (ACO/ACI) sets full in/out.
     hold: GT_GROUPS names forming a holding bank that is fully inserted; the other guide tubes form
-    the regulating bank that `depth` (or `rods`) controls. hold=None: all rods move as one bank."""
+    the regulating bank that `depth` (or `rods`) controls. hold=None: all rods move as one bank.
+    pitch: pin pitch in cm; factors: tally the six-factor formula."""
     if depth is not None and not 0.0 <= depth <= H_ACT:
         raise ValueError(f"depth must be between 0 and {H_ACT} cm")
     hold_pos = set().union(*(GT_GROUPS[g] for g in hold)) if hold else set()
     T_fuel, T_mod, rho_w = STATES[state]
+    # Pin pitch can be varied (fuel-to-moderator ratio study). Pin dimensions stay fixed;
+    # the radial water reflector keeps the same thickness as at the 1.26 cm design pitch.
+    a_pitch = N * pitch
+    r_out = R_OUT + np.hypot(2.5, 1.5) * (a_pitch - A_PITCH)
 
     fuel = make_fuel(enr, T_fuel)
 
@@ -163,8 +168,8 @@ def build_model(state="CZP", rods="ACO", enr=19.75, particles=20000, inactive=50
         return guide_tube if (i, j) in GT_POS else fuel_pin
 
     asm = openmc.RectLattice(name="17x17 assembly")
-    asm.pitch = (PITCH, PITCH)
-    asm.lower_left = (-A_PITCH / 2, -A_PITCH / 2)
+    asm.pitch = (pitch, pitch)
+    asm.lower_left = (-a_pitch / 2, -a_pitch / 2)
     asm.universes = [[lattice_universe(i, j) for j in range(N)] for i in range(N)]
     asm.outer = water_u
     asm_u = openmc.Universe(name="assembly", cells=[openmc.Cell(fill=asm)])
@@ -175,12 +180,12 @@ def build_model(state="CZP", rods="ACO", enr=19.75, particles=20000, inactive=50
               [1, 1, 1, 1, 1],
               [0, 1, 1, 1, 0]]
     core = openmc.RectLattice(name="core")
-    core.pitch = (A_PITCH, A_PITCH)
-    core.lower_left = (-2.5 * A_PITCH, -2.5 * A_PITCH)
+    core.pitch = (a_pitch, a_pitch)
+    core.lower_left = (-2.5 * a_pitch, -2.5 * a_pitch)
     core.universes = [[asm_u if v else water_u for v in row] for row in layout]
     core.outer = water_u
 
-    outer = openmc.ZCylinder(r=R_OUT, boundary_type="vacuum")
+    outer = openmc.ZCylinder(r=r_out, boundary_type="vacuum")
     z_act_lo = openmc.ZPlane(z0=-H_ACT / 2)
     z_act_hi = openmc.ZPlane(z0=H_ACT / 2)
     z_lo = openmc.ZPlane(z0=-H_ACT / 2 - T_AX, boundary_type="vacuum")
@@ -197,7 +202,7 @@ def build_model(state="CZP", rods="ACO", enr=19.75, particles=20000, inactive=50
     settings.inactive = inactive
     settings.batches = batches
     settings.temperature = {"method": "interpolation"}
-    half = 2.5 * A_PITCH
+    half = 2.5 * a_pitch
     settings.source = openmc.IndependentSource(
         space=openmc.stats.Box([-half, -half, -H_ACT / 2], [half, half, H_ACT / 2]),
         constraints={"fissionable": True})
@@ -222,8 +227,66 @@ def build_model(state="CZP", rods="ACO", enr=19.75, particles=20000, inactive=50
     t_spec.scores = ["flux"]
     tallies.append(t_spec)
 
+    if factors:
+        # Six-factor tallies, thermal cutoff 0.625 eV. "Core" = the 21 assembly cells of a
+        # 5x5x1 mesh over the active height; leakage = net current out of those cells.
+        e2 = openmc.EnergyFilter([0.0, 0.625, 2.0e7])
+        cmesh = openmc.RegularMesh(name="core mesh")
+        cmesh.lower_left = (-half, -half, -H_ACT / 2)
+        cmesh.upper_right = (half, half, H_ACT / 2)
+        cmesh.dimension = (5, 5, 1)
+        t = openmc.Tally(name="6f core"); t.filters = [openmc.MeshFilter(cmesh), e2]
+        t.scores = ["absorption", "nu-fission"]; tallies.append(t)
+        t = openmc.Tally(name="6f fuel"); t.filters = [openmc.MaterialFilter([fuel]), e2]
+        t.scores = ["absorption"]; tallies.append(t)
+        t = openmc.Tally(name="6f leak"); t.filters = [openmc.MeshSurfaceFilter(cmesh), e2]
+        t.scores = ["current"]; tallies.append(t)
+
     return openmc.Model(geometry, materials, settings, tallies)
 
+
+CORNERS = {(1, 1), (1, 5), (5, 1), (5, 5)}  # mesh cells (x, y) that hold no assembly
+
+
+def six_factors(sp):
+    """Six-factor breakdown for the core (21 assemblies), all rates per source neutron.
+    Raw tally arrays: the energy filter is last, so row = filter_bin * 2 + (0 thermal, 1 fast)."""
+    t = sp.get_tally(name="6f core")
+    m = t.mean[:, 0, :].reshape(-1, 2, 2)                     # [mesh cell, energy, score]
+    core = np.array([(x, y) not in CORNERS for x, y, _ in t.filters[0].bins])
+    abs_th, abs_all = m[core, 0, 0].sum(), m[core, :, 0].sum()
+    nf_th, nf_all = m[core, 0, 1].sum(), m[core, :, 1].sum()
+    fuel_abs_th = sp.get_tally(name="6f fuel").mean[0, 0, 0]
+
+    # net current out of the core: faces of assembly cells that border a non-assembly cell
+    t = sp.get_tally(name="6f leak")
+    c = t.mean[:, 0, 0].reshape(-1, 2)                        # [surface bin, energy]
+    step = {"x-min": (-1, 0), "x-max": (1, 0), "y-min": (0, -1), "y-max": (0, 1)}
+    leak = np.zeros(2)                                        # [thermal, fast]
+    for (x, y, _, surf), v in zip(t.filters[0].bins, c):
+        if (x, y) in CORNERS:
+            continue
+        face, direction = surf.split()
+        if face in step:
+            nx, ny = x + step[face][0], y + step[face][1]
+            if 1 <= nx <= 5 and 1 <= ny <= 5 and (nx, ny) not in CORNERS:
+                continue  # internal face between two assemblies
+        leak += v if direction == "out" else -v
+    leak_th, leak_all = leak[0], leak.sum()
+
+    f6 = {
+        "eps": nf_all / nf_th,                                   # fast fission factor
+        "p": (abs_th + leak_th) / (abs_all + leak_th),           # resonance escape probability
+        "f": fuel_abs_th / abs_th,                               # thermal utilization
+        "eta": nf_th / fuel_abs_th,                              # reproduction factor
+        "P_FNL": (abs_all + leak_th) / (abs_all + leak_all),     # fast non-leakage probability
+        "P_TNL": abs_th / (abs_th + leak_th),                    # thermal non-leakage probability
+    }
+    f6["k_inf_4f"] = f6["eps"] * f6["p"] * f6["f"] * f6["eta"]
+    f6["P_NL"] = f6["P_FNL"] * f6["P_TNL"]
+    f6["k_6f"] = f6["k_inf_4f"] * f6["P_NL"]
+    f6["leak_frac"] = leak_all / (abs_all + leak_all)
+    return {k: float(v) for k, v in f6.items()}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
@@ -235,14 +298,19 @@ if __name__ == "__main__":
                     help="rod insertion from the top of the core, cm (overrides --rods)")
     ap.add_argument("--hold", default=None,
                     help="comma-separated GT_GROUPS fully inserted as a holding bank, e.g. off63,diag3")
+    ap.add_argument("--pitch", type=float, default=PITCH, help="pin pitch in cm")
+    ap.add_argument("--factors", action="store_true", help="tally the six-factor formula")
     ap.add_argument("--no-plot", action="store_true")
     a = ap.parse_args()
     assert a.enr < 19.75 + 1e-9, "enrichment must be below 19.75 wt%"
     hold = a.hold.split(",") if a.hold else None
 
-    model = build_model(a.state, a.rods, a.enr, particles=a.particles, depth=a.depth, hold=hold)
+    model = build_model(a.state, a.rods, a.enr, particles=a.particles, depth=a.depth, hold=hold,
+                        pitch=a.pitch, factors=a.factors)
     if not a.no_plot:
         ru = model.geometry.root_universe
+        A_PITCH = N * a.pitch
+        R_OUT = R_OUT + np.hypot(2.5, 1.5) * (A_PITCH - N * PITCH)
         ru.plot(origin=(0, 0, 0), width=(2 * R_OUT, 2 * R_OUT), pixels=(4000, 4000),
                 color_by="material").figure.savefig("core_xy.png", dpi=300)
         ru.plot(origin=(0, 0, 0), width=(A_PITCH, A_PITCH), pixels=(1500, 1500),
@@ -252,7 +320,9 @@ if __name__ == "__main__":
     sp = model.run()
     with openmc.StatePoint(sp) as s:
         out = {"state": a.state, "rods": a.rods if a.depth is None else f"depth {a.depth} cm",
-               "hold": a.hold, "enr": a.enr, "k": s.keff.n, "sigma": s.keff.s}
+               "hold": a.hold, "enr": a.enr, "pitch": a.pitch, "k": s.keff.n, "sigma": s.keff.s}
+        if a.factors:
+            out.update(six_factors(s))
     with open("keff.json", "w") as f:
         json.dump(out, f, indent=2)
     print(out)
