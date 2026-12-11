@@ -1,0 +1,242 @@
+[
+  {
+    "check": "1. time to saturation, Way-Wigner energy balance (s)",
+    "value": 13427.027717268924,
+    "reference": 13470.347552483505,
+    "error": -0.0032159404236451316,
+    "tolerance": 0.02,
+    "kind": "rel",
+    "pass": true,
+    "detail": "(hand: all water and fuel heated from their t = 600 s values to T_sat by 2.874 GJ)"
+  },
+  {
+    "check": "2. time to saturation at constant power, no feedback (s)",
+    "value": 145.92123805638417,
+    "reference": 144.6214758548053,
+    "error": 0.00898733880218296,
+    "tolerance": 0.03,
+    "kind": "rel",
+    "pass": true,
+    "detail": "(quasi-steady end state; the loop lags the core slightly)"
+  },
+  {
+    "check": "3. energy balance over the whole baseline transient (rel.)",
+    "value": 3811882327.285309,
+    "reference": 3811882327.2539115,
+    "error": 8.236703021339979e-12,
+    "tolerance": 1e-05,
+    "kind": "rel",
+    "pass": true,
+    "detail": "(3.812 GJ)"
+  },
+  {
+    "check": "4. hot-channel outlet, direct enthalpy integral (K)",
+    "value": 599.0042140337009,
+    "reference": 599.0039239415303,
+    "error": 0.0002900921706441295,
+    "tolerance": 0.05,
+    "kind": "abs",
+    "pass": true,
+    "detail": "(subchannel flow 32.59 g/s, hot-pin power 8.07 kW)"
+  },
+  {
+    "check": "5. hot-spot centerline, constant-property hand calc (K)",
+    "value": 1037.3913610523057,
+    "reference": 1038.9159767380188,
+    "error": -0.0014675062467516316,
+    "tolerance": 0.03,
+    "kind": "rel",
+    "pass": true,
+    "detail": "(q' 122.8 W/cm, wall 619.6 K)"
+  },
+  {
+    "check": "6a. coolant slope of the fit at 565 K vs OpenMC (pcm/K)",
+    "value": -91.58949016642276,
+    "reference": -91.83730614972573,
+    "error": 0.24781598330297072,
+    "tolerance": 2.1280111033655085,
+    "kind": "abs",
+    "pass": true,
+    "detail": "(tol 2 sigma)"
+  },
+  {
+    "check": "6b. fuel slope of the fit at 650 K vs OpenMC (pcm/K)",
+    "value": -2.13317304120331,
+    "reference": -2.1440291439299153,
+    "error": 0.010856102726605421,
+    "tolerance": 0.21580923133648608,
+    "kind": "abs",
+    "pass": true,
+    "detail": "(tol 2 sigma)"
+  },
+  {
+    "check": "7a. coolant fit vs OpenMC points, max |residual/sigma| (7 points)",
+    "value": 1.1174497703148565,
+    "reference": 0.0,
+    "error": 1.1174497703148565,
+    "tolerance": 2.5,
+    "kind": "abs",
+    "pass": true,
+    "detail": "(residuals [-6.8, 17.0, -6.0, -8.9, 13.3, -11.9, 3.4] pcm, offset -17.0 pcm)"
+  },
+  {
+    "check": "7b. leave-one-out prediction, max |error/sigma|",
+    "value": 1.6287906324462076,
+    "reference": 0.0,
+    "error": 1.6287906324462076,
+    "tolerance": 3.0,
+    "kind": "abs",
+    "pass": true,
+    "detail": "(per point [-1.63, 1.56, -0.53, -0.94, 1.21, -1.02, 0.62])"
+  },
+  {
+    "check": "8. d ln P/dt at 900 s vs inhour + prompt-jump term, rho = -1.43 $ (1/s)",
+    "value": -0.013692512125478729,
+    "reference": -0.013373069430142406,
+    "error": 0.023887013897969513,
+    "tolerance": 0.05,
+    "kind": "rel",
+    "pass": true,
+    "detail": "(gap +14.8% at 300 s, +3.8% at 600 s, +2.4% at 900 s)"
+  },
+  {
+    "check": "9. heat at 600 s vs Way-Wigner 0.0622 t^-0.2",
+    "value": 0.0175320567233939,
+    "reference": 0.01730454300892482,
+    "error": 0.01314762917181572,
+    "tolerance": 0.05,
+    "kind": "rel",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "9. heat at 3600 s vs Way-Wigner 0.0622 t^-0.2",
+    "value": 0.012116361718599571,
+    "reference": 0.012092883932585808,
+    "error": 0.001941454672404471,
+    "tolerance": 0.05,
+    "kind": "rel",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "10. C_i/C_i(0) ordered by decay constant, 30 s < t, C_i > 1e-8 C_i(0) (1 = yes)",
+    "value": 1.0,
+    "reference": 1.0,
+    "error": 0.0,
+    "tolerance": 0.0,
+    "kind": "abs",
+    "pass": true,
+    "detail": "(checked to t = 1171 s)"
+  },
+  {
+    "check": "11a. time to saturation, rtol 1e-8 vs 1e-10 + 5 s step cap (s)",
+    "value": 13427.027717268924,
+    "reference": 13427.027717261448,
+    "error": 7.47604644857347e-09,
+    "tolerance": 1.0,
+    "kind": "abs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "11b. heat at 60 s from the dense solution, rtol 1e-8 vs 1e-10 (rel.)",
+    "value": 0.20253003675538667,
+    "reference": 0.20253003690086804,
+    "error": -7.183200041407394e-10,
+    "tolerance": 1e-06,
+    "kind": "rel",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "12. hot-channel outlet, 60 vs 30 nodes (K)",
+    "value": 599.0042140337009,
+    "reference": 599.00507768316,
+    "error": -0.0008636494591200972,
+    "tolerance": 0.05,
+    "kind": "abs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "12. hot-channel outlet, 60 vs 120 nodes (K)",
+    "value": 599.0042140337009,
+    "reference": 599.0039964675273,
+    "error": 0.00021756617366008868,
+    "tolerance": 0.05,
+    "kind": "abs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "12. pellet average at the hot spot, 21 vs 81 radial rings (K)",
+    "value": 902.8816892927152,
+    "reference": 902.8697161849634,
+    "error": 0.011973107751828138,
+    "tolerance": 0.5,
+    "kind": "abs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "13. peak centerline, raw vs smoothed axial shape (K)",
+    "value": 1037.3913610523057,
+    "reference": 1034.305103884466,
+    "error": 3.086257167839676,
+    "tolerance": 40.0,
+    "kind": "abs",
+    "pass": true,
+    "detail": "(difference = statistical noise in single 2-cm nodes; raw is the conservative value)"
+  },
+  {
+    "check": "14. recovery: time to criticality vs cooling to T* (s)",
+    "value": 42.749483873936015,
+    "reference": 40.7554265713975,
+    "error": 0.0489274059994249,
+    "tolerance": 0.15,
+    "kind": "rel",
+    "pass": true,
+    "detail": "(T* = 566.97 K zero-power critical; coolant 581.4 K at restart; nodes not uniform -> 15%)"
+  },
+  {
+    "check": "15a. recovery: fission power 1 h after restart (P/P0)",
+    "value": 1.0009521781818622,
+    "reference": 1.0,
+    "error": 0.0009521781818622177,
+    "tolerance": 0.01,
+    "kind": "abs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "15b. recovery: core coolant 1 h after restart (K)",
+    "value": 565.0000197668602,
+    "reference": 565.0,
+    "error": 1.976686019133922e-05,
+    "tolerance": 0.5,
+    "kind": "abs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "15c. recovery: average fuel 1 h after restart (K)",
+    "value": 650.0000170620707,
+    "reference": 650.0,
+    "error": 1.7062070696738374e-05,
+    "tolerance": 0.5,
+    "kind": "abs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "16. recovery: energy balance through the restart (J)",
+    "value": 1079.4615686663926,
+    "reference": 1079.4625833811208,
+    "error": -0.0010147147281713842,
+    "tolerance": 720000.0000000001,
+    "kind": "abs",
+    "pass": true,
+    "detail": "(tol 1e-5 of the heat removed in 1 h)"
+  }
+]

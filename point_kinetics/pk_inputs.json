@@ -1,5 +1,5 @@
 {
-  "_about": "Inputs for pk_solver.py. kinetics and feedback come from OpenMC 0.15.3 / ENDF/B-VIII.0 runs at the HFP two-bank critical state (13.00 wt%, BOL, xenon-free; holding bank off63+diag3+axis3, regulating bank at 50.62 cm). plant values are PLACEHOLDERS until the group fixes them.",
+  "_about": "Inputs for pk_solver.py and ulohs_analysis.py. kinetics and feedback come from OpenMC 0.15.3 / ENDF/B-VIII.0 runs at the HFP two-bank critical state (13.00 wt%, BOL, xenon-free; holding bank off63+diag3+axis3, regulating bank at 50.62 cm). Plant inputs, scenario and pass/fail criteria were settled on 2026-12-11 by the point-kinetics lead (the defaults proposed during the analysis).",
   "kinetics": {
     "source": "IFP tallies, 20,000 particles x 250 batches (openmc-work/two_bank/summary.json)",
     "Lambda_s": 1.2149445202306193e-05,
@@ -28,7 +28,11 @@
       0.84949,
       2.853
     ],
-    "lambda_source": "U-235 delayed-neutron decay constants, ENDF/B-VIII.0 (U-238 values differ by <7%)"
+    "lambda_source": "U-235 delayed-neutron decay constants, ENDF/B-VIII.0 (U-238 values differ by <7%)",
+    "source_n_per_s": 38000.0,
+    "source_note": "intrinsic source of fresh fuel: U-238 spontaneous fission, 0.0136 n/s/g x 2.79 t U-238 = 3.8e4 n/s; (alpha,n) on oxygen adds about the same order. No startup source assumed. Only sets the deep-subcritical power floor (~1e-12 P0 at -$10)",
+    "nu_bar": 2.43,
+    "energy_per_fission_MeV": 200.0
   },
   "feedback": {
     "source": "100,000 particles x 450 batches, one temperature changed at a time (openmc-work/coefficients)",
@@ -41,27 +45,288 @@
       550.0,
       750.0
     ],
-    "cool_g1_pcm_per_gcc": 48006.112948787486,
-    "cool_g2_pcm_per_gcc2": -49659.16161518751,
+    "cool_g1_pcm_per_gcc": 47888.75514736115,
+    "cool_g2_pcm_per_gcc2": -52172.654574998356,
     "cool_valid_K": [
       555.0,
-      605.0
+      617.0
     ],
     "alpha_fuel_linear_pcm_per_K": -2.1440291439299153,
-    "alpha_cool_linear_pcm_per_K": -91.83730614972573
+    "alpha_cool_linear_pcm_per_K": -91.83730614972573,
+    "cool_rel_sigma": 0.007072471539794743,
+    "cool_fit_note": "rho_c = g1 y + g2 y^2 fitted to 7 OpenMC runs at 555, 565, 575, 585, 605, 612, 617 K (chi2 = 3.11, 4 dof); cool_rel_sigma = sigma(g1)/g1 sets the +/-1 sigma coolant-feedback sensitivity",
+    "fuel_points": [
+      {
+        "T_fuel_K": 550.0,
+        "drho_pcm": 210.26,
+        "sigma_pcm": 14.72
+      },
+      {
+        "T_fuel_K": 650.0,
+        "drho_pcm": 0.0,
+        "sigma_pcm": 15.2
+      },
+      {
+        "T_fuel_K": 750.0,
+        "drho_pcm": -218.54,
+        "sigma_pcm": 15.78
+      }
+    ],
+    "cool_points": [
+      {
+        "T_cool_K": 555.0,
+        "rho_water_gcc": 0.761,
+        "drho_pcm": 835.07,
+        "sigma_pcm": 14.36
+      },
+      {
+        "T_cool_K": 565.0,
+        "rho_water_gcc": 0.7427,
+        "drho_pcm": 0.0,
+        "sigma_pcm": 15.2
+      },
+      {
+        "T_cool_K": 575.0,
+        "rho_water_gcc": 0.7227,
+        "drho_pcm": -1001.67,
+        "sigma_pcm": 15.7
+      },
+      {
+        "T_cool_K": 585.0,
+        "rho_water_gcc": 0.7005,
+        "drho_pcm": -2139.73,
+        "sigma_pcm": 15.98
+      },
+      {
+        "T_cool_K": 605.0,
+        "rho_water_gcc": 0.6456,
+        "drho_pcm": -5145.61,
+        "sigma_pcm": 16.5
+      },
+      {
+        "T_cool_K": 612.0,
+        "rho_water_gcc": 0.6206,
+        "drho_pcm": -6653.89,
+        "sigma_pcm": 17.0
+      },
+      {
+        "T_cool_K": 617.0,
+        "rho_water_gcc": 0.599,
+        "drho_pcm": -7972.5,
+        "sigma_pcm": 17.37
+      }
+    ],
+    "points_note": "OpenMC reactivity changes from the operating point (rho = 1 - 1/k), 100,000 particles x 450 batches, behind the fitted feedback; kept here so the fits can be checked without openmc-work",
+    "alpha_fuel_central_sigma": 0.10790461566824304,
+    "alpha_cool_central_sigma": 1.0640055516827542,
+    "pressure_MPa": 15.5
   },
   "plant": {
-    "PLACEHOLDER": "group decisions: inlet/outlet temperature, primary inventory, decay-heat model",
     "P0_W": 20000000.0,
     "pressure_MPa": 15.5,
-    "T_in_K": 545.0,
-    "T_out_K": 585.0,
+    "T_in_K": 555.0,
+    "T_out_K": 575.0,
     "primary_inventory_kg": 10000.0,
     "fuel_mass_kg": 3646.8,
     "fuel_mass_note": "UO2 10.4 g/cm3, r 0.4096 cm, 120 cm, 21 x 264 pins",
     "T_fuel_avg_K": 650.0,
     "core_flow_area_cm2": 5108.0,
     "core_flow_area_note": "21 assemblies x (17^2 x 1.26^2 - 264 pi 0.475^2 - 25 pi 0.602^2)",
-    "core_height_cm": 120.0
+    "core_height_cm": 120.0,
+    "primary_inventory_range_kg": [
+      2000.0,
+      20000.0
+    ],
+    "primary_inventory_note": "10 t baseline; 2-20 t studied as a sensitivity",
+    "T_in_out_note": "555/575 K (20 K core rise) chosen 2026-12-11 after the hot-channel check: with 545/585 K the hottest subchannel outlet was 623.6 K, above T_sat; 555/575 K gives 599.0 K. Both keep the 565 K core-average coolant temperature of the OpenMC HFP state",
+    "pump_heat_W": 0.0,
+    "pump_heat_note": "primary-pump heat added to the coolant; 0 in the baseline. Estimate for this loop: Delta-p 0.15-0.3 MPa x 0.26 m3/s / efficiency 0.8 = about 50-100 kW (0.25-0.5% of P0), studied as a sensitivity"
+  },
+  "scenario": {
+    "name": "Unprotected loss of heat sink (ULOHS)",
+    "initiator": "all secondary heat removal lost at t = 0 (instantaneous)",
+    "scram": "none (unprotected)",
+    "pumps": "primary pumps keep running; core flow held at the steady-state value",
+    "pressure": "held at 15.5 MPa (pressurizer response not modelled)",
+    "decay_heat": "Way-Wigner, 0.0622 P0 t^-0.2, infinite prior operation (conservative)",
+    "initial_state": "HFP critical at 20 MWth, two-bank control, BOL, xenon-free; fuel 650 K average, coolant 555/575 K (core flow about 189 kg/s)"
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "name": "No return to power",
+      "test": "total reactivity stays at or below zero for t > 0 and fission power never rises above its initial value"
+    },
+    {
+      "id": "C2",
+      "name": "Fuel stays well below melting",
+      "test": "peak fuel centerline temperature below the UO2 melting point, 3113 K (2840 C, unirradiated UO2)",
+      "limit_K": 3113.0
+    },
+    {
+      "id": "C3",
+      "name": "Coolant stays below saturation",
+      "test": "core-average and hot-channel outlet temperatures below T_sat at 15.5 MPa (617.94 K); the time until each reaches T_sat is reported as the time available",
+      "limit_K": 617.94
+    }
+  ],
+  "pin": {
+    "r_fuel_cm": 0.4096,
+    "r_clad_in_cm": 0.418,
+    "r_clad_out_cm": 0.475,
+    "pitch_cm": 1.26,
+    "n_fuel_pins": 5544,
+    "source": "openmc_microPWR.py geometry (cold, as modelled)"
+  },
+  "hot_channel": {
+    "F_dH": 2.2379892856658357,
+    "F_dH_sigma": 0.028839078800278837,
+    "hot_pin_index_yx": [
+      13,
+      17
+    ],
+    "hot_assembly_index_yx": [
+      0,
+      1
+    ],
+    "intra_assembly_peaking": 2.7274998294501924,
+    "radial_assembly_peak": 1.4769692004522772,
+    "hot_assembly_axial_shape": [
+      1.7474080781175085,
+      1.014063812847734,
+      0.9884473573166187,
+      1.0550645611061953,
+      1.1510033198859033,
+      1.2426612643396615,
+      1.3307086131171422,
+      1.3892927421521262,
+      1.435610516324359,
+      1.5465830228697044,
+      1.558618534865758,
+      1.6255007177919591,
+      1.6685748257964017,
+      1.7004369285701333,
+      1.7230286068466676,
+      1.7751241097056085,
+      1.80593510020873,
+      1.8103779205546264,
+      1.8258574726287828,
+      1.7958325324916726,
+      1.8158648601456258,
+      1.7973825889936137,
+      1.7450151840370947,
+      1.7291877876815474,
+      1.706227421126045,
+      1.644522969804261,
+      1.5633044166678027,
+      1.512843588685515,
+      1.4828922473608004,
+      1.39994605126337,
+      1.3131350553106944,
+      1.2364069365430694,
+      1.1340533876372045,
+      1.0655293577276823,
+      0.9398201999985367,
+      0.8264555222747821,
+      0.7248808613415753,
+      0.6559933788154821,
+      0.5755375853868631,
+      0.5286327753781663,
+      0.46408096417362427,
+      0.4403689873129457,
+      0.4127486269496469,
+      0.35816378403070126,
+      0.32670490781460737,
+      0.29607508501283847,
+      0.26344487758892815,
+      0.2378107413659974,
+      0.21616402726704614,
+      0.20228468820198245,
+      0.17454875350428561,
+      0.1538428500963168,
+      0.14898944146651982,
+      0.12802186343407704,
+      0.11314102231308965,
+      0.10115526691284249,
+      0.08255416936523875,
+      0.07753560612299973,
+      0.07969770972665687,
+      0.13490441362262343
+    ],
+    "F_z_hot_assembly": 1.8258574726287828,
+    "F_Q_product": 4.086249460896118,
+    "F_Q_direct_6cm": 4.2825766425664185,
+    "F_Q_direct_sigma": 0.18687136753428524,
+    "F_Q_direct_location_zyx": [
+      6,
+      17,
+      71
+    ],
+    "core_axial_shape": [
+      1.9506631316213174,
+      1.044164449972159,
+      1.0003294557216131,
+      1.0708773924002104,
+      1.160579026508634,
+      1.2477096492671527,
+      1.3306962941424771,
+      1.403786273346787,
+      1.4763394292797218,
+      1.5407187786005923,
+      1.5954372987139662,
+      1.6526951762391844,
+      1.6951356164884295,
+      1.7336017349422161,
+      1.7600302159799035,
+      1.7932067348101255,
+      1.8122986000055787,
+      1.8197125848642715,
+      1.8202178675791219,
+      1.8087452945640548,
+      1.798347747529778,
+      1.7850834749036162,
+      1.757563292804996,
+      1.7236910158709355,
+      1.687068227448831,
+      1.6358968415575987,
+      1.5876384312772711,
+      1.530738368182219,
+      1.4625317418005113,
+      1.3912499286014572,
+      1.3120551544540175,
+      1.2311218462066673,
+      1.1370402602375609,
+      1.0407319418524932,
+      0.9131453040699958,
+      0.7924247212635426,
+      0.7005532418396269,
+      0.6229659153794097,
+      0.5586749752857276,
+      0.5058189466544324,
+      0.4553547236233573,
+      0.4134463093688877,
+      0.37254266010090614,
+      0.3353915657181622,
+      0.3037711395874052,
+      0.27325660504096067,
+      0.24656717451725849,
+      0.21986953589585076,
+      0.19977235021587636,
+      0.1805305876234391,
+      0.16052497748460304,
+      0.14425127290330642,
+      0.1298882449836015,
+      0.11565288157371142,
+      0.10289067647102294,
+      0.09045927037534691,
+      0.08048071239848252,
+      0.07211293222009477,
+      0.0737067196423055,
+      0.13824327798720354
+    ],
+    "source": "OpenMC 0.15.3 pin-power run at the HFP two-bank critical state, 100,000 particles x 300 batches (openmc-work/hot_channel); kappa-fission on an 85x85 pin mesh, an 85x85x20 pin mesh and a 5x5x60 assembly mesh",
+    "F_dH_symmetric_mean": 2.2141,
+    "F_dH_symmetric_sigma": 0.0106,
+    "F_dH_note": "F_dH is the hottest single pin (biased high by about 1% as the maximum of 5,544 noisy tallies); the mean of its 8 symmetric copies, 2.214 +/- 0.011, is the unbiased estimate. The hot-channel check uses the maximum (conservative)"
   }
 }

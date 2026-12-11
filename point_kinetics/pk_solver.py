@@ -1,18 +1,22 @@
 """Six-group point kinetics with lumped thermal hydraulics for the NUCE 403 micro-PWR.
 
 Neutronics (Dynamics slide 17), p = fission power / P0, c_i in the same units:
-    dp/dt   = (rho - beta) / Lambda * p + sum_i lambda_i c_i
+    dp/dt   = (rho - beta) / Lambda * p + sum_i lambda_i c_i + q_s
     dc_i/dt = beta_i / Lambda * p - lambda_i c_i              (steady state c_i = beta_i p / (Lambda lambda_i))
+    q_s = S / (nu F0 Lambda): intrinsic neutron source S (U-238 spontaneous fission) relative to the neutron
+    population at P0 (F0 = fission rate at P0). It only matters deep subcritical, where it sets the power floor
+    (~1e-12 P0 at -$10).
 Reactivity, relative to the HFP critical operating point (fuel 650 K, core coolant 565 K):
     rho = rho_f(T_f) + rho_c(T_c) + rho_ext(t)
     fitted (default): rho_f = A (sqrt(T_f) - sqrt(650))          Doppler form, OpenMC fit
-                      rho_c = g1 y + g2 y^2, y = rho_w(T_c) - 0.7427 g/cm3   (IAPWS-IF97 density)
+                      rho_c = g1 y + g2 y^2 (+ g3 y^3), y = rho_w(T_c) - 0.7427 g/cm3   (IAPWS-IF97 density)
     linear:           rho_f = a_f (T_f - 650), rho_c = a_c (T_c - 565)   (slide 17 form, constant coefficients)
 Thermal hydraulics, three lumped nodes at constant system pressure:
     fuel:          M_f c_f(T_f)  dT_f/dt  = P_heat - (T_f - T_c) / R_f
     core coolant:  M_cc c_p(T_c) dT_c/dt  = (T_f - T_c) / R_f - 2 W c_p(T_c) (T_c - T_in)    T_out = 2 T_c - T_in
-    rest of loop:  M_L c_p(T_in) dT_in/dt = 2 W c_p(T_c) (T_c - T_in) - Q_sink(t)          (well mixed, returns at T_in)
-    R_f and W are set so the initial state is steady at P0.
+    rest of loop:  M_L c_p(T_in) dT_in/dt = 2 W c_p(T_c) (T_c - T_in) + Q_pump - Q_sink(t)
+                   (well mixed, returns at T_in; Q_pump = primary-pump heat, constant)
+    R_f and W are set so the initial state is steady at P0; the heat sink removes P0 + Q_pump at t = 0.
 Decay heat: exponential groups fitted to Way-Wigner, 0.0622 P0 [t^-0.2 - (t + T_op)^-0.2]:
     dd_j/dt = lambda_j (a_j p - d_j),   P_heat / P0 = (1 - sum_j a_j) p + sum_j d_j
 
@@ -20,11 +24,19 @@ Usage:
     python pk_solver.py ulohs [--inventory-t 2 5 10 20] [--tend 21600] [--feedback fitted|linear]
     python pk_solver.py step --rho-dollars 0.5 --tend 60          (sink held at P0)
     python pk_solver.py ramp --rho-dollars 1.0 --ramp-s 10 --tend 60
+    python pk_solver.py recovery --t-rec-min 30 --rec-ramp-s 60       (ULOHS, then heat removal restored, no scram)
+    common options: --pump-heat-kw 50  --source-n-s 3.8e4
+recovery: the heat sink is lost at t = 0 and comes back at t_rec, ramping linearly over rec_ramp_s to
+rec_capacity x its full-power value (P0 + Q_pump), then held: a prescribed heat-removal rate, not a steam-generator model.
+step and ramp keep the heat sink at P0 whatever the coolant temperature, so they suit short reactivity transients;
+after a negative insertion the coolant keeps cooling. Runs print a WARNING when fuel or coolant temperature leaves the
+range of the OpenMC runs behind the feedback (fuel 550-750 K, coolant 555-617 K) by more than 1 K.
 Writes <out>.json and <out>.png (default results/<scenario>).
 """
 import argparse
 import json
 import os
+import warnings
 
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -98,16 +110,30 @@ def way_wigner(t, t_op=np.inf):
 
 # ------------------------------------------------------------------ model
 class Model:
-    def __init__(self, inputs=None, feedback="fitted", decay_heat=True, t_op_s=np.inf, **plant):
+    def __init__(self, inputs=None, feedback="fitted", decay_heat=True, t_op_s=np.inf,
+                 beta_scale=1.0, Lambda_scale=1.0, fuel_scale=1.0, cool_scale=1.0, source_n_per_s=None, **plant):
+        """beta_scale, Lambda_scale, fuel_scale, cool_scale multiply beta_i, Lambda, rho_f and rho_c
+        (sensitivity studies); source_n_per_s overrides the intrinsic neutron source; plant keywords
+        (including pump_heat_W) override pk_inputs.json["plant"]."""
+        if not (beta_scale > 0 and Lambda_scale > 0):
+            raise ValueError(f"beta_scale and Lambda_scale must be positive (got {beta_scale}, {Lambda_scale})")
+        if not (fuel_scale >= 0 and cool_scale >= 0):
+            raise ValueError(f"fuel_scale and cool_scale must be >= 0; use feedback='none' to switch feedback off "
+                             f"(got {fuel_scale}, {cool_scale})")
+        if not t_op_s > 0:
+            raise ValueError(f"t_op_s must be positive (got {t_op_s})")
         inp = json.load(open(inputs or INPUTS))
         k, fb = inp["kinetics"], inp["feedback"]
         pl = {kk: v for kk, v in inp["plant"].items() if not kk.endswith("note") and kk != "PLACEHOLDER"}
         pl.update({kk: v for kk, v in plant.items() if v is not None})
         self.inp, self.pl = inp, pl
-        self.beta_i = np.array(k["beta_i"])
+        self.scales = {"beta": beta_scale, "Lambda": Lambda_scale, "fuel_feedback": fuel_scale,
+                       "coolant_feedback": cool_scale}
+        self.beta_i = np.array(k["beta_i"]) * beta_scale
         self.beta = self.beta_i.sum()
         self.lam = np.array(k["lambda_i_per_s"])
-        self.Lam = k["Lambda_s"]
+        self.Lam = k["Lambda_s"] * Lambda_scale
+        self.fuel_scale, self.cool_scale = fuel_scale, cool_scale
         self.fb, self.feedback = fb, feedback
         if feedback not in ("fitted", "linear", "none"):
             raise ValueError("feedback must be fitted, linear or none")
@@ -117,8 +143,13 @@ class Model:
         self.Tin0, self.Tout0 = pl["T_in_K"], pl["T_out_K"]
         self.Tc0 = 0.5 * (self.Tin0 + self.Tout0)
         self.Tsat = t_sat(self.p_sys)
+        if not self.P0 > 0:
+            raise ValueError(f"P0_W must be positive (got {self.P0})")
+        if not self.Tin0 < self.Tout0:
+            raise ValueError(f"need T_in < T_out (got {self.Tin0} K / {self.Tout0} K)")
         if not self.Tc0 < self.Tf0 or not self.Tout0 < self.Tsat:
-            raise ValueError("need T_c0 < T_f0 and T_out < T_sat")
+            raise ValueError(f"need T_c0 < T_f0 and T_out < T_sat (got T_c0 {self.Tc0} K, T_f0 {self.Tf0} K, "
+                             f"T_out {self.Tout0} K, T_sat {self.Tsat:.2f} K)")
         self.rho_w0 = water(self.Tc0, self.p_sys)[0] / 1e3
         cpc0 = water(self.Tc0, self.p_sys)[1]
         self.Rf = (self.Tf0 - self.Tc0) / self.P0                       # K/W
@@ -139,23 +170,35 @@ class Model:
         self.p0 = (1.0 - d0.sum()) / (1.0 - self.fd)                  # P_heat(0) = P0 exactly
         self.y0 = np.r_[self.p0, self.beta_i * self.p0 / (self.Lam * self.lam),
                         self.Tf0, self.Tc0, self.Tin0, 0.0, d0]
+        self.Q_pump = float(pl.get("pump_heat_W", 0.0))
+        if self.Q_pump < 0:
+            raise ValueError(f"pump_heat_W must be >= 0 (got {self.Q_pump})")
+        self.Q_sink0 = self.P0 + self.Q_pump                            # heat removed at t = 0
+        self.S = float(k.get("source_n_per_s", 0.0) if source_n_per_s is None else source_n_per_s)
+        if self.S < 0:
+            raise ValueError(f"source_n_per_s must be >= 0 (got {self.S})")
+        F0 = self.P0 / (k.get("energy_per_fission_MeV", 200.0) * 1.602176634e-13)    # fissions/s at P0
+        self.q_src = self.S / (k.get("nu_bar", 2.43) * F0 * self.Lam)              # 1/s, in units of p
         self.rho_ext = lambda t: 0.0
-        self.q_sink = lambda t: self.P0
+        self.q_sink = lambda t: self.Q_sink0
 
     # reactivity (absolute, not pcm)
     def rho_fuel(self, Tf):
         if self.feedback == "fitted":
-            return 1e-5 * self.fb["fuel_A_pcm_per_sqrtK"] * (np.sqrt(Tf) - np.sqrt(self.fb["T_fuel_ref_K"]))
+            return 1e-5 * self.fuel_scale * self.fb["fuel_A_pcm_per_sqrtK"] * (
+                np.sqrt(Tf) - np.sqrt(self.fb["T_fuel_ref_K"]))
         if self.feedback == "linear":
-            return 1e-5 * self.fb["alpha_fuel_linear_pcm_per_K"] * (Tf - self.fb["T_fuel_ref_K"])
+            return 1e-5 * self.fuel_scale * self.fb["alpha_fuel_linear_pcm_per_K"] * (Tf - self.fb["T_fuel_ref_K"])
         return 0.0
 
     def rho_cool(self, Tc):
         if self.feedback == "fitted":
             y = water(Tc, self.p_sys)[0] / 1e3 - self.fb["rho_water_ref_gcc"]
-            return 1e-5 * (self.fb["cool_g1_pcm_per_gcc"] * y + self.fb["cool_g2_pcm_per_gcc2"] * y * y)
+            r = self.fb["cool_g1_pcm_per_gcc"] * y + self.fb["cool_g2_pcm_per_gcc2"] * y * y
+            r += self.fb.get("cool_g3_pcm_per_gcc3", 0.0) * y ** 3
+            return 1e-5 * self.cool_scale * r
         if self.feedback == "linear":
-            return 1e-5 * self.fb["alpha_cool_linear_pcm_per_K"] * (Tc - self.fb["T_cool_ref_K"])
+            return 1e-5 * self.cool_scale * self.fb["alpha_cool_linear_pcm_per_K"] * (Tc - self.fb["T_cool_ref_K"])
         return 0.0
 
     def rho_offset(self):
@@ -172,12 +215,12 @@ class Model:
         cpc = water(Tc, self.p_sys)[1]
         trans = 2 * self.W * cpc * (Tc - Ti)
         sink = self.q_sink(t)
-        return np.r_[(rho - self.beta) / self.Lam * p + self.lam @ c,
+        return np.r_[(rho - self.beta) / self.Lam * p + self.lam @ c + self.q_src,
                      self.beta_i / self.Lam * p - self.lam * c,
                      (P_heat - q) / (self.Mf * cp_uo2(Tf)),
                      (q - trans) / (self.Mcc * cpc),
-                     (trans - sink) / (self.ML * water(Ti, self.p_sys)[1]),
-                     (P_heat - sink) / self.P0,
+                     (trans + self.Q_pump - sink) / (self.ML * water(Ti, self.p_sys)[1]),
+                     (P_heat + self.Q_pump - sink) / self.P0,
                      self.lam_d * (self.a_d * p - d)]
 
     def run(self, tend, rtol=1e-8, max_step=np.inf, t_eval=None, stop_at_saturation=True):
@@ -195,8 +238,14 @@ class Model:
             return y[8] - self.fb["cool_valid_K"][1]
         fit_edge.terminal, fit_edge.direction = False, 1
 
-        sol = solve_ivp(self.rhs, (0.0, tend), self.y0, method="Radau", rtol=rtol, atol=atol,
-                        max_step=max_step, t_eval=t_eval, events=[sat, fit_edge], dense_output=t_eval is None)
+        with warnings.catch_warnings():
+            # Nothing depends on the energy accumulator y[10], so its Jacobian column is zero and SciPy's
+            # finite-difference Jacobian keeps enlarging that column's step until it overflows. The overflow only
+            # touches that zero column (the result is still 0), so this one warning is silenced, nothing else.
+            warnings.filterwarnings("ignore", message="overflow encountered in multiply", category=RuntimeWarning,
+                                    module=r"scipy\.integrate\._ivp\.common")
+            sol = solve_ivp(self.rhs, (0.0, tend), self.y0, method="Radau", rtol=rtol, atol=atol,
+                            max_step=max_step, t_eval=t_eval, events=[sat, fit_edge], dense_output=t_eval is None)
         if sol.status < 0:
             raise RuntimeError(sol.message)
         return self.unpack(sol)
@@ -208,13 +257,55 @@ class Model:
         rf = np.array([self.rho_fuel(v) for v in Tf]) - self.rho_fuel(self.Tf0)
         rc = np.array([self.rho_cool(v) for v in Tc]) - self.rho_cool(self.Tc0)
         re = np.array([self.rho_ext(t) for t in sol.t])
-        return {"t": sol.t, "p": p,
+        return {"t": sol.t, "p": p, "c_rel": y[1:7] / self.y0[1:7, None],
                 "P_heat_rel": (1 - self.fd) * p + d.sum(axis=0), "P_decay_rel": d.sum(axis=0),
                 "T_f": Tf, "T_c": Tc, "T_in": Ti, "T_out": 2 * Tc - Ti, "e_net_s": y[10],
                 "rho_f": rf, "rho_c": rc, "rho_ext": re, "rho": rf + rc + re,
                 "t_saturation": float(sol.t_events[0][0]) if len(sol.t_events[0]) else None,
                 "t_leaves_cool_fit": float(sol.t_events[1][0]) if len(sol.t_events[1]) else None,
-                "sol": sol}
+                "validity": self.validity(Tf, Tc), "sol": sol}
+
+    def validity(self, Tf, Tc, tol_K=1.0, tol_pcm=50.0):
+        """Temperature ranges reached vs the OpenMC data behind the feedback, and the initial-state offset.
+        Warnings only when a range is exceeded by more than tol_K, or the initial offset exceeds tol_pcm."""
+        v = {"T_fuel_range_K": [float(np.min(Tf)), float(np.max(Tf))],
+             "T_cool_range_K": [float(np.min(Tc)), float(np.max(Tc))],
+             "fuel_fit_K": self.fb["fuel_valid_K"], "cool_fit_K": self.fb["cool_valid_K"],
+             "initial_offset_pcm": 1e5 * self.rho_offset(), "warnings": []}
+        if self.feedback == "none":
+            return v
+        p_fb = self.fb.get("pressure_MPa", 15.5)
+        if abs(self.p_sys - p_fb) > 0.01:
+            v["warnings"].append(f"system pressure {self.p_sys} MPa differs from the {p_fb} MPa of the OpenMC "
+                                 f"feedback runs: coolant feedback is evaluated through IF97 density at the new "
+                                 f"pressure, which assumes reactivity depends on density alone")
+        for name, (lo, hi), (fit_lo, fit_hi) in (("fuel", v["T_fuel_range_K"], v["fuel_fit_K"]),
+                                                  ("coolant", v["T_cool_range_K"], v["cool_fit_K"])):
+            if lo < fit_lo - tol_K or hi > fit_hi + tol_K:
+                v["warnings"].append(f"{name} temperature {lo:.1f}-{hi:.1f} K leaves the fitted range "
+                                     f"{fit_lo:.0f}-{fit_hi:.0f} K: feedback is extrapolated")
+        if abs(v["initial_offset_pcm"]) > tol_pcm:
+            v["warnings"].append(f"initial state is {v['initial_offset_pcm']:.0f} pcm from the OpenMC reference "
+                                 f"(fuel {self.fb['T_fuel_ref_K']:.0f} K, coolant {self.fb['T_cool_ref_K']:.0f} K); "
+                                 f"it is cancelled at t = 0, as if the rods were moved")
+        return v
+
+    def at(self, r, tt):
+        """State and derived quantities at time tt from the solver's continuous (dense) solution, so point values
+        carry no interpolation error between steps; falls back to linear interpolation when no dense output."""
+        if tt > r["t"][-1] or tt < r["t"][0]:
+            return None
+        sol = r["sol"]
+        if getattr(sol, "sol", None) is None:
+            return {k: float(np.interp(tt, r["t"], r[k])) for k in
+                    ("p", "P_heat_rel", "P_decay_rel", "T_f", "T_c", "T_in", "T_out", "rho")}
+        y = sol.sol(tt)
+        d = y[11:]
+        rho = (self.rho_fuel(y[7]) - self.rho_fuel(self.Tf0) + self.rho_cool(y[8]) - self.rho_cool(self.Tc0)
+               + self.rho_ext(tt))
+        return {"p": float(y[0]), "P_heat_rel": float((1 - self.fd) * y[0] + d.sum()), "P_decay_rel": float(d.sum()),
+                "T_f": float(y[7]), "T_c": float(y[8]), "T_in": float(y[9]), "T_out": float(2 * y[8] - y[9]),
+                "rho": float(rho)}
 
     def describe(self):
         return {"P0_MW": self.P0 / 1e6, "pressure_MPa": self.p_sys, "T_sat_K": self.Tsat,
@@ -223,40 +314,59 @@ class Model:
                 "fuel_time_constant_s": self.Mf * cp_uo2(self.Tf0) * self.Rf,
                 "M_fuel_kg": self.Mf, "M_core_coolant_kg": self.Mcc, "M_loop_kg": self.ML,
                 "core_transit_s": self.Mcc / self.W, "loop_transit_s": self.ML / self.W,
-                "beta_eff": self.beta, "Lambda_s": self.Lam, "feedback": self.feedback,
+                "beta_eff": self.beta, "Lambda_s": self.Lam, "feedback": self.feedback, "scales": self.scales,
                 "decay_heat_groups": len(self.a_d), "decay_heat_fraction_at_power": self.fd,
                 "operating_time_s": None if np.isinf(self.t_op) else self.t_op,
+                "pump_heat_kW": self.Q_pump / 1e3, "neutron_source_n_per_s": self.S,
+                "source_power_floor_at_minus_10_dollars": self.Lam * self.q_src / (10 * self.beta),
                 "initial_reactivity_offset_pcm": 1e5 * self.rho_offset()}
 
 
 # ------------------------------------------------------------------ scenarios and reporting
 def ulohs(model, sink_ramp_s=0.0):
     """Unprotected loss of heat sink: the heat sink goes to zero at t = 0 (linearly over sink_ramp_s)."""
+    if sink_ramp_s < 0:
+        raise ValueError(f"sink_ramp_s must be >= 0 (got {sink_ramp_s})")
     if sink_ramp_s > 0:
-        model.q_sink = lambda t: model.P0 * max(0.0, 1.0 - t / sink_ramp_s)
+        model.q_sink = lambda t: model.Q_sink0 * max(0.0, 1.0 - t / sink_ramp_s)
     else:
         model.q_sink = lambda t: 0.0
+    return model
+
+
+def ulohs_recovery(model, t_rec_s, ramp_s=60.0, capacity=1.0):
+    """ULOHS at t = 0, then heat removal restored at t_rec_s without a scram: it ramps linearly over ramp_s to
+    capacity x the full-power value (P0 + Q_pump) and stays there (prescribed heat-removal rate)."""
+    if not (t_rec_s > 0 and ramp_s >= 0 and capacity > 0):
+        raise ValueError(f"need t_rec_s > 0, ramp_s >= 0, capacity > 0 (got {t_rec_s}, {ramp_s}, {capacity})")
+    Q = capacity * model.Q_sink0
+
+    def q(t):
+        if t < t_rec_s:
+            return 0.0
+        return Q if ramp_s == 0 else Q * min(1.0, (t - t_rec_s) / ramp_s)
+    model.q_sink = q
+    model.recovery = {"t_rec_s": t_rec_s, "ramp_s": ramp_s, "capacity": capacity}
     return model
 
 
 def summarize(model, r):
     t = r["t"]
     beta = model.beta
-
-    def at(x, tt):
-        return float(np.interp(tt, t, x)) if tt <= t[-1] else None
     s = {"t_end_s": float(t[-1]),
          "T_fuel_max_K": float(r["T_f"].max()), "T_cool_max_K": float(r["T_c"].max()),
          "T_out_max_K": float(r["T_out"].max()), "T_out_end_K": float(r["T_out"][-1]),
          "rho_min_dollars": float(r["rho"].min() / beta), "rho_max_dollars": float(r["rho"].max() / beta),
          "P_heat_max_rel": float(r["P_heat_rel"].max()),
+         "p_fission_max_rel": float(r["p"].max()), "t_p_fission_max_s": float(t[np.argmax(r["p"])]),
+         "T_fuel_min_K": float(r["T_f"].min()), "T_cool_min_K": float(r["T_c"].min()),
          "t_saturation_s": r["t_saturation"], "t_cool_leaves_fit_range_s": r["t_leaves_cool_fit"],
-         "energy_to_coolant_GJ": float(r["e_net_s"][-1] * model.P0 / 1e9)}
+         "energy_to_coolant_GJ": float(r["e_net_s"][-1] * model.P0 / 1e9), "validity": r["validity"]}
     for tt in (1, 10, 60, 600, 3600):
-        s[f"at_{tt}s"] = None if tt > t[-1] else {
-            "P_heat_rel": at(r["P_heat_rel"], tt), "p_fission_rel": at(r["p"], tt),
-            "T_f_K": at(r["T_f"], tt), "T_c_K": at(r["T_c"], tt), "T_out_K": at(r["T_out"], tt),
-            "rho_dollars": at(r["rho"], tt) / beta}
+        v = model.at(r, float(tt))
+        s[f"at_{tt}s"] = None if v is None else {
+            "P_heat_rel": v["P_heat_rel"], "p_fission_rel": v["p"], "T_f_K": v["T_f"], "T_c_K": v["T_c"],
+            "T_out_K": v["T_out"], "rho_dollars": v["rho"] / beta}
     return s
 
 
@@ -275,8 +385,7 @@ def plot(cases, path, title):
         ax[2].plot(t, r["rho_c"] / model.beta, ls=":", color=l.get_color())
     m0 = cases[0][1]
     ax[0].set_yscale("log"); ax[0].set_ylabel("power / P0"); ax[0].set_ylim(1e-8, 3.0)
-    ax[0].set_title(title + "\nsolid: heat (fission + decay), dotted: prompt fission heat; no external source",
-                    fontsize=9)
+    ax[0].set_title(title + "\nsolid: heat (fission + decay), dotted: prompt fission heat", fontsize=9)
     ax[1].axhline(m0.Tsat, color="k", lw=0.8, ls="-.")
     ax[1].text(0.01, m0.Tsat, f"T_sat {m0.Tsat:.1f} K", va="bottom", fontsize=8,
                transform=ax[1].get_yaxis_transform())
@@ -293,7 +402,7 @@ def plot(cases, path, title):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("scenario", choices=["ulohs", "step", "ramp"])
+    ap.add_argument("scenario", choices=["ulohs", "step", "ramp", "recovery"])
     ap.add_argument("--inventory-t", type=float, nargs="+", default=[None], help="primary inventory (t), one or more")
     ap.add_argument("--t-in", type=float); ap.add_argument("--t-out", type=float)
     ap.add_argument("--feedback", default="fitted", choices=["fitted", "linear", "none"])
@@ -301,25 +410,35 @@ def main():
     ap.add_argument("--t-op-years", type=float, default=None, help="operating time before the event (default: infinite)")
     ap.add_argument("--sink-ramp-s", type=float, default=0.0, help="ULOHS: heat sink falls to zero over this time")
     ap.add_argument("--rho-dollars", type=float, default=0.5); ap.add_argument("--ramp-s", type=float, default=10.0)
+    ap.add_argument("--t-rec-min", type=float, default=30.0, help="recovery: heat removal restored at this time")
+    ap.add_argument("--rec-ramp-s", type=float, default=60.0, help="recovery: ramp time back to full heat removal")
+    ap.add_argument("--rec-capacity", type=float, default=1.0, help="recovery: restored fraction of full-power removal")
+    ap.add_argument("--pump-heat-kw", type=float, default=None, help="primary-pump heat added to the coolant (kW)")
+    ap.add_argument("--source-n-s", type=float, default=None, help="intrinsic neutron source (n/s)")
     ap.add_argument("--tend", type=float, default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     out = a.out or os.path.join(HERE, "results", a.scenario)
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    tend = a.tend or (6 * 3600.0 if a.scenario == "ulohs" else 60.0)
+    tend = a.tend or {"ulohs": 6 * 3600.0, "recovery": a.t_rec_min * 60 + 3600.0}.get(a.scenario, 60.0)
     t_op = np.inf if a.t_op_years is None else a.t_op_years * 3.156e7
 
     cases, report = [], {"scenario": a.scenario, "cases": []}
     for inv in a.inventory_t:
-        m = Model(feedback=a.feedback, decay_heat=not a.no_decay_heat, t_op_s=t_op,
-                  primary_inventory_kg=None if inv is None else inv * 1e3, T_in_K=a.t_in, T_out_K=a.t_out)
+        m = Model(feedback=a.feedback, decay_heat=not a.no_decay_heat, t_op_s=t_op, source_n_per_s=a.source_n_s,
+                  primary_inventory_kg=None if inv is None else inv * 1e3, T_in_K=a.t_in, T_out_K=a.t_out,
+                  pump_heat_W=None if a.pump_heat_kw is None else a.pump_heat_kw * 1e3)
+        max_step = np.inf
         if a.scenario == "ulohs":
             ulohs(m, a.sink_ramp_s)
+        elif a.scenario == "recovery":
+            ulohs_recovery(m, a.t_rec_min * 60, a.rec_ramp_s, a.rec_capacity)
+            max_step = 5.0                       # resolve the restart of heat removal and the return to power
         elif a.scenario == "step":
             m.rho_ext = lambda t, r=a.rho_dollars * m.beta: r
         else:
             m.rho_ext = lambda t, r=a.rho_dollars * m.beta, tr=a.ramp_s: r * min(t / tr, 1.0)
-        r = m.run(tend)
+        r = m.run(tend, max_step=max_step)
         label = f"{m.pl['primary_inventory_kg'] / 1e3:g} t"
         cases.append((label, m, r))
         s = summarize(m, r)
@@ -327,8 +446,12 @@ def main():
         ts = "not reached" if s["t_saturation_s"] is None else f"{s['t_saturation_s']:.0f} s ({s['t_saturation_s'] / 60:.1f} min)"
         print(f"{label:>6s}: T_fuel max {s['T_fuel_max_K']:.1f} K, T_out max {s['T_out_max_K']:.1f} K, "
               f"rho min {s['rho_min_dollars']:.2f} $, core outlet at T_sat: {ts}")
+        for w in s["validity"]["warnings"]:
+            print(f"        WARNING: {w}")
     title = {"ulohs": "ULOHS (no scram)", "step": f"step {a.rho_dollars:+g} $",
-             "ramp": f"ramp {a.rho_dollars:+g} $ over {a.ramp_s:g} s"}[a.scenario]
+             "ramp": f"ramp {a.rho_dollars:+g} $ over {a.ramp_s:g} s",
+             "recovery": f"ULOHS, heat removal back at {a.t_rec_min:g} min over {a.rec_ramp_s:g} s (no scram)"
+             }[a.scenario]
     title += f", feedback {a.feedback}, decay heat {'off' if a.no_decay_heat else 'Way-Wigner'}"
     plot(cases, out + ".png", title)
     json.dump(report, open(out + ".json", "w"), indent=2)

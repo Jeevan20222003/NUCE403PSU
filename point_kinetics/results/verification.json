@@ -64,28 +64,28 @@
   },
   {
     "check": "steady state, 1 h: max |P_heat/P0 - 1|",
-    "error": 1.199040866595169e-13,
+    "error": 1.1988854353717215e-11,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "steady state, 1 h: max temperature drift",
-    "error": 4.888534022029489e-12,
+    "error": 1.5984369383659214e-10,
     "tolerance": 1e-05,
     "pass": true,
     "detail": "K"
   },
   {
     "check": "kinetics vs matrix exponential, +0.3 $ (max rel.)",
-    "error": 1.4057643937803732e-11,
+    "error": 1.4058310071618507e-11,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "asymptotic period vs inhour root, +0.3 $",
-    "error": 3.104914192419983e-08,
+    "error": 3.105075285780856e-08,
     "tolerance": 0.002,
     "pass": true,
     "detail": "(period 13.52 s)"
@@ -99,37 +99,121 @@
   },
   {
     "check": "kinetics vs matrix exponential, -1.0 $ (max rel.)",
-    "error": 2.433031554005538e-11,
+    "error": 2.4330981673870156e-11,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "prompt jump at 10 ms vs beta/(beta - rho), -1.0 $",
-    "error": -0.0020141108059306134,
+    "error": -0.0020141108059300583,
     "tolerance": 0.01,
     "pass": true,
     "detail": "(P/P0 0.4990 vs 0.5000)"
   },
   {
     "check": "kinetics vs matrix exponential, +0.8 $ (max rel.)",
-    "error": 4.848088597242395e-11,
+    "error": 4.848066392781902e-11,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "asymptotic period vs inhour root, +0.8 $",
-    "error": 3.311285778906381e-07,
+    "error": 3.311264284988624e-07,
     "tolerance": 0.002,
     "pass": true,
     "detail": "(period 0.74 s)"
   },
   {
     "check": "energy balance, ULOHS 2 t, 600 s (rel.)",
-    "error": -4.680843788275406e-15,
+    "error": 1.0552715619339471e-14,
     "tolerance": 1e-05,
     "pass": true,
-    "detail": "(0.484 GJ stored)"
+    "detail": "(0.441 GJ stored)"
+  },
+  {
+    "check": "energy balance with 100 kW pump heat, ULOHS 2 t, 600 s (rel.)",
+    "error": 4.9000074322740795e-15,
+    "tolerance": 1e-05,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "steady state with 100 kW pump heat, 1 h: max temperature drift",
+    "error": 1.5984369383659214e-10,
+    "tolerance": 1e-05,
+    "pass": true,
+    "detail": "K"
+  },
+  {
+    "check": "IAPWS 2008 viscosity, 298.15 K, 998 kg/m3",
+    "error": 1.68365321684405e-10,
+    "tolerance": 1e-07,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IAPWS 2008 viscosity, 373.15 K, 1000 kg/m3",
+    "error": 1.1092631257980656e-09,
+    "tolerance": 1e-07,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IAPWS 2008 viscosity, 873.15 K, 1 kg/m3",
+    "error": -7.976733717995899e-10,
+    "tolerance": 1e-07,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IAPWS 2011 conductivity, 298.15 K, 998 kg/m3",
+    "error": -6.77828349004983e-10,
+    "tolerance": 1e-07,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IAPWS 2011 conductivity, 298.15 K, 1200 kg/m3",
+    "error": -5.437205130576217e-10,
+    "tolerance": 1e-07,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "IAPWS 2011 conductivity, 873.15 K, 0 kg/m3",
+    "error": -4.439337786266151e-11,
+    "tolerance": 1e-07,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "pellet centerline rise vs q'/(4 pi k), constant k",
+    "error": 0.0,
+    "tolerance": 1e-06,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "pellet average rise vs q'/(8 pi k), constant k",
+    "error": 0.0,
+    "tolerance": 0.002,
+    "pass": true,
+    "detail": "(21 equal-area rings)"
+  },
+  {
+    "check": "subchannel energy balance, average pin (rel.)",
+    "error": 1.0410121942250328e-06,
+    "tolerance": 0.001,
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "source equilibrium at -2 $ vs -Lambda q_s / rho (rel.)",
+    "error": 8.689115893467658e-08,
+    "tolerance": 0.001,
+    "pass": true,
+    "detail": "(P/P0 1.775e-12 for a 3.8e+04 n/s source)"
   }
 ]
