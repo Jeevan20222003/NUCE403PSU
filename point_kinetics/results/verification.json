@@ -49,7 +49,7 @@
     "detail": "K"
   },
   {
-    "check": "water density at 565 K, 15.5 MPa vs model state 0.7427",
+    "check": "IF97 density at 565 K, 15.5 MPa vs feedback reference 0.7427",
     "error": -9.142940756712292e-06,
     "tolerance": 0.0001,
     "pass": true,
@@ -64,84 +64,84 @@
   },
   {
     "check": "steady state, 1 h: max |P_heat/P0 - 1|",
-    "error": 1.1988854353717215e-11,
+    "error": 4.413580612094847e-12,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "steady state, 1 h: max temperature drift",
-    "error": 1.5984369383659214e-10,
+    "error": 5.960600901744328e-10,
     "tolerance": 1e-05,
     "pass": true,
     "detail": "K"
   },
   {
     "check": "kinetics vs matrix exponential, +0.3 $ (max rel.)",
-    "error": 1.4058310071618507e-11,
+    "error": 1.9221735314545185e-11,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "asymptotic period vs inhour root, +0.3 $",
-    "error": 3.105075285780856e-08,
+    "error": 3.445020513304087e-08,
     "tolerance": 0.002,
     "pass": true,
-    "detail": "(period 13.52 s)"
+    "detail": "(period 13.36 s)"
   },
   {
     "check": "prompt jump at 10 ms vs beta/(beta - rho), +0.3 $",
-    "error": -0.004023186935281586,
+    "error": -0.0037274747818080156,
     "tolerance": 0.01,
     "pass": true,
-    "detail": "(P/P0 1.4228 vs 1.4286)"
+    "detail": "(P/P0 1.4232 vs 1.4286)"
   },
   {
     "check": "kinetics vs matrix exponential, -1.0 $ (max rel.)",
-    "error": 2.4330981673870156e-11,
+    "error": 3.856093222509571e-11,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "prompt jump at 10 ms vs beta/(beta - rho), -1.0 $",
-    "error": -0.0020141108059300583,
+    "error": -0.002050292691102462,
     "tolerance": 0.01,
     "pass": true,
     "detail": "(P/P0 0.4990 vs 0.5000)"
   },
   {
     "check": "kinetics vs matrix exponential, +0.8 $ (max rel.)",
-    "error": 4.848066392781902e-11,
+    "error": 5.0258797124058674e-11,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "asymptotic period vs inhour root, +0.8 $",
-    "error": 3.311264284988624e-07,
+    "error": 3.3657589160185353e-07,
     "tolerance": 0.002,
     "pass": true,
-    "detail": "(period 0.74 s)"
+    "detail": "(period 0.72 s)"
   },
   {
     "check": "energy balance, ULOHS 2 t, 600 s (rel.)",
-    "error": 1.0552715619339471e-14,
+    "error": 1.7875901286895305e-14,
     "tolerance": 1e-05,
     "pass": true,
-    "detail": "(0.441 GJ stored)"
+    "detail": "(0.393 GJ stored)"
   },
   {
     "check": "energy balance with 100 kW pump heat, ULOHS 2 t, 600 s (rel.)",
-    "error": 4.9000074322740795e-15,
+    "error": -4.292599966140628e-14,
     "tolerance": 1e-05,
     "pass": true,
     "detail": ""
   },
   {
     "check": "steady state with 100 kW pump heat, 1 h: max temperature drift",
-    "error": 1.5984369383659214e-10,
+    "error": 5.960600901744328e-10,
     "tolerance": 1e-05,
     "pass": true,
     "detail": "K"
@@ -204,16 +204,16 @@
   },
   {
     "check": "subchannel energy balance, average pin (rel.)",
-    "error": 1.0410121942250328e-06,
+    "error": 7.211965198372638e-07,
     "tolerance": 0.001,
     "pass": true,
     "detail": ""
   },
   {
     "check": "source equilibrium at -2 $ vs -Lambda q_s / rho (rel.)",
-    "error": 8.689115893467658e-08,
+    "error": 1.0127870031517716e-07,
     "tolerance": 0.001,
     "pass": true,
-    "detail": "(P/P0 1.775e-12 for a 3.8e+04 n/s source)"
+    "detail": "(P/P0 1.738e-12 for a 3.8e+04 n/s source)"
   }
 ]

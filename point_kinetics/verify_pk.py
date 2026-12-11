@@ -38,7 +38,8 @@ for T, p, v_ref, cp_ref in ((300.0, 3.0, 0.100215168e-2, 4.17301218), (300.0, 80
     check(f"IF97 cp, {T:.0f} K {p:.0f} MPa", (cp / 1e3 - cp_ref) / cp_ref, 1e-8)
 # saturation: IF97 Table 35 gives T_s(10 MPa) = 584.149488 K
 check("IF97 saturation temperature at 10 MPa", pk.t_sat(10.0) - 584.149488, 1e-5, "K")
-check("water density at 565 K, 15.5 MPa vs model state 0.7427", pk.water(565.0, 15.5)[0] / 1e3 - 0.7427, 1e-4, "g/cm3")
+check("IF97 density at 565 K, 15.5 MPa vs feedback reference 0.7427", pk.water(565.0, 15.5)[0] / 1e3 - 0.7427, 1e-4,
+      "g/cm3")
 
 # 2. decay heat fit
 lam_d, a_d = pk.decay_heat_groups()

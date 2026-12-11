@@ -8,6 +8,10 @@ Hot channel = the unit-cell subchannel around the hottest pin, with no mixing or
     clad:    T_ci = T_w + q' ln(r_co/r_ci) / (2 pi k_clad)              k_clad: MATPRO Zircaloy-4
     gap:     T_s = T_ci + q' / (2 pi r_g h_gap), h_gap = k_He / delta    as-modelled 84 um gap, no closure credit
     pellet:  int_{T_s}^{T(r)} k_UO2 dT = q'/(4 pi) (1 - r^2/r_f^2)      k_UO2: Fink (2000), 95% TD; flat q'''
+Gap calibration: the fresh 84-um helium gap gives a core-average fuel temperature of about 670 K at 30 W/cm. The group
+uses 900 K (OpenMC HFP state and point-kinetics T_f0), so run_check scales the gap resistance until the average pin's
+fuel averages that temperature; the hot spot is then consistent with (and more conservative than) the fresh-gap value,
+which is still reported under "best_estimate".
 Water: IAPWS-IF97 density and c_p (pk_solver.water), IAPWS 2008 viscosity, IAPWS 2011 thermal conductivity
 (critical-enhancement terms omitted; they are small here and omitting them lowers h slightly: conservative).
 
@@ -90,7 +94,10 @@ def dT_jens_lottes(q2, p):
 
 # ------------------------------------------------------------------ pin conduction
 class Pin:
-    def __init__(self, inp):
+    def __init__(self, inp, gap_scale=1.0):
+        """gap_scale multiplies the gap's thermal resistance (1 = fresh, open helium gap). Used to make the pin model
+        reproduce an assumed core-average fuel temperature (see calibrate_gap)."""
+        self.gap_scale = gap_scale
         g = inp["pin"]
         self.rf, self.rci, self.rco = g["r_fuel_cm"] / 100, g["r_clad_in_cm"] / 100, g["r_clad_out_cm"] / 100
         self.pitch = g["pitch_cm"] / 100
@@ -109,7 +116,7 @@ class Pin:
         delta, r_g = self.rci - self.rf, 0.5 * (self.rci + self.rf)
         T_s = T_ci
         for _ in range(50):
-            T_s_new = T_ci + q1 / (2 * np.pi * r_g * k_he(0.5 * (T_ci + T_s)) / delta)
+            T_s_new = T_ci + q1 * self.gap_scale / (2 * np.pi * r_g * k_he(0.5 * (T_ci + T_s)) / delta)
             if abs(T_s_new - T_s) < 1e-6:
                 break
             T_s = T_s_new
@@ -124,9 +131,9 @@ class Pin:
         return {"T_clad_in": T_ci, "T_fuel_surface": T_s, "T_centerline": prof[0], "T_fuel_avg": T_avg}
 
 
-def channel(inp, F_dH, shape, T_in, W, P0, p_sys, A_flow_m2):
+def channel(inp, F_dH, shape, T_in, W, P0, p_sys, A_flow_m2, gap_scale=1.0):
     """March up one subchannel. shape: relative axial power (mean 1) on equal nodes over the active height."""
-    pin = Pin(inp)
+    pin = Pin(inp, gap_scale)
     H = inp["plant"]["core_height_cm"] / 100
     nz = len(shape)
     dz = H / nz
@@ -188,13 +195,36 @@ def peaking_from_openmc(npz_path, n_fuel_pins=5544):
 
 
 # ------------------------------------------------------------------ check
-def run_check(inp=None, T_in=None, T_out=None):
+def calibrate_gap(inp, m, target_K, A_flow):
+    """Gap-resistance multiplier that makes the average pin's volume-average fuel temperature equal target_K."""
+    shape = np.array(inp["hot_channel"]["core_axial_shape"])
+
+    def f(s):
+        ch = channel(inp, 1.0, shape, m.Tin0, m.W, m.P0, m.p_sys, A_flow, gap_scale=s)
+        return float(np.mean([n["T_fuel_avg"] for n in ch["nodes"]])) - target_K
+    if f(1.0) >= 0:
+        return 1.0
+    return float(brentq(f, 1.0, 100.0, xtol=1e-4))
+
+
+def run_check(inp=None, T_in=None, T_out=None, calibrate=True):
+    """Hot channel at full power. With calibrate, the gap resistance is scaled so the average pin's fuel averages the
+    plant's T_fuel_avg_K (the temperature the point-kinetics model and OpenMC use); the fresh-gap result is kept
+    under "best_estimate"."""
     inp = inp or json.load(open(pk.INPUTS))
     hc = inp["hot_channel"]
     m = pk.Model(T_in_K=T_in, T_out_K=T_out)
     A_flow = inp["plant"]["core_flow_area_cm2"] / 1e4
-    hot = channel(inp, hc["F_dH"], np.array(hc["hot_assembly_axial_shape"]), m.Tin0, m.W, m.P0, m.p_sys, A_flow)
-    avg = channel(inp, 1.0, np.array(hc["core_axial_shape"]), m.Tin0, m.W, m.P0, m.p_sys, A_flow)
+    hot_shape, core_shape = np.array(hc["hot_assembly_axial_shape"]), np.array(hc["core_axial_shape"])
+    best_hot = channel(inp, hc["F_dH"], hot_shape, m.Tin0, m.W, m.P0, m.p_sys, A_flow)
+    best_avg = channel(inp, 1.0, core_shape, m.Tin0, m.W, m.P0, m.p_sys, A_flow)
+    scale = calibrate_gap(inp, m, m.Tf0, A_flow) if calibrate else 1.0
+    hot = channel(inp, hc["F_dH"], hot_shape, m.Tin0, m.W, m.P0, m.p_sys, A_flow, gap_scale=scale)
+    avg = channel(inp, 1.0, core_shape, m.Tin0, m.W, m.P0, m.p_sys, A_flow, gap_scale=scale)
+    best = {"gap_scale": 1.0,
+            "peak_centerline_K": max(n["T_centerline"] for n in best_hot["nodes"]),
+            "fuel_avg_K_volume_weighted": float(np.mean([n["T_fuel_avg"] for n in best_avg["nodes"]])),
+            "note": "fresh, open helium gap (84 um), no calibration"}
     T_sat = m.Tsat
     nodes = hot["nodes"]
     i_cl = int(np.argmax([n["T_centerline"] for n in nodes]))
@@ -206,7 +236,9 @@ def run_check(inp=None, T_in=None, T_out=None):
     return {
         "inputs": {"T_in_K": m.Tin0, "T_out_K": m.Tout0, "core_flow_kg_s": m.W, "F_dH": hc["F_dH"],
                    "F_z_hot_assembly": max(hc["hot_assembly_axial_shape"]),
-                   "F_Q_used": hc["F_dH"] * max(hc["hot_assembly_axial_shape"]), "T_sat_K": T_sat},
+                   "F_Q_used": hc["F_dH"] * max(hc["hot_assembly_axial_shape"]), "T_sat_K": T_sat,
+                   "T_fuel_avg_target_K": m.Tf0, "gap_scale": scale},
+        "best_estimate": best,
         "hot_channel": {"T_outlet_K": hot["T_outlet"], "margin_to_T_sat_K": T_sat - hot["T_outlet"],
                         "dT_ratio_to_core": (hot["T_outlet"] - m.Tin0) / (m.Tout0 - m.Tin0),
                         "mass_flux_kg_m2s": hot["mass_flux_kg_m2s"],
@@ -228,7 +260,7 @@ def run_check(inp=None, T_in=None, T_out=None):
                         "fuel_avg_K_volume_weighted": float(tav.mean()),
                         "fuel_avg_K_power_weighted": float((tav * q1w).sum() / q1w.sum()),
                         "peak_centerline_K": max(n["T_centerline"] for n in avg["nodes"]),
-                        "note": "compare with the 650 K average fuel temperature of the OpenMC HFP state"},
+                        "note": "volume-weighted average is calibrated to the plant T_fuel_avg_K via gap_scale"},
         "hot_nodes": nodes, "average_nodes": avg["nodes"]}
 
 
@@ -251,7 +283,8 @@ def plot_profile(res, path):
     ax.set_ylabel("height from core mid-plane (cm)")
     ax.set_title(f"Hot channel at full power, inlet/outlet {res['inputs']['T_in_K']:.0f}/"
                  f"{res['inputs']['T_out_K']:.0f} K\n($F_{{\\Delta H}}$ = {res['inputs']['F_dH']:.2f}, "
-                 f"$F_Q$ = {res['inputs']['F_Q_used']:.2f}, no mixing credit)", fontsize=15)
+                 f"$F_Q$ = {res['inputs']['F_Q_used']:.2f}, average fuel {res['inputs']['T_fuel_avg_target_K']:.0f} K, "
+                 f"no mixing credit)", fontsize=14)
     ax.grid(alpha=0.3); ax.legend(loc="center right")
     fig.tight_layout(); fig.savefig(path, dpi=200); plt.close(fig)
 

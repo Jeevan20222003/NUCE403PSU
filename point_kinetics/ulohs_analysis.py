@@ -51,7 +51,7 @@ CASES = {
     "decay1y": ("Decay heat after 1 year of operation", {"t_op_s": 3.156e7}, {}),
     "linear": ("Constant coefficients (slide 17 form)", {"feedback": "linear"}, {}),
     "ramp30": ("Heat sink lost over 30 s", {}, {"sink_ramp_s": 30.0}),
-    "fuel705": ("Initial avg fuel T 705 K (hot-channel model)", {"T_fuel_avg_K": 705.0}, {}),
+    "fuel654": ("Initial avg fuel T 654 K (fresh-gap pin model)", {"T_fuel_avg_K": 654.0}, {}),
     "pump50": ("Primary-pump heat 50 kW (0.25% P0)", {"pump_heat_W": 5.0e4}, {}),
     "pump100": ("Primary-pump heat 100 kW (0.5% P0)", {"pump_heat_W": 1.0e5}, {}),
 }
@@ -257,7 +257,7 @@ def figures(out):
     ax.plot(t, r["T_in"], label="core inlet")
     ax.axhline(m.Tsat, color="k", ls="-.", lw=1.5)
     ax.text(1.2e-2, m.Tsat + 1.5, f"$T_{{sat}}$ = {m.Tsat:.1f} K at 15.5 MPa", fontsize=13)
-    ax.set_ylim(535, 660)
+    ax.set_ylim(535, max(660.0, float(r["T_f"].max()) + 20.0))
     finish(fig, ax, "ulohs_temperatures.png", "temperature (K)", f"Temperatures, {sub}", legend_loc="upper right")
 
     fig, ax = plt.subplots(figsize=(9, 6))
@@ -412,7 +412,8 @@ def recovery_figures(out):
         m, r, ts = series(name)
         ax.plot(ts, r["T_f"], color=col, label=f"{lab}: fuel avg")
         ax.plot(ts, r["T_c"], color=col, ls="--", lw=1.8)
-    ax.set_xlim(-120, 900); ax.set_ylim(553, 705)          # room above 660 K for the legend
+    top = max(float(out[n]["r"]["T_f"].max()) for n, _, _ in show)
+    ax.set_xlim(-120, 900); ax.set_ylim(553, top + 0.45 * (top - 553))   # room above the curves for the legend
     ax.set_xlabel("time after heat removal restarts (s)"); ax.set_ylabel("temperature (K)")
     ax.set_title("Temperatures after heat-sink recovery, no scram\nsolid: fuel average, dashed: core coolant")
     ax.grid(alpha=0.3); ax.legend(loc="upper right", fontsize=12)

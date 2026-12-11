@@ -9,8 +9,9 @@ NUCE 403 final project, OpenMC model v2: HALEU micro-PWR.
 Usage:
   python openmc_microPWR.py --state CZP --rods ACO --enr 19.75
     --state  CZP  : fuel 293.6 K, water 293.6 K, 0.998 g/cc
-             HFP  : fuel 650 K,   water 565 K,   0.7427 g/cc
-             FUEL : fuel 650 K,   water cold     (isolates fuel Doppler)
+             HFP  : fuel 900 K,   water 565 K,   0.72 g/cc   (group's hot full power state)
+             FUEL : fuel 900 K,   water cold     (isolates fuel Doppler)
+             HFP_650 : fuel 650 K, water 565 K, 0.7427 g/cc (alternative examined 2026-11-23)
              MOD  : fuel cold,    water hot      (isolates moderator T + density)
     --rods   ACO | ACI
     --depth  rod insertion from the top of the core in cm, all rods together (overrides --rods)
@@ -53,14 +54,15 @@ GT_GROUPS = {
 }
 assert set().union(*GT_GROUPS.values()) == GT_POS
 
-# HFP fuel 650 K: average fuel temperature at this core's 30 W/cm (estimated 629-664 K core
-# average, 640-689 K power-weighted); the earlier 900 K is a ~170 W/cm commercial-PWR value.
-# HFP water 0.7427 g/cc: IAPWS-IF97 density at 565 K and 15.5 MPa (0.72 g/cc would be 576 K).
+# HFP: the group's hot full power state, fuel 900 K, water 565 K at 0.72 g/cc, as used in the report and
+# slides (decided 2026-12-11). HFP_650 keeps the alternative examined on 2026-11-23: fuel 650 K from a pin
+# conduction estimate at this core's 30 W/cm, and 0.7427 g/cc, the IAPWS-IF97 density at 565 K and 15.5 MPa.
 STATES = {  # (T_fuel K, T_water K, rho_water g/cc)
     "CZP": (293.6, 293.6, 0.998),
-    "HFP": (650.0, 565.0, 0.7427),
-    "FUEL": (650.0, 293.6, 0.998),
-    "MOD": (293.6, 565.0, 0.7427),
+    "HFP": (900.0, 565.0, 0.72),
+    "FUEL": (900.0, 293.6, 0.998),
+    "MOD": (293.6, 565.0, 0.72),
+    "HFP_650": (650.0, 565.0, 0.7427),
 }
 
 

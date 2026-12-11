@@ -6,11 +6,12 @@ Neutronics (Dynamics slide 17), p = fission power / P0, c_i in the same units:
     q_s = S / (nu F0 Lambda): intrinsic neutron source S (U-238 spontaneous fission) relative to the neutron
     population at P0 (F0 = fission rate at P0). It only matters deep subcritical, where it sets the power floor
     (~1e-12 P0 at -$10).
-Reactivity, relative to the HFP critical operating point (fuel 650 K, core coolant 565 K):
+Reactivity, relative to the HFP critical operating point (fuel T_f0 = 900 K, core coolant 565 K):
     rho = rho_f(T_f) + rho_c(T_c) + rho_ext(t)
-    fitted (default): rho_f = A (sqrt(T_f) - sqrt(650))          Doppler form, OpenMC fit
-                      rho_c = g1 y + g2 y^2 (+ g3 y^3), y = rho_w(T_c) - 0.7427 g/cm3   (IAPWS-IF97 density)
-    linear:           rho_f = a_f (T_f - 650), rho_c = a_c (T_c - 565)   (slide 17 form, constant coefficients)
+    fitted (default): rho_f = A (sqrt(T_f) - sqrt(T_f0))         Doppler form, OpenMC fit
+                      rho_c = g1 y + g2 y^2 (+ g3 y^3), y = rho_w(T_c) - rho_w(565 K)  (IAPWS-IF97 density change;
+                      the OpenMC runs start from the report's 0.72 g/cm3 and add these changes)
+    linear:           rho_f = a_f (T_f - T_f0), rho_c = a_c (T_c - 565)  (slide 17 form, constant coefficients)
 Thermal hydraulics, three lumped nodes at constant system pressure:
     fuel:          M_f c_f(T_f)  dT_f/dt  = P_heat - (T_f - T_c) / R_f
     core coolant:  M_cc c_p(T_c) dT_c/dt  = (T_f - T_c) / R_f - 2 W c_p(T_c) (T_c - T_in)    T_out = 2 T_c - T_in

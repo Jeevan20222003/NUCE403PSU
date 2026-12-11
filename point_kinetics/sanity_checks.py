@@ -96,7 +96,8 @@ check("3. energy balance over the whole baseline transient (rel.)", rb["e_net_s"
 
 # 4. hot-channel outlet by a direct enthalpy integral
 res = hc.run_check(INP)
-pin = hc.Pin(INP)
+GS = res["inputs"]["gap_scale"]              # gap calibrated to the plant's average fuel T
+pin = hc.Pin(INP, GS)
 G = m.W / (INP["plant"]["core_flow_area_cm2"] / 1e4)
 w = G * pin.A_cell
 q_hot = INP["hot_channel"]["F_dH"] * m.P0 / pin.n_pins
@@ -110,7 +111,9 @@ n_hot = max(nodes, key=lambda n: n["T_centerline"])
 q1 = n_hot["q1_W_cm"] * 100.0
 T_w = n_hot["T_wall"]
 T_ci = T_w + q1 * np.log(pin.rco / pin.rci) / (2 * np.pi * hc.k_zry(T_w + 8.0))
-T_s = T_ci + q1 / (2 * np.pi * 0.5 * (pin.rf + pin.rci) * hc.k_he(T_ci + 70.0) / (pin.rci - pin.rf))
+T_s = T_ci + 100.0
+for _ in range(50):                               # helium conductivity at the gap's mean temperature
+    T_s = T_ci + q1 * GS / (2 * np.pi * 0.5 * (pin.rf + pin.rci) * hc.k_he(0.5 * (T_ci + T_s)) / (pin.rci - pin.rf))
 T_cl = T_s + 250.0
 for _ in range(50):
     T_cl = T_s + q1 / (4 * np.pi * hc.k_uo2(0.5 * (T_s + T_cl)))
@@ -120,11 +123,18 @@ check("5. hot-spot centerline, constant-property hand calc (K)", n_hot["T_center
 # 6. feedback slopes at the operating point vs OpenMC central differences (within 2 sigma)
 dT = 0.01
 a_c = (m.rho_cool(565.0 + dT) - m.rho_cool(565.0 - dT)) / (2 * dT) * 1e5
-a_f = (m.rho_fuel(650.0 + dT) - m.rho_fuel(650.0 - dT)) / (2 * dT) * 1e5
 check("6a. coolant slope of the fit at 565 K vs OpenMC (pcm/K)", a_c, FB["alpha_cool_linear_pcm_per_K"],
       2 * FB["alpha_cool_central_sigma"], detail="(tol 2 sigma)")
-check("6b. fuel slope of the fit at 650 K vs OpenMC (pcm/K)", a_f, FB["alpha_fuel_linear_pcm_per_K"],
-      2 * FB["alpha_fuel_central_sigma"], detail="(tol 2 sigma)")
+# fuel: chord of the fitted curve vs the OpenMC chord between the two runs that bracket the reference temperature
+TF0 = FB["T_fuel_ref_K"]
+fp = sorted(FB["fuel_points"], key=lambda q: q["T_fuel_K"])
+lo = max((q for q in fp if q["T_fuel_K"] < TF0), key=lambda q: q["T_fuel_K"])
+hi = min((q for q in fp if q["T_fuel_K"] > TF0), key=lambda q: q["T_fuel_K"])
+dTf = hi["T_fuel_K"] - lo["T_fuel_K"]
+chord_data = (hi["drho_pcm"] - lo["drho_pcm"]) / dTf
+chord_fit = (m.rho_fuel(hi["T_fuel_K"]) - m.rho_fuel(lo["T_fuel_K"])) / dTf * 1e5
+check(f"6b. fuel chord {lo['T_fuel_K']:.0f}-{hi['T_fuel_K']:.0f} K, fit vs OpenMC (pcm/K)", chord_fit, chord_data,
+      2 * np.hypot(lo["sigma_pcm"], hi["sigma_pcm"]) / dTf, detail="(tol 2 sigma)")
 
 # 7. fitted coolant feedback vs the OpenMC points, and leave-one-out
 pts = FB["cool_points"]
@@ -183,11 +193,11 @@ check("11b. heat at 60 s from the dense solution, rtol 1e-8 vs 1e-10 (rel.)", m.
 shape = np.array(INP["hot_channel"]["hot_assembly_axial_shape"])
 A_flow = INP["plant"]["core_flow_area_cm2"] / 1e4
 args = (INP["hot_channel"]["F_dH"],)
-ref60 = hc.channel(INP, *args, shape, m.Tin0, m.W, m.P0, m.p_sys, A_flow)
+ref60 = hc.channel(INP, *args, shape, m.Tin0, m.W, m.P0, m.p_sys, A_flow, gap_scale=GS)
 s30 = shape.reshape(-1, 2).mean(axis=1)
 s120 = np.repeat(shape, 2)
 for lab, sh in (("30 nodes", s30), ("120 nodes", s120)):
-    ch = hc.channel(INP, *args, sh, m.Tin0, m.W, m.P0, m.p_sys, A_flow)
+    ch = hc.channel(INP, *args, sh, m.Tin0, m.W, m.P0, m.p_sys, A_flow, gap_scale=GS)
     check(f"12. hot-channel outlet, 60 vs {lab} (K)", ref60["T_outlet"], ch["T_outlet"], 0.05)
 q1h, Tw = n_hot["q1_W_cm"] * 100.0, n_hot["T_wall"]
 c21 = pin.temperatures(q1h, Tw, n_r=21)["T_fuel_avg"]      # the centerline itself does not depend on the rings
@@ -197,7 +207,7 @@ check("12. pellet average at the hot spot, 21 vs 81 radial rings (K)", c21, c81,
 # 13. noise in the 2-cm axial shape: smooth with a 3-node moving average and redo the hot channel
 sm = np.convolve(np.pad(shape, 1, mode="edge"), np.ones(3) / 3, mode="valid")
 sm *= shape.mean() / sm.mean()
-ch_sm = hc.channel(INP, *args, sm, m.Tin0, m.W, m.P0, m.p_sys, A_flow)
+ch_sm = hc.channel(INP, *args, sm, m.Tin0, m.W, m.P0, m.p_sys, A_flow, gap_scale=GS)
 peak_sm = max(n["T_centerline"] for n in ch_sm["nodes"])
 peak_raw = max(n["T_centerline"] for n in ref60["nodes"])
 check("13. peak centerline, raw vs smoothed axial shape (K)", peak_raw, peak_sm, 40.0,
