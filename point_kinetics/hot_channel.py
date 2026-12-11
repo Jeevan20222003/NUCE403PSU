@@ -8,7 +8,8 @@ Hot channel = the unit-cell subchannel around the hottest pin, with no mixing or
     clad:    T_ci = T_w + q' ln(r_co/r_ci) / (2 pi k_clad)              k_clad: MATPRO Zircaloy-4
     gap:     T_s = T_ci + q' / (2 pi r_g h_gap), h_gap = k_He / delta    as-modelled 84 um gap, no closure credit
     pellet:  int_{T_s}^{T(r)} k_UO2 dT = q'/(4 pi) (1 - r^2/r_f^2)      k_UO2: Fink (2000), 95% TD; flat q'''
-Gap calibration: the fresh 84-um helium gap gives a core-average fuel temperature of about 670 K at 30 W/cm. The group
+Gap calibration: the fresh 84-um helium gap gives a core-average fuel temperature of about 654 K at 30 W/cm (baseline
+555/575 K flow). The group
 uses 900 K (OpenMC HFP state and point-kinetics T_f0), so run_check scales the gap resistance until the average pin's
 fuel averages that temperature; the hot spot is then consistent with (and more conservative than) the fresh-gap value,
 which is still reported under "best_estimate".
@@ -184,7 +185,18 @@ def peaking_from_openmc(npz_path, n_fuel_pins=5544):
     k = np.unravel_index(np.argmax(np.where(fuel3, pin3, 0)), pin3.shape)
     radial_asm = asm3.sum(axis=0)
     fa = radial_asm > 0
-    return {"F_dH": float(F_dH), "F_dH_sigma": float(F_dH_sd), "hot_pin_index_yx": [int(j), int(i)],
+    # the hottest single pin is biased high (maximum of many noisy tallies); the core is 8-fold symmetric, so the
+    # mean of the hot pin's symmetric copies is the unbiased estimate
+    n = pin2.shape[0] - 1
+    orbit = sorted({(j, i), (i, j), (n - j, i), (j, n - i), (n - j, n - i), (i, n - j), (n - i, j), (n - i, n - j)})
+    sym = np.array([pin2[p] for p in orbit]) / mean2
+    sym_sd = float(np.sqrt(np.sum([pin2_sd[p] ** 2 for p in orbit]))) / len(orbit) / mean2
+    return {"F_dH": float(F_dH), "F_dH_sigma": float(F_dH_sd),
+            "F_dH_symmetric_mean": float(sym.mean()), "F_dH_symmetric_sigma": sym_sd,
+            "F_dH_note": (f"F_dH is the hottest single pin, the maximum of {n_fuel_pins} noisy tallies, so it reads "
+                          f"high; the mean of its {len(orbit)} symmetric copies, {sym.mean():.3f} +/- {sym_sd:.3f}, "
+                          f"is the unbiased estimate. The hot-channel check uses the maximum (conservative)"),
+            "hot_pin_index_yx": [int(j), int(i)],
             "hot_assembly_index_yx": [int(aj), int(ai)], "intra_assembly_peaking": float(intra),
             "radial_assembly_peak": float(radial_asm[fa].max() / radial_asm[fa].mean()),
             "hot_assembly_axial_shape": [float(v) for v in shape],
@@ -299,9 +311,9 @@ def main():
         asm3 = np.load(a.from_openmc)["asm3"]
         core = asm3.sum(axis=(1, 2))
         pf["core_axial_shape"] = [float(v) for v in core / core.mean()]
-        pf["source"] = ("OpenMC 0.15.3 pin-power run at the HFP two-bank critical state, 100,000 particles x "
-                        "300 batches (openmc-work/hot_channel); kappa-fission on an 85x85 pin mesh, an 85x85x20 "
-                        "pin mesh and a 5x5x60 assembly mesh")
+        where = "/".join(os.path.normpath(os.path.abspath(a.from_openmc)).replace("\\", "/").split("/")[-3:])
+        pf["source"] = (f"OpenMC 0.15.3 pin-power run at the HFP two-bank critical state ({where}); kappa-fission "
+                        f"on an 85x85 pin mesh, an 85x85x20 pin mesh and a 5x5x60 assembly mesh")
         inp["hot_channel"] = pf
         json.dump(inp, open(pk.INPUTS, "w"), indent=2)
         print(json.dumps({k: v for k, v in pf.items() if "shape" not in k}, indent=1))

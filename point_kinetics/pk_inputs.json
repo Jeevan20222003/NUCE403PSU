@@ -114,7 +114,7 @@
         "sigma_pcm": 22.35
       }
     ],
-    "points_note": "OpenMC reactivity changes from the operating point (rho = 1 - 1/k), 100,000 particles x 450 batches, behind the fitted feedback; kept here so the fits can be checked without openmc-work",
+    "points_note": "OpenMC reactivity changes (rho = 1 - 1/k) relative to the base run, 100,000 particles x 300 batches, behind the fitted feedback; kept here so the fits can be checked without openmc-work",
     "alpha_fuel_central_sigma": 0.051093557225118325,
     "alpha_cool_central_sigma": 1.3437529259791035,
     "pressure_MPa": 15.5,
@@ -183,6 +183,9 @@
   "hot_channel": {
     "F_dH": 2.2633929977677556,
     "F_dH_sigma": 0.032243314893896265,
+    "F_dH_symmetric_mean": 2.1763008745420374,
+    "F_dH_symmetric_sigma": 0.010553194874244774,
+    "F_dH_note": "F_dH is the hottest single pin, the maximum of 5544 noisy tallies, so it reads high; the mean of its 8 symmetric copies, 2.176 +/- 0.011, is the unbiased estimate. The hot-channel check uses the maximum (conservative)",
     "hot_pin_index_yx": [
       17,
       14
@@ -326,6 +329,6 @@
       0.17568812433853379,
       0.333535366586075
     ],
-    "source": "OpenMC 0.15.3 pin-power run at the HFP two-bank critical state, 100,000 particles x 300 batches (openmc-work/hot_channel); kappa-fission on an 85x85 pin mesh, an 85x85x20 pin mesh and a 5x5x60 assembly mesh"
+    "source": "OpenMC 0.15.3 pin-power run at the HFP two-bank critical state (hfp900/final_critical/pin_power.npz); kappa-fission on an 85x85 pin mesh, an 85x85x20 pin mesh and a 5x5x60 assembly mesh"
   }
 }
