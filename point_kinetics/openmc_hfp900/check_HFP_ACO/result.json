@@ -1,0 +1,15 @@
+{
+  "state": "HFP",
+  "T_fuel_water_rho": [
+    900.0,
+    565.0,
+    0.72
+  ],
+  "hold": null,
+  "depth_cm": null,
+  "particles": 20000,
+  "batches": 250,
+  "k": 1.392934892203271,
+  "sigma": 0.0004547861122969036,
+  "wall_s": 100
+}

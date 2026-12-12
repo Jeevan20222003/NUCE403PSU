@@ -1,0 +1,32 @@
+{
+  "regulating_bank_depth_cm": 26.05,
+  "k_critical": [
+    0.9994206776984913,
+    0.00018411754411349962
+  ],
+  "run": "100000 particles x 300 batches",
+  "holding_bank_groups": [
+    "off63",
+    "diag3",
+    "axis3"
+  ],
+  "holding_bank_worth_pcm": 27383,
+  "regulating_bank_worth_pcm": 18386,
+  "regulating_bank_differential_worth_pcm_per_cm_25_to_50cm": 60.6,
+  "beta_eff": [
+    0.0072069911191417636,
+    6.438752621776139e-05
+  ],
+  "Lambda_s": [
+    1.2245354898942896e-05,
+    3.0740324087810265e-08
+  ],
+  "npz_arrays": [
+    "asm3",
+    "asm3_sd",
+    "pin2",
+    "pin2_sd",
+    "pin3",
+    "pin3_sd"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "state": "HFP",
+  "T_fuel_water_rho": [
+    900.0,
+    565.0,
+    0.72
+  ],
+  "hold": [
+    "off63",
+    "diag3",
+    "axis3"
+  ],
+  "depth_cm": 25.0,
+  "particles": 20000,
+  "batches": 250,
+  "k": 1.0003858768100846,
+  "sigma": 0.0004516183520059187,
+  "wall_s": 89
+}
