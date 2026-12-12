@@ -95,13 +95,13 @@ We solved the equations with the implicit Radau method in SciPy [14] at a relati
 
 Figure 12 shows the power and temperatures for the 10 t baseline, and Figure 13 shows the reactivity and the six precursor groups. As soon as heat removal stops, the coolant heats up by about 7 K in the first minute, which inserts −$0.97. The cooling fuel gives back +$0.57 through the Doppler feedback, so the net reactivity at 60 s is −$0.41 and the power falls. The total heat falls to 18.4% of P<sub>0</sub> at 60 s, and the fission power drops below the decay heat at 147 s. As the power falls the fuel cools, from 900 K to 584 K after about 7 min, so the Doppler feedback becomes positive (+$0.81) and the coolant feedback alone shuts the reactor down. The total reactivity never rises above zero, and all six precursor groups fall below 10<sup>−6</sup> of their initial values within about 20 min. Fission heat is negligible after about 10 min, when the decay heat is 1.75% of P<sub>0</sub>, and the decay heat then warms the 10 t of primary water by about 0.2 K/min until the core outlet reaches saturation after 206 min.
 
-**[Figure 12: `results/ulohs_power.png` (left) and `results/ulohs_temperatures.png` (right)]**
+**[Figure 12: `results/ulohs_power.png` (top) and `results/ulohs_temperatures.png` (bottom)]**
 
-*Figure 12. ULOHS with no scram and 10 t of primary water: (left) total heat, prompt fission heat and decay heat relative to P<sub>0</sub>; (right) fuel, coolant, inlet, outlet and hot-channel outlet temperatures.*
+*Figure 12. ULOHS with no scram and 10 t of primary water: (top) total heat, prompt fission heat and decay heat relative to P<sub>0</sub>; (bottom) fuel, coolant, inlet, outlet and hot-channel outlet temperatures.*
 
-**[Figure 13: `results/ulohs_reactivity.png` (left) and `results/ulohs_precursors.png` (right)]**
+**[Figure 13: `results/ulohs_reactivity.png` (top) and `results/ulohs_precursors.png` (bottom)]**
 
-*Figure 13. ULOHS with no scram and 10 t of primary water: (left) total reactivity and its coolant and Doppler parts; (right) the six delayed-neutron precursor groups relative to their initial values.*
+*Figure 13. ULOHS with no scram and 10 t of primary water: (top) total reactivity and its coolant and Doppler parts; (bottom) the six delayed-neutron precursor groups relative to their initial values.*
 
 Criteria C2 and C3 are set by the hottest pin. The pin powers from the critical run give a hot-pin factor F<sub>ΔH</sub> = 2.26 (the mean of its symmetric copies is 2.18 ± 0.01) and a peaking factor F<sub>Q</sub> = 3.46, so the hottest pin peaks at 104 W/cm. This pin sits on the edge of a peripheral assembly, next to an empty core corner filled with water. We modeled its subchannel with the Dittus–Boelter heat transfer correlation [11] and IAPWS water viscosity and conductivity [6], [7], with no credit for mixing between subchannels. At full power the hot-channel outlet is 599.4 K, 18.5 K below saturation, and the fuel centerline peaks at 1766 K at z = −13 cm. We scaled the gap conductance so that the average pin sits at the 900 K fuel temperature of our OpenMC model; the open 84 μm helium gap alone would give 654 K. Subcooled nucleate boiling occurs on the hottest pin between z = −29 and +33 cm [12], and departure from nucleate boiling was not evaluated. We chose inlet and outlet temperatures of 555/575 K because 545/585 K would put the hot-channel outlet at 624 K, above saturation, already at full power. Table 12 compares the baseline with the acceptance criteria.
 
