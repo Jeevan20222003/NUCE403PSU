@@ -39,7 +39,12 @@ Note: `../bol_E13.0/bol_results.json` stores rod worth as the positive magnitude
 - Rod worth follows Eq. 6.3, ρ_int = ρ(inserted) − ρ(withdrawn).
 - Known issue: the tallied thermal non-leakage factor P_TNL in `pitch_factors` exceeds 1
   (1.05 CZP, 1.13 HFP at 1.26 cm) because the reflector returns thermal neutrons; it is not
-  the ORNL 1/(1+B²L²) definition and is not used in the report.
+  the ORNL 1/(1+B²L²) definition. The report's six-factor table lists it with that caveat
+  (read it as a tally ratio, not a probability).
+- Known issue: below 1.204 cm (the guide-tube outer diameter) the guide tubes do not fit in their
+  lattice cells, and OpenMC cuts them off at the cell boundary. The 1.00–1.20 cm points in
+  `pitch_sweep` are therefore not buildable designs and only show the trend. The pin-cell k_inf
+  runs have no guide tubes and are unaffected.
 
 ## Reproduce
 From this folder:
