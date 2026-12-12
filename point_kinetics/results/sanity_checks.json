@@ -70,7 +70,7 @@
     "detail": "(tol 2 sigma)"
   },
   {
-    "check": "7a. coolant fit vs OpenMC points, max |residual/sigma| (7 points)",
+    "check": "7a. coolant fit vs OpenMC points, max |residual/sigma| (5 points)",
     "value": 0.789328091111169,
     "reference": 0.0,
     "error": 0.789328091111169,

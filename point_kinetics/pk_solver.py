@@ -31,7 +31,7 @@ recovery: the heat sink is lost at t = 0 and comes back at t_rec, ramping linear
 rec_capacity x its full-power value (P0 + Q_pump), then held: a prescribed heat-removal rate, not a steam-generator model.
 step and ramp keep the heat sink at P0 whatever the coolant temperature, so they suit short reactivity transients;
 after a negative insertion the coolant keeps cooling. Runs print a WARNING when fuel or coolant temperature leaves the
-range of the OpenMC runs behind the feedback (fuel 550-750 K, coolant 555-617 K) by more than 1 K.
+range of the OpenMC runs behind the feedback (fuel 560-1000 K, coolant 555-617 K) by more than 1 K.
 Writes <out>.json and <out>.png (default results/<scenario>).
 """
 import argparse

@@ -77,7 +77,27 @@ add("g2", f"g_2 = −{abs(round(fb['cool_g2_pcm_per_gcc2'], -1)):,.0f}")
 add("alpha_c", "α_c = −" + pm(abs(fb["alpha_cool_linear_pcm_per_K"]), fb["alpha_cool_central_sigma"], 1) + " pcm/K")
 add("fit ranges", f"between {fb['fuel_valid_K'][0]:.0f} and {fb['fuel_valid_K'][1]:.0f} K for the fuel and between "
     f"{fb['cool_valid_K'][0]:.0f} and {fb['cool_valid_K'][1]:.0f} K for the coolant")
-add("base-run offset", "45 pcm (2.5σ)" if "45 pcm" in fb["base_point_note"] and "2.5 sigma" in fb["base_point_note"] else "MISSING")
+# offsets of the two fits from the critical run, recomputed from the raw OpenMC k values
+def _rho(k):
+    return 1e5 * (1 - 1 / k)
+
+
+_runs = {d: json.load(open(os.path.join(HERE, "openmc_hfp900", d, "result.json")))
+         for d in os.listdir(os.path.join(HERE, "openmc_hfp900")) if d.startswith(("fuel_", "cool_", "final_critical"))}
+_b = _runs["final_critical"]
+_r0, _s0 = _rho(_b["k"]), 1e5 * _b["sigma"] / _b["k"] ** 2
+_f = sorted((v["T_fuel_water_rho"][0], v) for d, v in _runs.items() if d.startswith("fuel_"))
+_X = np.column_stack([np.sqrt([t for t, _ in _f]) - 30.0, np.ones(len(_f))])
+_w = np.diag([(_b2["k"] ** 2 / (1e5 * _b2["sigma"])) ** 2 for _, _b2 in _f])
+_cf = (np.linalg.inv(_X.T @ _w @ _X) @ _X.T @ _w @ np.array([_rho(v["k"]) for _, v in _f]))[1]
+_c = sorted((v["T_fuel_water_rho"][2], v) for d, v in _runs.items() if d.startswith("cool_"))
+_y = np.array([d - 0.72 for d, _ in _c])
+_X = np.column_stack([_y, _y ** 2, np.ones(len(_c))])
+_w = np.diag([(_b2["k"] ** 2 / (1e5 * _b2["sigma"])) ** 2 for _, _b2 in _c])
+_cc = (np.linalg.inv(_X.T @ _w @ _X) @ _X.T @ _w @ np.array([_rho(v["k"]) for _, v in _c]))[2]
+add("critical-run offsets", f"sat {_cf - _r0:.0f} pcm ({(_cf - _r0) / _s0:.1f}σ) below the fuel fit and "
+    f"{_cc - _r0:.0f} pcm ({(_cc - _r0) / _s0:.1f}σ) below the coolant fit")
+add("critical-run sigma", f"adds a common ±{_s0:.0f} pcm")
 rho_slope = -(pk.water(565.5, 15.5)[0] - pk.water(564.5, 15.5)[0])
 chord = (998 - 720) / 271.4
 add("density slope", f"{rho_slope:.2f} kg/m^3 per kelvin")
@@ -87,7 +107,9 @@ add("worth per density", f"worth {fb['cool_g1_pcm_per_gcc'] / 1000:.0f} pcm at t
 add("ratio 6.2", f"{abs(fb['alpha_cool_linear_pcm_per_K']) / 14.99:.1f} times larger")
 add("dollar in K", f"about {1e5 * sum(kin['beta_i']) / abs(fb['alpha_cool_linear_pcm_per_K']):.1f} K of coolant")
 # 5.4
-add("source", f"{kin['source_n_per_s'] / 1e4:.1f} × 10^4 n/s")
+add("source", f"S_n = {kin['source_n_per_s'] / 1e4:.1f} × 10^4 n/s")
+add("energy per fission", f"E_f = {kin['energy_per_fission_MeV']:.0f} MeV per fission")
+add("nu", f"ν = {kin['nu_bar']} neutrons per fission")
 add("M_f", f"M_f = {bp['M_fuel_kg']:,.0f} kg")
 add("M_c", f"M_c = {bp['M_core_coolant_kg']:.0f} kg")
 add("M_L", f"M_L = {bp['M_loop_kg']:,.0f} kg")
@@ -112,7 +134,9 @@ m = pk.ulohs(pk.Model())
 r = m.run(20000.0)
 s60 = m.at(r, 60.0)
 add("coolant rise 1 min", f"about {s60['T_c'] - bp['T_c0_K']:.0f} K in the first minute")
-add("rho at 60 s", f"inserts −${abs(s60['rho']) / m.beta:.2f}")
+add("coolant ρ at 60 s", f"inserts −${abs(m.rho_cool(s60['T_c']) - m.rho_cool(m.Tc0)) / m.beta:.2f}")
+add("Doppler ρ at 60 s", f"gives back +${(m.rho_fuel(s60['T_f']) - m.rho_fuel(m.Tf0)) / m.beta:.2f}")
+add("net ρ at 60 s", f"net reactivity at 60 s is −${abs(s60['rho']) / m.beta:.2f}")
 add("heat at 60 s", f"{bm['P_heat_60s_pct']:.1f}% of P_0 at 60 s")
 add("fission < decay", f"below the decay heat at {bm['t_fission_below_decay_s']:.0f} s")
 i = int(np.argmin(r["T_f"]))
@@ -121,7 +145,9 @@ add("Doppler at min", f"(+${r['rho_f'][i] / m.beta:.2f})")
 c = r["c_rel"].max(axis=0)
 t6 = r["t"][np.argmax(c < 1e-6)]
 add("precursors < 1e-6", f"within about {round(t6 / 60, -1):.0f} min" if 15 * 60 < t6 < 25 * 60 else f"CHECK ({t6:.0f} s)")
-add("heat at 10 min", f"{bm['P_heat_600s_pct']:.2f}% of P_0 at 10 min")
+add("heat at 10 min", f"decay heat is {bm['P_heat_600s_pct']:.2f}% of P_0")
+s600f = m.at(r, 600.0)
+add("fission negligible at 10 min", "Fission heat is negligible after about 10 min" if s600f["p"] < 1e-3 else "CHECK")
 s600 = m.at(r, 600.0)
 rate = (bp["T_sat_K"] - s600["T_out"]) / ((bm["t_sat_core_outlet_s"] - 600) / 60)
 add("heat-up rate", f"about {rate:.1f} K/min")

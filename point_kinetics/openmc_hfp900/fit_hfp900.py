@@ -29,8 +29,8 @@ def rho(n):
 
 
 r0 = rho("base")[0]
-# The base run (the final critical run, which also carried the IFP and pin tallies) sits ~45 pcm (2.5 sigma) below
-# both fitted curves; only reactivity differences enter the PK model, so it is left out of the fits.
+# The base run (the final critical run, which also carried the IFP and pin tallies) sits 60 pcm (3.3 sigma) below the
+# fuel fit and 74 pcm (4.0 sigma) below the coolant fit; only reactivity differences enter the PK model, so it is left out of the fits.
 EXCL = {"base"}
 # fuel: rho = A (sqrt(T) - sqrt(900)) + c
 fn = sorted([n for n in runs if n.startswith("fuel_")], key=lambda n: runs[n]["T_fuel"])
@@ -81,7 +81,7 @@ fb.update({
     "operating_density_gcc": 0.72,
     "density_note": "OpenMC runs use the report's 0.72 g/cm3 at 565 K and change it by the IAPWS-IF97 density change "
                     "at 15.5 MPa; y = rho_IF97(T_c) - rho_IF97(565 K) is that change",
-    "fuel_A_pcm_per_sqrtK": float(A), "fuel_A_sigma": sA, "fuel_valid_K": [float(Tf.min()), float(Tf.max())], "base_point_note": "the base run (k = %.5f) is ~45 pcm below both fitted curves (2.5 sigma) and is left out of the fits; drho values are relative to it" % fin["k"],
+    "fuel_A_pcm_per_sqrtK": float(A), "fuel_A_sigma": sA, "fuel_valid_K": [float(Tf.min()), float(Tf.max())], "base_point_note": "the base run (k = %.5f) is 60 pcm (3.3 sigma) below the fuel fit and 74 pcm (4.0 sigma) below the coolant fit and is left out of the fits; drho values are relative to it" % fin["k"],
     "cool_g1_pcm_per_gcc": g["g"][0], "cool_g2_pcm_per_gcc2": g["g"][1], "cool_valid_K": [float(Tc.min()), float(Tc.max())],
     "cool_rel_sigma": g["sigma_g"][0] / abs(g["g"][0]),
     "cool_fit_note": f"rho_c = g1 y + g2 y^2 fitted to {len(cn)} OpenMC runs at {Tc.tolist()} K (chi2 = {g['chi2']:.2f}, "

@@ -27,7 +27,7 @@ The project requires a safety analysis of our core using the point reactor kinet
 
 ### 5.2 Critical State and Kinetics Parameters
 
-The PRKE require a critical starting state, which is not one of the states in Table 4, where the rods are either all in (ACI) or all out (ACO). At HFP our core is held critical by two banks of control rods. The holding bank, 16 of the 25 guide tubes in every assembly, is fully inserted. The regulating bank, made up of the other 9 guide tubes (the center tube and the eight outermost tubes), is inserted 26.05 cm from the top of the active core. A run with 100,000 particles per batch for 300 batches (50 inactive) at this position gives k<sub>eff</sub> = 0.99942 ± 0.00018. The holding bank is worth 27,383 pcm and the regulating bank 18,386 pcm, and near the critical position the regulating bank is worth about 61 pcm/cm.
+The PRKE require a critical starting state, which is not one of the states in Table 4, where the rods are either all in (ACI) or all out (ACO). At HFP our core is held critical by two banks of control rods. The holding bank, 16 of the 25 guide tubes in every assembly, is fully inserted. The regulating bank, made up of the other 9 guide tubes (the center tube, the four tubes on the assembly’s center lines nearest its edges, and the four tubes nearest its corners), is inserted 26.05 cm from the top of the active core. A run with 100,000 particles per batch for 300 batches (50 inactive) at this position gives k<sub>eff</sub> = 0.99942 ± 0.00018. The holding bank is worth 27,383 pcm and the regulating bank 18,386 pcm, and near the critical position the regulating bank is worth about 61 pcm/cm.
 
 The same run tallied the kinetics parameters using the iterated fission probability method [13], which weights them by neutron importance. Table 10 lists the effective delayed neutron fraction β<sub>i</sub> of each of the six delayed-neutron groups. The decay constants λ<sub>i</sub> are the ENDF/B-VIII.0 values for U-235 [2].
 
@@ -47,7 +47,7 @@ The same run tallied the kinetics parameters using the iterated fission probabil
 
 We computed the temperature feedback at the critical state by changing one temperature at a time, with 100,000 particles per batch for 300 batches in each run (Table 11). The fuel runs changed the fuel temperature with the water held at 565 K. The coolant runs changed the water temperature with the fuel held at 900 K, and changed the water density by the IAPWS-IF97 density change at 15.5 MPa [5], applied to the 0.72 g/cm<sup>3</sup> used for HFP in Table 3.
 
-*Table 11. Feedback runs at the critical HFP state. Δρ is relative to the critical run (1σ).*
+*Table 11. Feedback runs at the critical HFP state. Δρ is relative to the critical run; the uncertainties (1σ) are those of each run alone, and the critical run adds a common ±18 pcm.*
 
 | Run | Temperature (K) | Water density (g/cm<sup>3</sup>) | Δρ (pcm) |
 |---|---|---|---|
@@ -61,9 +61,9 @@ We computed the temperature feedback at the critical state by changing one tempe
 | Coolant | 610 | 0.6055 | −6,175 ± 21 |
 | Coolant | 617 | 0.5763 | −8,002 ± 22 |
 
-The fuel results follow the Doppler form ρ<sub>f</sub> = A(√T<sub>f</sub> − √900 K), with A = −99.4 ± 3.1 pcm K<sup>−½</sup>, which gives α<sub>f</sub> = −1.66 ± 0.05 pcm/K at 900 K. The coolant results follow ρ<sub>c</sub> = g<sub>1</sub>y + g<sub>2</sub>y<sup>2</sup>, where y is the change in water density from its value at 565 K, with g<sub>1</sub> = 48,020 pcm/(g/cm<sup>3</sup>) and g<sub>2</sub> = −56,880 pcm/(g/cm<sup>3</sup>)<sup>2</sup>. The 555 K and 575 K runs give α<sub>c</sub> = −93.2 ± 1.3 pcm/K at 565 K. We used the fits only within the range of the runs, between 560 and 1000 K for the fuel and between 555 and 617 K for the coolant. The critical run itself sat 45 pcm (2.5σ) below both fitted curves, so it was left out of the fits.
+The fuel results follow the Doppler form ρ<sub>f</sub> = A(√T<sub>f</sub> − √900 K), with A = −99.4 ± 3.1 pcm K<sup>−½</sup>, which gives α<sub>f</sub> = −1.66 ± 0.05 pcm/K at 900 K. The coolant results follow ρ<sub>c</sub> = g<sub>1</sub>y + g<sub>2</sub>y<sup>2</sup>, where y is the change in water density from its value at 565 K, with g<sub>1</sub> = 48,020 pcm/(g/cm<sup>3</sup>) and g<sub>2</sub> = −56,880 pcm/(g/cm<sup>3</sup>)<sup>2</sup>. The 555 K and 575 K runs give α<sub>c</sub> = −93.2 ± 1.3 pcm/K at 565 K. We used the fits only within the range of the runs, between 560 and 1000 K for the fuel and between 555 and 617 K for the coolant. The critical run itself sat 60 pcm (3.3σ) below the fuel fit and 74 pcm (4.0σ) below the coolant fit, so it was left out of both fits; only reactivity differences enter the transient model.
 
-These coefficients differ from Table 5 because they answer a different question. Table 5 gives the average change from CZP to HFP with all rods withdrawn, as the course requires, while a transient needs the slope at the critical state where it starts. The coolant coefficient at the critical state is 6.2 times larger for two reasons. First, at 565 K and 15.5 MPa the water density falls by 1.91 kg/m<sup>3</sup> per kelvin, about 1.9 times the average of 1.02 kg/m<sup>3</sup> per kelvin between CZP and HFP. Second, each mg/cm<sup>3</sup> of water is worth 48 pcm at the critical state but 14.6 pcm in the rods-out comparison of Table 5. At the critical state k<sub>eff</sub> is 1 rather than about 1.46, the water is hotter and less dense, and most of the rods are inserted, so they gain worth as the water heats up (Table 6). One dollar of reactivity (β<sub>eff</sub>) therefore corresponds to about 7.7 K of coolant temperature.
+These coefficients differ from Table 5 because they answer a different question. Table 5 gives average slopes from the cold state (CZP) to the hot states with all rods withdrawn, as the course requires, while a transient needs the slope at the critical state where it starts. The coolant coefficient at the critical state is 6.2 times larger for two reasons. First, at 565 K and 15.5 MPa the water density falls by 1.91 kg/m<sup>3</sup> per kelvin, about 1.9 times the average of 1.02 kg/m<sup>3</sup> per kelvin between CZP and HFP. Second, each mg/cm<sup>3</sup> of water is worth 48 pcm at the critical state but 14.6 pcm in the rods-out comparison of Table 5. At the critical state k<sub>eff</sub> is 1 rather than about 1.46, the water is hotter and less dense, and most of the rods are inserted, so they gain worth as the water heats up (Table 6). One dollar of reactivity (β<sub>eff</sub>) therefore corresponds to about 7.7 K of coolant temperature.
 
 ### 5.4 Point Kinetics and Thermal Model
 
@@ -75,7 +75,7 @@ The reactor power follows the PRKE with six delayed-neutron groups, in the form 
 
   ρ(t) = A[√T<sub>f</sub>(t) − √900 K] + g<sub>1</sub>y(t) + g<sub>2</sub>y(t)<sup>2</sup>        (9)
 
-Here P(t) is the fission power and C<sub>i</sub>(t) the precursor concentrations, both in W, t is the time in s, Λ = 12.25 μs and λ<sub>i</sub> is in s<sup>−1</sup>. S is the intrinsic neutron source from spontaneous fission of U-238, 3.8 × 10<sup>4</sup> n/s [15], which only sets the lowest power the core reaches once it is far subcritical. No external reactivity is added, since there is no scram and no rod motion.
+Here P(t) is the fission power and C<sub>i</sub>(t) the precursor concentrations, both in W, t is the time in s, Λ = 12.25 μs and λ<sub>i</sub> is in s<sup>−1</sup>. S = S<sub>n</sub>E<sub>f</sub>/(νΛ) is the intrinsic neutron source expressed in W/s, where S<sub>n</sub> = 3.8 × 10<sup>4</sup> n/s from spontaneous fission of U-238 [15], E<sub>f</sub> = 200 MeV per fission and ν = 2.43 neutrons per fission; it only sets the lowest power the core reaches once it is far subcritical. No external reactivity is added, since there is no scram and no rod motion.
 
 Three heat balances couple the power to the temperatures of the fuel, the coolant in the core, and the rest of the primary loop, which returns to the core inlet well mixed:
 
@@ -93,7 +93,7 @@ We solved the equations with the implicit Radau method in SciPy [14] at a relati
 
 ### 5.5 Results
 
-Figure 12 shows the power and temperatures for the 10 t baseline, and Figure 13 shows the reactivity and the six precursor groups. As soon as heat removal stops, the coolant heats up by about 7 K in the first minute, which inserts −$0.41 and drives the power down. The total heat falls to 18.4% of P<sub>0</sub> at 60 s, and the fission power drops below the decay heat at 147 s. As the power falls the fuel cools, from 900 K to 584 K after about 7 min, so the Doppler feedback becomes positive (+$0.81) and the coolant feedback alone shuts the reactor down. The total reactivity never rises above zero, and all six precursor groups fall below 10<sup>−6</sup> of their initial values within about 20 min. After that only decay heat remains (1.75% of P<sub>0</sub> at 10 min), and it heats the 10 t of primary water by about 0.2 K/min until the core outlet reaches saturation after 206 min.
+Figure 12 shows the power and temperatures for the 10 t baseline, and Figure 13 shows the reactivity and the six precursor groups. As soon as heat removal stops, the coolant heats up by about 7 K in the first minute, which inserts −$0.97. The cooling fuel gives back +$0.57 through the Doppler feedback, so the net reactivity at 60 s is −$0.41 and the power falls. The total heat falls to 18.4% of P<sub>0</sub> at 60 s, and the fission power drops below the decay heat at 147 s. As the power falls the fuel cools, from 900 K to 584 K after about 7 min, so the Doppler feedback becomes positive (+$0.81) and the coolant feedback alone shuts the reactor down. The total reactivity never rises above zero, and all six precursor groups fall below 10<sup>−6</sup> of their initial values within about 20 min. Fission heat is negligible after about 10 min, when the decay heat is 1.75% of P<sub>0</sub>, and the decay heat then warms the 10 t of primary water by about 0.2 K/min until the core outlet reaches saturation after 206 min.
 
 **[Figure 12: `results/ulohs_power.png` (left) and `results/ulohs_temperatures.png` (right)]**
 
@@ -115,7 +115,7 @@ Criteria C2 and C3 are set by the hottest pin. The pin powers from the critical 
 
 ### 5.6 Sensitivity
 
-The time available depends mostly on how much water absorbs the decay heat, which is an assumption rather than a design value. Table 13 varies the primary water mass together with the other inputs that affect the result.
+The time available depends mostly on how much water absorbs the decay heat, which is an assumption rather than a design value. Table 13 varies the primary water mass together with the other inputs that affect the result. The pump-heat cases add a constant heat Q<sub>pump</sub> to the right side of Eq. (12).
 
 *Table 13. Time until the core outlet reaches saturation.*
 

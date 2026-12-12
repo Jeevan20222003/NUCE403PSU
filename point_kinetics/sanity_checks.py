@@ -146,7 +146,7 @@ fit = FB["cool_g1_pcm_per_gcc"] * y + FB["cool_g2_pcm_per_gcc2"] * y ** 2
 # constant offset between the curve and the points (it absorbs the base run's own statistical error)
 off = float(np.sum((r - fit) / s ** 2) / np.sum(1 / s ** 2))
 z = (r - fit - off) / s
-check("7a. coolant fit vs OpenMC points, max |residual/sigma| (7 points)", float(np.max(np.abs(z))), 0.0, 2.5,
+check("7a. coolant fit vs OpenMC points, max |residual/sigma| (5 points)", float(np.max(np.abs(z))), 0.0, 2.5,
       detail=f"(residuals {np.round(r - fit - off, 1).tolist()} pcm, offset {off:.1f} pcm)")
 zl = []
 for k in range(len(pts)):
