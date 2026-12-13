@@ -2,7 +2,7 @@
 numerical convergence and statistical quality. Complements verify_pk.py, which tests the numerics against exact
 solutions. Prints PASS/FAIL per check and writes results/sanity_checks.json.
 
- 1. time to saturation from an energy balance with the analytic Way-Wigner integral (baseline, 10 t)
+ 1. end state (baseline, 10 t): every node at one temperature, and that temperature from a hand energy balance
  2. time to saturation at constant full power (no feedback) from an energy balance
  3. energy conservation over the whole baseline transient
  4. hot-channel outlet from a direct enthalpy integral (independent of the axial march)
@@ -10,7 +10,7 @@ solutions. Prints PASS/FAIL per check and writes results/sanity_checks.json.
  6. feedback slopes at the operating point vs the OpenMC central differences
  7. fitted coolant feedback vs every OpenMC point, and leave-one-out prediction of each point
  8. late-time power decay vs the inhour root at the instantaneous reactivity plus the prompt-jump term
- 9. heat at 600 s and 3600 s vs Way-Wigner decay heat
+ 9. fission power after shutdown falls no faster than the longest-lived precursor group allows (1/lambda_1)
 10. precursor groups decay in order of their decay constants
 11. solver tolerance convergence (rtol 1e-8 vs 1e-10 with a 5 s step cap)
 12. hot-channel axial (30/60/120 nodes) and radial (21/81 rings) discretization
@@ -23,7 +23,7 @@ import json
 import os
 
 import numpy as np
-from scipy.integrate import quad
+from scipy.integrate import quad, trapezoid
 from scipy.optimize import brentq
 
 import hot_channel as hc
@@ -59,24 +59,19 @@ def dH_f(T0, T1):                               # J/kg
 base = pk.ulohs(pk.Model())
 rb = base.run(12 * 3600.0)
 t, m = rb["t"], base
+lam_1 = m.lam[0]
 
-# 1. decay-heat-driven heat-up after the fission shutdown, with the analytic Way-Wigner integral
-t1 = 600.0
-i1 = np.searchsorted(t, t1)
-state = {k: float(np.interp(t1, t, rb[k])) for k in ("T_f", "T_c", "T_in")}
-Tend = m.Tsat                                   # hand assumption: every node ends at T_sat
-E_need = (m.Mf * dH_f(state["T_f"], Tend) + m.Mcc * dH_w(state["T_c"], Tend) + m.ML * dH_w(state["T_in"], Tend))
-p_dec = float(np.interp(t1, t, rb["P_decay_rel"]))
-t_eff = (p_dec / 0.0622) ** (-1 / 0.2)          # Way-Wigner age with the same decay power at t1
-
-
-def E_ww(dt):                                   # J released between t1 and t1 + dt (infinite operation)
-    return 0.0622 * m.P0 * ((t_eff + dt) ** 0.8 - t_eff ** 0.8) / 0.8
-
-
-t_hand = t1 + brentq(lambda dt: E_ww(dt) - E_need, 1.0, 1e6)
-check("1. time to saturation, Way-Wigner energy balance (s)", rb["t_saturation"], t_hand, 0.02, "rel",
-      f"(hand: all water and fuel heated from their t = 600 s values to T_sat by {E_need / 1e9:.3f} GJ)")
+# 1. end state: with no heat source and no sink once fission stops, the fuel, the core coolant and the loop end at
+#    one temperature T_end, where the water has absorbed the fuel's stored heat above T_end plus the fission energy
+#    released after t = 0 (here integrated from the power history, independently of the solver's energy accumulator)
+ends = [rb[k][-1] for k in ("T_f", "T_c", "T_in")]
+check("1a. end state: fuel, core coolant and loop at one temperature (spread, K)", max(ends) - min(ends), 0.0, 0.01)
+tg = np.concatenate([[0.0], np.logspace(-3, np.log10(t[-1]), 4000)])
+E_fis = m.P0 * trapezoid([m.at(rb, x)["p"] for x in tg], tg)
+T_hand = brentq(lambda T: m.Mcc * dH_w(m.Tc0, T) + m.ML * dH_w(m.Tin0, T) - m.Mf * dH_f(T, m.Tf0) - E_fis,
+                m.Tin0, m.Tf0)
+check("1b. end temperature from a hand energy balance (K)", rb["T_c"][-1], T_hand, 0.05,
+      detail=f"(fission energy after t = 0: {E_fis / 1e6:.0f} MJ = {E_fis / m.P0:.1f} s at full power)")
 
 # 2. constant full power, no feedback: P0 t_sat = enthalpy gained, quasi-steady temperatures at the end
 mn = pk.ulohs(pk.Model(feedback="none"))
@@ -171,10 +166,14 @@ w_run, w_ref, rho_d = gaps[900.0]
 check(f"8. d ln P/dt at 900 s vs inhour + prompt-jump term, rho = {rho_d:.2f} $ (1/s)", w_run, w_ref, 0.05, "rel",
       "(gap " + ", ".join(f"{(a - b) / b:+.1%} at {k:.0f} s" for k, (a, b, _) in gaps.items()) + ")")
 
-# 9. heat vs Way-Wigner decay heat (fission negligible by then; ~1 min effective shutdown delay)
-for tq in (600.0, 3600.0):
-    check(f"9. heat at {tq:.0f} s vs Way-Wigner 0.0622 t^-0.2", float(np.interp(tq, t, rb["P_heat_rel"])),
-          float(pk.way_wigner(tq)), 0.05, "rel")
+# 9. after shutdown the fission power cannot fall faster than exp(-lambda_1 t) (course notes, Sec. 1.3): its
+#    e-folding time over each decade must be at least 1/lambda_1 and approaches it as the reactivity grows negative
+levels = (1e-2, 1e-3, 1e-4)
+tl = [brentq(lambda tt, lv=lv: m.at(rb, tt)["p"] - lv, 1.0, 3600.0) for lv in levels]
+for (a, b), (ta, tb) in zip(zip(levels, levels[1:]), zip(tl, tl[1:])):
+    efold = (tb - ta) / np.log(a / b)
+    check(f"9. e-folding time of fission power, {a:g} -> {b:g} P0, vs 1/lambda_1 (s)", efold, 1 / lam_1, 0.10, "rel",
+          f"(from {ta:.0f} s to {tb:.0f} s; never below 1/lambda_1: {efold >= 1 / lam_1})")
 
 # 10. precursors: larger decay constant -> faster decay, at every time after the drop
 c = rb["c_rel"]
@@ -185,9 +184,9 @@ check("10. C_i/C_i(0) ordered by decay constant, 30 s < t, C_i > 1e-8 C_i(0) (1 
 
 # 11. solver tolerance
 rt = pk.ulohs(pk.Model()).run(12 * 3600.0, rtol=1e-10, max_step=5.0)
-check("11a. time to saturation, rtol 1e-8 vs 1e-10 + 5 s step cap (s)", rb["t_saturation"], rt["t_saturation"], 1.0)
-check("11b. heat at 60 s from the dense solution, rtol 1e-8 vs 1e-10 (rel.)", m.at(rb, 60.0)["P_heat_rel"],
-      m.at(rt, 60.0)["P_heat_rel"], 1e-6, "rel")
+check("11a. end temperature, rtol 1e-8 vs 1e-10 + 5 s step cap (K)", rb["T_c"][-1], rt["T_c"][-1], 1e-3)
+check("11b. fission power at 60 s from the dense solution, rtol 1e-8 vs 1e-10 (rel.)", m.at(rb, 60.0)["p"],
+      m.at(rt, 60.0)["p"], 1e-6, "rel")
 
 # 12. hot-channel discretization
 shape = np.array(INP["hot_channel"]["hot_assembly_axial_shape"])
@@ -219,10 +218,9 @@ rr = mr.run(1800.0 + 3600.0, max_step=5.0)
 v = mr.at(rr, 1800.0)
 # zero-power critical temperature: fuel and coolant at the same T with zero total reactivity
 T_star = brentq(lambda T: (mr.rho_fuel(T) - mr.rho_fuel(mr.Tf0) + mr.rho_cool(T) - mr.rho_cool(mr.Tc0)), 555.0, 600.0)
-# cooling to T_star: all water and fuel lose their enthalpy above T_star while removal exceeds decay heat
+# cooling to T_star: all water and fuel lose their enthalpy above T_star at the restored full-power removal rate
 E_cool = (mr.Mf * dH_f(T_star, v["T_f"]) + mr.Mcc * dH_w(T_star, v["T_c"]) + mr.ML * dH_w(T_star, v["T_in"]))
-P_dec = v["P_decay_rel"] * mr.P0
-t_hand = E_cool / (mr.Q_sink0 - P_dec)
+t_hand = E_cool / mr.Q_sink0
 crit = np.nonzero((rr["t"] >= 1800.0) & (rr["rho"] >= 0))[0]
 t_crit = brentq(lambda tt: mr.at(rr, tt)["rho"], rr["t"][crit[0] - 1], rr["t"][crit[0]]) - 1800.0
 check("14. recovery: time to criticality vs cooling to T* (s)", t_crit, t_hand, 0.15, "rel",

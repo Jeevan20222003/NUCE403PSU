@@ -150,7 +150,7 @@
     "scram": "none (unprotected)",
     "pumps": "primary pumps keep running; core flow held at the steady-state value",
     "pressure": "held at 15.5 MPa (pressurizer response not modelled)",
-    "decay_heat": "Way-Wigner, 0.0622 P0 t^-0.2, infinite prior operation (conservative)",
+    "decay_heat": "not modeled: the fuel is heated by fission only, as in the course point-kinetics model (Dynamics slide 17)",
     "initial_state": "HFP critical at 20 MWth (fuel 900 K, water 565 K at 0.72 g/cm3, as in the report), two-bank control (holding bank off63+diag3+axis3, regulating bank at 26.05 cm), BOL, xenon-free; coolant 555/575 K"
   },
   "criteria": [
@@ -168,7 +168,7 @@
     {
       "id": "C3",
       "name": "Coolant stays below saturation",
-      "test": "core-average and hot-channel outlet temperatures below T_sat at 15.5 MPa (617.94 K); the time until each reaches T_sat is reported as the time available",
+      "test": "core-average and hot-channel outlet temperatures below T_sat at 15.5 MPa (617.94 K) throughout the transient; the smallest margin is reported",
       "limit_K": 617.94
     }
   ],

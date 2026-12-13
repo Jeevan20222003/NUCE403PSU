@@ -1,19 +1,29 @@
 [
   {
-    "check": "1. time to saturation, Way-Wigner energy balance (s)",
-    "value": 12373.978517804726,
-    "reference": 12406.040402161629,
-    "error": -0.002584376909760529,
-    "tolerance": 0.02,
-    "kind": "rel",
+    "check": "1a. end state: fuel, core coolant and loop at one temperature (spread, K)",
+    "value": 2.2458834791905247e-09,
+    "reference": 0.0,
+    "error": 2.2458834791905247e-09,
+    "tolerance": 0.01,
+    "kind": "abs",
     "pass": true,
-    "detail": "(hand: all water and fuel heated from their t = 600 s values to T_sat by 2.674 GJ)"
+    "detail": ""
+  },
+  {
+    "check": "1b. end temperature from a hand energy balance (K)",
+    "value": 574.9114512374944,
+    "reference": 574.9114898708831,
+    "error": -3.8633388726339035e-05,
+    "tolerance": 0.05,
+    "kind": "abs",
+    "pass": true,
+    "detail": "(fission energy after t = 0: 673 MJ = 33.6 s at full power)"
   },
   {
     "check": "2. time to saturation at constant power, no feedback (s)",
-    "value": 145.8602286124642,
+    "value": 145.86021848064536,
     "reference": 144.72008379584838,
-    "error": 0.007878276371261497,
+    "error": 0.007878206361497999,
     "tolerance": 0.03,
     "kind": "rel",
     "pass": true,
@@ -21,13 +31,13 @@
   },
   {
     "check": "3. energy balance over the whole baseline transient (rel.)",
-    "value": 3538212799.018667,
-    "reference": 3538212799.2778635,
-    "error": -7.325627262611409e-11,
+    "value": 672591355.5513127,
+    "reference": 672591355.5513865,
+    "error": -1.0971082161982372e-13,
     "tolerance": 1e-05,
     "kind": "rel",
     "pass": true,
-    "detail": "(3.538 GJ)"
+    "detail": "(0.673 GJ)"
   },
   {
     "check": "4. hot-channel outlet, direct enthalpy integral (K)",
@@ -90,34 +100,34 @@
     "detail": "(per point [2.65, -1.33, 1.62, -0.32, -0.1])"
   },
   {
-    "check": "8. d ln P/dt at 900 s vs inhour + prompt-jump term, rho = -1.36 $ (1/s)",
-    "value": -0.01369577765397434,
-    "reference": -0.013345062891685418,
-    "error": 0.026280487783046175,
+    "check": "8. d ln P/dt at 900 s vs inhour + prompt-jump term, rho = -0.52 $ (1/s)",
+    "value": -0.012236658134019862,
+    "reference": -0.012235695952250271,
+    "error": 7.863727354339238e-05,
     "tolerance": 0.05,
     "kind": "rel",
     "pass": true,
-    "detail": "(gap +14.6% at 300 s, +4.3% at 600 s, +2.6% at 900 s)"
+    "detail": "(gap +8.4% at 300 s, +0.3% at 600 s, +0.0% at 900 s)"
   },
   {
-    "check": "9. heat at 600 s vs Way-Wigner 0.0622 t^-0.2",
-    "value": 0.01751459673324557,
-    "reference": 0.01730454300892482,
-    "error": 0.012138646146992279,
-    "tolerance": 0.05,
+    "check": "9. e-folding time of fission power, 0.01 -> 0.001 P0, vs 1/lambda_1 (s)",
+    "value": 75.36927898696462,
+    "reference": 74.98500299940012,
+    "error": 0.005124704570160079,
+    "tolerance": 0.1,
     "kind": "rel",
     "pass": true,
-    "detail": ""
+    "detail": "(from 229 s to 403 s; never below 1/lambda_1: True)"
   },
   {
-    "check": "9. heat at 3600 s vs Way-Wigner 0.0622 t^-0.2",
-    "value": 0.012113884892745237,
-    "reference": 0.012092883932585808,
-    "error": 0.0017366378670715455,
-    "tolerance": 0.05,
+    "check": "9. e-folding time of fission power, 0.001 -> 0.0001 P0, vs 1/lambda_1 (s)",
+    "value": 80.78044151184086,
+    "reference": 74.98500299940012,
+    "error": 0.0772879680019097,
+    "tolerance": 0.1,
     "kind": "rel",
     "pass": true,
-    "detail": ""
+    "detail": "(from 403 s to 589 s; never below 1/lambda_1: True)"
   },
   {
     "check": "10. C_i/C_i(0) ordered by decay constant, 30 s < t, C_i > 1e-8 C_i(0) (1 = yes)",
@@ -127,23 +137,23 @@
     "tolerance": 0.0,
     "kind": "abs",
     "pass": true,
-    "detail": "(checked to t = 1183 s)"
+    "detail": "(checked to t = 1340 s)"
   },
   {
-    "check": "11a. time to saturation, rtol 1e-8 vs 1e-10 + 5 s step cap (s)",
-    "value": 12373.978517804726,
-    "reference": 12373.978518563783,
-    "error": -7.590570021420717e-07,
-    "tolerance": 1.0,
+    "check": "11a. end temperature, rtol 1e-8 vs 1e-10 + 5 s step cap (K)",
+    "value": 574.9114512374944,
+    "reference": 574.9114512372006,
+    "error": 2.937667886726558e-10,
+    "tolerance": 0.001,
     "kind": "abs",
     "pass": true,
     "detail": ""
   },
   {
-    "check": "11b. heat at 60 s from the dense solution, rtol 1e-8 vs 1e-10 (rel.)",
-    "value": 0.1840769670768505,
-    "reference": 0.18407696695898423,
-    "error": 6.403097261162512e-10,
+    "check": "11b. fission power at 60 s from the dense solution, rtol 1e-8 vs 1e-10 (rel.)",
+    "value": 0.17452539264121125,
+    "reference": 0.1745253926663243,
+    "error": -1.4389339078013398e-10,
     "tolerance": 1e-06,
     "kind": "rel",
     "pass": true,
@@ -191,19 +201,19 @@
   },
   {
     "check": "14. recovery: time to criticality vs cooling to T* (s)",
-    "value": 40.75261407856351,
-    "reference": 38.82525731280568,
-    "error": 0.04964182851975925,
+    "value": 11.325041864948162,
+    "reference": 9.990033853806324,
+    "error": 0.13363398269498192,
     "tolerance": 0.15,
     "kind": "rel",
     "pass": true,
-    "detail": "(T* = 571.32 K zero-power critical; coolant 584.8 K at restart; nodes not uniform -> 15%)"
+    "detail": "(T* = 571.32 K zero-power critical; coolant 574.9 K at restart; nodes not uniform -> 15%)"
   },
   {
     "check": "15a. recovery: fission power 1 h after restart (P/P0)",
-    "value": 1.0009512934989502,
+    "value": 1.0000000000000338,
     "reference": 1.0,
-    "error": 0.0009512934989501787,
+    "error": 3.375077994860476e-14,
     "tolerance": 0.01,
     "kind": "abs",
     "pass": true,
@@ -211,9 +221,9 @@
   },
   {
     "check": "15b. recovery: core coolant 1 h after restart (K)",
-    "value": 565.000020394833,
+    "value": 565.0000000000268,
     "reference": 565.0,
-    "error": 2.0394832972669974e-05,
+    "error": 2.6830093702301383e-11,
     "tolerance": 0.5,
     "kind": "abs",
     "pass": true,
@@ -221,9 +231,9 @@
   },
   {
     "check": "15c. recovery: average fuel 1 h after restart (K)",
-    "value": 900.0000093585473,
+    "value": 900.0000000000355,
     "reference": 900.0,
-    "error": 9.35854734507302e-06,
+    "error": 3.54702933691442e-11,
     "tolerance": 0.5,
     "kind": "abs",
     "pass": true,
@@ -231,9 +241,9 @@
   },
   {
     "check": "16. recovery: energy balance through the restart (J)",
-    "value": 1105.3308078299558,
-    "reference": 1105.3313252214061,
-    "error": -0.0005173914503302512,
+    "value": 0.0017312215146828129,
+    "reference": 0.0014441185479603697,
+    "error": 0.0002871029667224432,
     "tolerance": 720000.0000000001,
     "kind": "abs",
     "pass": true,

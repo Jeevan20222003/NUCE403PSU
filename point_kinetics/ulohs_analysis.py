@@ -2,6 +2,8 @@
 
 Scenario and criteria come from pk_inputs.json ("scenario", "criteria"); hot-channel factors from
 pk_inputs.json["hot_channel"] (stored by `python hot_channel.py --from-openmc ...`).
+Decay heat is not modeled (pk_solver.py): once fission stops, only primary-pump heat (sensitivity cases) still
+heats the primary water, so the baseline settles at a new uniform temperature instead of heating up to saturation.
 Heat-sink recovery: after the ULOHS, heat removal comes back (no scram). The coolant cools, the strong negative
 coolant coefficient adds reactivity, and the core returns to power; the study reports how far it overshoots.
 Hot-spot centerline during recovery is estimated by quasi-steady scaling of the steady-state hot spot:
@@ -25,7 +27,8 @@ import hot_channel as hc
 import pk_solver as pk
 
 OUT = os.path.join(pk.HERE, "results")
-TEND = 12 * 3600.0
+TEND = 24 * 3600.0          # long enough for the 50 kW pump-heat case to reach saturation
+T_FIG = 3600.0              # baseline figures end at 1 h: the transient has settled long before
 INP = json.load(open(pk.INPUTS))
 KIN, FB = INP["kinetics"], INP["feedback"]
 S_BETA = float(np.sqrt(np.sum(np.square(KIN["beta_i_sigma"]))) / np.sum(KIN["beta_i"]))
@@ -48,7 +51,6 @@ CASES = {
     "fuel_m": (f"Fuel feedback -1 sigma (-{100 * S_FUEL:.0f}%)", {"fuel_scale": 1 - S_FUEL}, {}),
     "cool_p": (f"Coolant feedback +1 sigma (+{100 * S_COOL:.1f}%)", {"cool_scale": 1 + S_COOL}, {}),
     "cool_m": (f"Coolant feedback -1 sigma (-{100 * S_COOL:.1f}%)", {"cool_scale": 1 - S_COOL}, {}),
-    "decay1y": ("Decay heat after 1 year of operation", {"t_op_s": 3.156e7}, {}),
     "linear": ("Constant coefficients (slide 17 form)", {"feedback": "linear"}, {}),
     "ramp30": ("Heat sink lost over 30 s", {}, {"sink_ramp_s": 30.0}),
     "fuel654": ("Initial avg fuel T 654 K (fresh-gap pin model)", {"T_fuel_avg_K": 654.0}, {}),
@@ -96,8 +98,6 @@ def metrics(m, r, hot):
     # makes p jitter, and in a real core the neutron source would set the level anyway
     live = p_rel > 1e-8
     rebound = float(np.max(p_rel[live] / np.minimum.accumulate(p_rel[live])))
-    fission_heat = (1 - m.fd) * r["p"]
-    below = np.nonzero(fission_heat < r["P_decay_rel"])[0]
     t_sat_core = r["t_saturation"]
 
     def T_hot_at(tt):                # continuous hot-channel outlet from the dense solution
@@ -119,27 +119,50 @@ def metrics(m, r, hot):
         v = m.at(r, tt)
         return None if v is None else v[key]
 
-    def fission_minus_decay(tt):
-        v = m.at(r, tt)
-        return (1 - m.fd) * v["p"] - v["P_decay_rel"]
-    t_fbd = None
-    if len(below):
-        j = below[0]
-        t_fbd = float(t[j]) if j == 0 else float(brentq(fission_minus_decay, t[j - 1], t[j], xtol=1e-6))
+    def p_below(level):              # first time the fission power falls below level, from the dense solution
+        idx = np.nonzero(r["p"] < level)[0]
+        if len(idx) == 0:
+            return None
+        j = idx[0]
+        return float(t[j]) if j == 0 else float(brentq(lambda tt: m.at(r, tt)["p"] - level, t[j - 1], t[j],
+                                                       xtol=1e-6))
+    # hottest hot-channel outlet, refined on the dense solution around the largest sample
+    k = int(np.argmax(T_hot))
+    grid = np.linspace(t[max(k - 2, 0)], t[min(k + 2, len(t) - 1)], 801)
+    vals = np.array([T_hot_at(g) for g in grid])
+    T_hot_max, t_hot_max = float(vals.max()), float(grid[int(np.argmax(vals))])
+    v60 = m.at(r, 60.0)
+    off = np.nonzero(np.abs(r["T_out"] - r["T_out"][-1]) > 0.1)[0]
+    gone = np.nonzero(r["c_rel"].max(axis=0) < 1e-6)[0]
     res = {
         "t_end_s": float(t[-1]),
         "max_reactivity_after_t0_pcm": float(1e5 * r["rho"][1:].max()),
         "max_fission_power_rel": float(p_rel.max()),
         "max_fission_power_rebound": rebound,
-        "t_fission_below_decay_s": t_fbd,
-        "P_heat_60s_pct": 100 * at("P_heat_rel", 60.0),
-        "P_heat_600s_pct": 100 * at("P_heat_rel", 600.0),
+        "P_fission_60s_pct": 100 * v60["p"],
+        "P_fission_600s_pct": 100 * at("p", 600.0),
+        "t_fission_below_1pct_s": p_below(1e-2),
+        "t_fission_below_0.1pct_s": p_below(1e-3),
+        "T_cool_rise_60s_K": v60["T_c"] - m.Tc0,
+        "rho_60s_dollars": v60["rho"] / beta,
+        "rho_cool_60s_dollars": (m.rho_cool(v60["T_c"]) - m.rho_cool(m.Tc0)) / beta,
+        "rho_fuel_60s_dollars": (m.rho_fuel(v60["T_f"]) - m.rho_fuel(m.Tf0)) / beta,
         "rho_600s_dollars": at("rho", 600.0) / beta,
         "rho_end_dollars": float(r["rho"][-1] / beta),
+        "rho_fuel_end_dollars": float(r["rho_f"][-1] / beta), "rho_cool_end_dollars": float(r["rho_c"][-1] / beta),
         "T_fuel_avg_max_K": float(r["T_f"].max()), "t_T_fuel_avg_max_s": float(t[np.argmax(r["T_f"])]),
+        "T_fuel_avg_min_K": float(r["T_f"].min()),
         "T_cool_avg_max_K": float(r["T_c"].max()),
+        "T_out_max_K": float(r["T_out"].max()), "t_T_out_max_s": float(t[np.argmax(r["T_out"])]),
         "T_out_hot_t0_K": float(T_hot[0]),
+        "T_out_hot_max_K": T_hot_max, "t_T_out_hot_max_s": t_hot_max,
         "T_out_hot_max_early_K": float(T_hot[t <= 600.0].max()),
+        "margin_to_T_sat_min_K": float(m.Tsat - T_hot_max),
+        "T_primary_end_K": float(r["T_c"][-1]), "T_fuel_end_K": float(r["T_f"][-1]),
+        "T_out_end_K": float(r["T_out"][-1]), "margin_to_T_sat_end_K": float(m.Tsat - r["T_out"][-1]),
+        "t_core_outlet_settled_s": float(t[off[-1] + 1]) if len(off) and off[-1] + 1 < len(t) else None,
+        "t_precursors_below_1e-6_s": float(t[gone[0]]) if len(gone) else None,
+        "net_heat_to_primary_after_t0_full_power_s": float(r["e_net_s"][-1]),
         "t_hot_channel_below_sat_s": t_hot_below,
         "t_sat_hot_channel_s": t_sat_hot, "t_sat_core_outlet_s": t_sat_core,
         "peak_centerline_K": hot["hot_channel"]["peak_centerline_K"],
@@ -166,41 +189,39 @@ def run_all():
             hot_cache[key] = hc.run_check(INP, T_in=m.Tin0, T_out=m.Tout0)
         res, T_hot = metrics(m, r, hot_cache[key])
         out[name] = {"label": label, "model": m, "r": r, "T_hot": T_hot, "metrics": res}
-        tsh, tsc = res["t_sat_hot_channel_s"], res["t_sat_core_outlet_s"]
-        tsh_txt = "-" if tsh is None else f"{tsh / 60:6.1f} min"     # built outside the f-string: Python < 3.12
-        tsc_txt = "-" if tsc is None else f"{tsc / 60:6.1f} min"
-        print(f"{name:8s} {label:42s} C1 {res['C1_no_return_to_power']!s:5s} "
-              f"max rho {res['max_reactivity_after_t0_pcm']:9.3f} pcm  heat@60s {res['P_heat_60s_pct']:5.1f}%  "
-              f"hot ch. T_sat {tsh_txt}  core T_sat {tsc_txt}")
+        tsc = res["t_sat_core_outlet_s"]
+        tsc_txt = "-" if tsc is None else f"{tsc / 3600:5.1f} h"     # built outside the f-string: Python < 3.12
+        print(f"{name:8s} {label:46s} C1 {res['C1_no_return_to_power']!s:5s} "
+              f"max rho {res['max_reactivity_after_t0_pcm']:9.3f} pcm  fission@60s {res['P_fission_60s_pct']:5.1f}%  "
+              f"hot ch. max {res['T_out_hot_max_K']:6.1f} K  end {res['T_primary_end_K']:6.1f} K  "
+              f"core T_sat {tsc_txt}")
     return out, hot_cache
 
 
 def table(out):
     base = out["base"]["metrics"]
-    cols = [("Case", None), ("Heat at 60 s (% P0)", "P_heat_60s_pct"),
-            ("Fission < decay heat (s)", "t_fission_below_decay_s"),
+    cols = [("Case", None), ("Fission power at 60 s (% P0)", "P_fission_60s_pct"),
+            ("Fission < 1% P0 (s)", "t_fission_below_1pct_s"),
             ("rho(t) > 0 after t = 0?", "max_reactivity_after_t0_pcm"),
             ("Peak avg fuel T (K)", "T_fuel_avg_max_K"), ("Peak centerline T (K)", "peak_centerline_K"),
-            ("Hot-channel outlet at t=0 (K)", "T_out_hot_t0_K"),
-            ("Hot channel at T_sat (min)", "t_sat_hot_channel_s"), ("Core outlet at T_sat (min)", "t_sat_core_outlet_s"),
-            ("Change vs baseline, core (min)", "delta_core")]
+            ("Peak hot-channel outlet (K)", "T_out_hot_max_K"), ("Min margin to T_sat (K)", "margin_to_T_sat_min_K"),
+            ("Final primary water T (K)", "T_primary_end_K"), ("Change vs baseline (K)", "delta_end"),
+            ("Core outlet at T_sat (h)", "t_sat_core_outlet_s")]
     rows = []
     for name, c in out.items():
         mt = c["metrics"]
         row = [c["label"]]
+        sat = mt["t_sat_core_outlet_s"] is not None
         for _, k in cols[1:]:
-            if k == "delta_core":
-                v = None if mt["t_sat_core_outlet_s"] is None or base["t_sat_core_outlet_s"] is None else \
-                    (mt["t_sat_core_outlet_s"] - base["t_sat_core_outlet_s"]) / 60
-                row.append("n/a" if v is None else f"{v:+.1f}")
-            elif k == "t_sat_hot_channel_s" and mt["T_out_hot_t0_K"] >= c["model"].Tsat:
-                back = "never" if mt[k] is None else f"{mt[k] / 60:.1f}"
-                row.append(f"above at t = 0; below after {mt['t_hot_channel_below_sat_s']:.0f} s; back at {back}")
-            elif k.startswith("t_sat"):
-                row.append("not in 12 h" if mt[k] is None else f"{mt[k] / 60:.1f}")
+            if k == "delta_end":
+                row.append("n/a" if sat else f"{mt['T_primary_end_K'] - base['T_primary_end_K']:+.2f}")
+            elif k == "T_primary_end_K":
+                row.append("saturates" if sat else f"{mt[k]:.2f}")
+            elif k == "t_sat_core_outlet_s":
+                row.append(f"never in {TEND / 3600:.0f} h" if mt[k] is None else f"{mt[k] / 3600:.1f}")
             elif k == "max_reactivity_after_t0_pcm":
                 row.append("no" if mt[k] <= 0.0 else f"yes, {mt[k]:.2f} pcm")
-            elif k == "t_fission_below_decay_s":
+            elif k == "t_fission_below_1pct_s":
                 row.append("n/a" if mt[k] is None else f"{mt[k]:.0f}")
             else:
                 row.append(f"{mt[k]:.1f}")
@@ -234,12 +255,10 @@ def figures(out):
         fig.tight_layout(); fig.savefig(os.path.join(OUT, name), dpi=200); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(9, 6))
-    ax.plot(t, r["P_heat_rel"], label="total heat, P(t)/P$_0$")
-    ax.plot(t, (1 - m.fd) * r["p"], ls="--", label="prompt fission heat")
-    ax.plot(t, r["P_decay_rel"], ls=":", label="decay heat")
+    ax.plot(t, r["p"], label="fission power, P(t)/P$_0$")
     ax.set_ylim(1e-8, 2)
     finish(fig, ax, "ulohs_power.png", "power / initial power (-)", f"Power, {sub}", log_y=True,
-           legend_loc="lower left")
+           legend_loc="lower left", t_max=T_FIG)
 
     fig, ax = plt.subplots(figsize=(9, 6))
     styles = ["-", "-", "--", "-.", ":", (0, (5, 1, 1, 1))]
@@ -247,7 +266,7 @@ def figures(out):
         ax.plot(t, r["c_rel"][i], ls=styles[i], label=f"group {i + 1}: $\\lambda$ = {m.lam[i]:.4g} s$^{{-1}}$")
     ax.set_ylim(1e-8, 2)
     finish(fig, ax, "ulohs_precursors.png", "precursor concentration, $C_i(t)/C_i(0)$ (-)",
-           f"Delayed-neutron precursors, {sub}", log_y=True, legend_loc="lower left")
+           f"Delayed-neutron precursors, {sub}", log_y=True, legend_loc="lower left", t_max=T_FIG)
 
     fig, ax = plt.subplots(figsize=(9, 6))
     ax.plot(t, r["T_f"], label="fuel, average")
@@ -256,15 +275,17 @@ def figures(out):
     ax.plot(t, r["T_c"], label="core coolant, average")
     ax.plot(t, r["T_in"], label="core inlet")
     ax.axhline(m.Tsat, color="k", ls="-.", lw=1.5)
-    ax.text(1.2e-2, m.Tsat + 1.5, f"$T_{{sat}}$ = {m.Tsat:.1f} K at 15.5 MPa", fontsize=13)
+    ax.text(1.2e-2, m.Tsat + 4.0, f"$T_{{sat}}$ = {m.Tsat:.1f} K at 15.5 MPa", fontsize=13)
     ax.set_ylim(535, max(660.0, float(r["T_f"].max()) + 20.0))
-    finish(fig, ax, "ulohs_temperatures.png", "temperature (K)", f"Temperatures, {sub}", legend_loc="upper right")
+    finish(fig, ax, "ulohs_temperatures.png", "temperature (K)", f"Temperatures, {sub}", legend_loc="upper right",
+           t_max=T_FIG)
 
     fig, ax = plt.subplots(figsize=(9, 6))
     ax.plot(t, r["rho"] / m.beta, label="total, $\\rho(t)$")
     ax.plot(t, r["rho_c"] / m.beta, ls="--", label="coolant feedback")
     ax.plot(t, r["rho_f"] / m.beta, ls=":", label="fuel (Doppler) feedback")
-    finish(fig, ax, "ulohs_reactivity.png", "reactivity (\\$)", f"Reactivity, {sub}", legend_loc="lower left")
+    finish(fig, ax, "ulohs_reactivity.png", "reactivity (\\$)", f"Reactivity, {sub}", legend_loc="lower left",
+           t_max=T_FIG)
 
     fig, ax = plt.subplots(figsize=(9, 6))
     for name in ("inv2", "inv5", "base", "inv20"):
@@ -278,7 +299,7 @@ def figures(out):
     ax.text(1.2e-2, m.Tsat + 1.0, "$T_{sat}$", fontsize=13)
     finish(fig, ax, "ulohs_inventory.png", "outlet temperature (K)",
            "Outlet temperature vs primary inventory\nsolid: hot channel, dashed: core average", legend_loc="lower left",
-           t_max=max(out[n]["r"]["t"][-1] for n in ("inv2", "inv5", "base", "inv20")))
+           t_max=T_FIG)
 
 
 def recovery_metrics(m, r, hot, kappa):
@@ -387,10 +408,9 @@ def recovery_figures(out):
     for name, lab, col in show:
         m, r, ts = series(name)
         ax.plot(ts, r["p"], color=col, label=f"{lab}: fission")
-        ax.plot(ts, r["P_decay_rel"], color=col, ls=":", lw=1.6)
     ax.set_yscale("log"); ax.set_ylim(1e-13, 50); ax.set_xlim(-120, 900)
     ax.set_xlabel("time after heat removal restarts (s)"); ax.set_ylabel("power / full power (-)")
-    ax.set_title("Return to power after heat-sink recovery, no scram\nsolid: fission power, dotted: decay heat")
+    ax.set_title("Return to power after heat-sink recovery, no scram\nfission power (no decay heat)")
     ax.grid(alpha=0.3, which="both"); ax.legend(loc="lower right")
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "recovery_power.png"), dpi=200); plt.close(fig)
 

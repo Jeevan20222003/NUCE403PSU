@@ -56,22 +56,15 @@
     "detail": "g/cm3"
   },
   {
-    "check": "decay-heat groups vs Way-Wigner, 1 s - 1e7 s (max rel.)",
-    "error": 0.00227125746019885,
-    "tolerance": 0.02,
-    "pass": true,
-    "detail": "(14 groups, 7.96% of power at steady state)"
-  },
-  {
-    "check": "steady state, 1 h: max |P_heat/P0 - 1|",
-    "error": 4.413580612094847e-12,
+    "check": "steady state, 1 h: max |P/P0 - 1|",
+    "error": 4.554134847012392e-12,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "steady state, 1 h: max temperature drift",
-    "error": 5.960600901744328e-10,
+    "error": 6.024265530868433e-10,
     "tolerance": 1e-05,
     "pass": true,
     "detail": "K"
@@ -127,21 +120,21 @@
   },
   {
     "check": "energy balance, ULOHS 2 t, 600 s (rel.)",
-    "error": 1.7875901286895305e-14,
+    "error": 7.818717303227832e-14,
     "tolerance": 1e-05,
     "pass": true,
-    "detail": "(0.393 GJ stored)"
+    "detail": "(0.140 GJ stored)"
   },
   {
     "check": "energy balance with 100 kW pump heat, ULOHS 2 t, 600 s (rel.)",
-    "error": -4.292599966140628e-14,
+    "error": 1.0785102987706962e-14,
     "tolerance": 1e-05,
     "pass": true,
     "detail": ""
   },
   {
     "check": "steady state with 100 kW pump heat, 1 h: max temperature drift",
-    "error": 5.960600901744328e-10,
+    "error": 6.024265530868433e-10,
     "tolerance": 1e-05,
     "pass": true,
     "detail": "K"
