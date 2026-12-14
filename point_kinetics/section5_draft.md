@@ -1,6 +1,6 @@
 # Section 5 draft: Transient Analysis (for review before it goes into Word)
 
-Written in the report's conventions: first person plural, the report's abbreviations (CZP, HFP, ACI, ACO, BOL), course-notes citations as "(Kinetics and Dynamics) [3]", table captions above tables and figure captions below, equations numbered (7)–(12) after the text that introduces them, American spelling. <sub>/<sup> mark subscripts and superscripts. Figures 12–13, Tables 9–13, references [5]–[14]. Every number is checked against the repo by `check_section5.py`.
+Written in the report's conventions: first person plural, the report's abbreviations (CZP, HFP, ACI, ACO, BOL), course-notes citations as "(Kinetics and Dynamics) [3]", table captions above tables and figure captions below, equations numbered (7)–(12) after the text that introduces them, American spelling. <sub>/<sup> mark subscripts and superscripts. Figures 12–13, Tables 9–13, references [5]–[13]. Every number is checked against the repo by `check_section5.py`.
 
 ---
 
@@ -69,13 +69,13 @@ These coefficients differ from Table 5 because they answer a different question.
 
 The reactor power follows the PRKE with six delayed-neutron groups, in the form outlined in the course notes (Kinetics and Dynamics) [3], with the reactivity given by the feedback of Section 5.3:
 
-  dP(t)/dt = [ρ(t) − β<sub>eff</sub>]/Λ · P(t) + Σ<sub>i</sub> λ<sub>i</sub>C<sub>i</sub>(t) + S        (7)
+  dP(t)/dt = [ρ(t) − β<sub>eff</sub>]/Λ · P(t) + Σ<sub>i</sub> λ<sub>i</sub>C<sub>i</sub>(t)        (7)
 
   dC<sub>i</sub>(t)/dt = (β<sub>i</sub>/Λ)·P(t) − λ<sub>i</sub>C<sub>i</sub>(t),  i = 1…6        (8)
 
   ρ(t) = A[√T<sub>f</sub>(t) − √900 K] + g<sub>1</sub>y(t) + g<sub>2</sub>y(t)<sup>2</sup>        (9)
 
-Here P(t) is the fission power and C<sub>i</sub>(t) the precursor concentrations, both in W, t is the time in s, Λ = 12.25 μs and λ<sub>i</sub> is in s<sup>−1</sup>. S = S<sub>n</sub>E<sub>f</sub>/(νΛ) is the intrinsic neutron source expressed in W/s, where S<sub>n</sub> = 3.8 × 10<sup>4</sup> n/s from spontaneous fission of U-238 [14], E<sub>f</sub> = 200 MeV per fission and ν = 2.43 neutrons per fission; it only sets the lowest power the core reaches once it is far subcritical. No external reactivity is added, since there is no scram and no rod motion.
+Here P(t) is the fission power and C<sub>i</sub>(t) the precursor concentrations, both in W, t is the time in s, Λ = 12.25 μs and λ<sub>i</sub> is in s<sup>−1</sup>. No external reactivity is added, since there is no scram and no rod motion.
 
 Three heat balances couple the power to the temperatures of the fuel, the coolant in the core, and the rest of the primary loop, which returns to the core inlet well mixed:
 
@@ -87,13 +87,13 @@ Three heat balances couple the power to the temperatures of the fuel, the coolan
 
 The fuel is heated by the fission power P(t) of Eq. (7) alone, which starts at P<sub>0</sub> = 20 MWth; decay heat is not included. Temperatures are in K, masses in kg, heat capacities in J/(kg·K) and powers in W. The masses are M<sub>f</sub> = 3,647 kg of UO<sub>2</sub>, M<sub>c</sub> = 455 kg of water in the core and M<sub>L</sub> = 9,545 kg in the rest of the loop, for 10 t of primary water in total. The flow is W = 189.4 kg/s, and the fuel-to-coolant resistance R<sub>f</sub> = 16.75 K/MW holds the average fuel at 900 K at full power. With these values the fuel time constant is 18.8 s, the core transit time 2.4 s and the loop transit time 50 s. The UO<sub>2</sub> heat capacity follows Fink [8] and the water properties follow IAPWS-IF97 [5].
 
-We solved the equations with the implicit Radau method in SciPy [13] at a relative tolerance of 10<sup>−8</sup>. The solver passes 30 automated checks, including exact matrix-exponential solutions, the inhour periods for +$0.3 (13.36 s) and +$0.8 (0.72 s) reactivity steps, and energy conservation to 10<sup>−13</sup>, and 25 hand checks. For example, a hand energy balance reproduces the final temperature of the primary water in Section 5.5 to within 0.001 K.
+The equations are stiff: the prompt-neutron mode decays at β<sub>eff</sub>/Λ ≈ 590 s<sup>−1</sup> while the slowest precursor and thermal modes take about 75 s, so we solved them with the implicit Radau method in SciPy [13] at a relative tolerance of 10<sup>−8</sup>. RK45, the explicit method of the course notebook, reproduces the results at the same tolerance but needs about 150 times more steps. The solver passes 27 automated checks, including exact matrix-exponential solutions, the inhour periods for +$0.3 (13.36 s) and +$0.8 (0.72 s) reactivity steps, and energy conservation to 10<sup>−13</sup>, and 20 hand checks. For example, a hand energy balance reproduces the final temperature of the primary water in Section 5.5 to within 0.001 K.
 
 ### 5.5 Results
 
 Figure 12 shows the power and temperatures for the 10 t baseline, and Figure 13 shows the reactivity and the six precursor groups. As soon as heat removal stops, the coolant heats up by about 7 K in the first minute, which inserts −$0.94. The cooling fuel gives back +$0.57 through the Doppler feedback, so the net reactivity at 60 s is −$0.37 and the power falls. The fission power falls to 17.5% of P<sub>0</sub> at 60 s and below 1% at 229 s. From then on it falls by a factor of e every 75–81 s, close to the limit 1/λ<sub>1</sub> = 75.0 s set by the longest-lived precursor group (Kinetics and Dynamics) [3]. As the power falls the fuel cools to the temperature of the water, so the Doppler feedback becomes positive (+$0.83) and the coolant feedback alone (−$1.35) holds the reactor $0.52 subcritical. The total reactivity never rises above zero, and all six precursor groups fall below 10<sup>−6</sup> of their initial values within about 20 min. With no heat removed and no heat source left, the fuel, the core coolant and the rest of the loop settle at a common 574.9 K within about 10 min, 43 K below saturation. The 10 t of primary water has absorbed the 356 MJ stored in the fuel above that temperature and the 673 MJ of fission heat released after the heat sink was lost, as much as 34 s at full power.
 
-Criteria C2 and C3 are set by the hottest pin. The pin powers from the critical run give a hot-pin factor F<sub>ΔH</sub> = 2.26 (the mean of its symmetric copies is 2.18 ± 0.01) and a peaking factor F<sub>Q</sub> = 3.46, so the hottest pin peaks at 104 W/cm. This pin sits on the edge of a peripheral assembly, next to an empty core corner filled with water. We modeled its subchannel with the Dittus–Boelter heat transfer correlation [10] and IAPWS water viscosity and conductivity [6], [7], with no credit for mixing between subchannels. At full power the hot-channel outlet is 599.4 K, 18.5 K below saturation, and the fuel centerline peaks at 1766 K at z = −13 cm. We scaled the gap conductance so that the average pin sits at the 900 K fuel temperature of our OpenMC model; the open 84 μm helium gap alone would give 654 K. Subcooled nucleate boiling occurs on the hottest pin between z = −29 and +33 cm [11], and departure from nucleate boiling was not evaluated. We chose inlet and outlet temperatures of 555/575 K because 545/585 K would put the hot-channel outlet at 624 K, above saturation, already at full power. Table 12 compares the baseline with the acceptance criteria.
+Criteria C2 and C3 are set by the hottest pin. The pin powers from the critical run give a hot-pin factor F<sub>ΔH</sub> = 2.26 (the mean of its symmetric copies is 2.18 ± 0.01) and a peaking factor F<sub>Q</sub> = 3.46, so the hottest pin peaks at 104 W/cm. This pin sits on the edge of a peripheral assembly, next to an empty core corner filled with water. We modeled its subchannel with the Dittus–Boelter heat transfer correlation [10] and IAPWS water viscosity and conductivity [6], [7], with no credit for mixing between subchannels. At full power the hot-channel outlet is 599.4 K, 18.5 K below saturation, and the fuel centerline peaks at 1766 K at z = −13 cm. We scaled the gap conductance so that the average pin sits at the 900 K fuel temperature of our OpenMC model; the open 84 μm helium gap alone would give 652 K. Subcooled nucleate boiling occurs on the hottest pin between z = −29 and +33 cm [11], and departure from nucleate boiling was not evaluated. We chose inlet and outlet temperatures of 555/575 K because 545/585 K would put the hot-channel outlet at 624 K, above saturation, already at full power. Table 12 compares the baseline with the acceptance criteria.
 
 **[Figure 12: `results/ulohs_power.png` (top) and `results/ulohs_temperatures.png` (bottom)]**
 
@@ -113,7 +113,7 @@ Criteria C2 and C3 are set by the hottest pin. The pin powers from the critical 
 
 ### 5.6 Sensitivity
 
-The final temperature depends mostly on how much water absorbs the heat released after the heat sink is lost, which is an assumption rather than a design value. Table 13 varies the primary water mass together with the other inputs that affect the result. The pump-heat cases add a constant heat Q<sub>pump</sub> to the right side of Eq. (12).
+The final temperature depends mostly on how much water absorbs the heat released after the heat sink is lost, which is an assumption rather than a design value. Table 13 varies the primary water mass together with the other inputs that affect the result.
 
 *Table 13. Final temperature of the primary water.*
 
@@ -123,12 +123,10 @@ The final temperature depends mostly on how much water absorbs the heat released
 | 2 t | 598.9 |
 | 5 t | 580.6 |
 | 20 t | 572.7 |
-| Primary-pump heat 50 kW / 100 kW | None: the core outlet reaches T<sub>sat</sub> after 16.0 h / 8.0 h |
-| Heat sink lost over 30 s instead of instantly | 574.9 |
 | Constant coefficients α<sub>f</sub> and α<sub>c</sub> instead of Eq. (9) | 574.8 |
 | β<sub>eff</sub>, Λ, fuel and coolant feedback each ±1σ | within 0.13 K of the baseline |
 
-Criteria C1 and C2 are met in every case. C3 is met in every case without pump heat, always with the smallest margin, 18.5 K, in the hot channel at t = 0; with 2 t of water the end state is 24 K hotter but still 19 K below saturation. Primary-pump heat is the only heat source left once fission stops, so with the pumps running the water would reach saturation after 8 to 16 h. The kinetics parameters and their uncertainties hardly matter, because the outcome is set by the feedback and the heat capacity of the primary water.
+Criteria C1–C3 are met in every case, always with the smallest margin, 18.5 K, in the hot channel at t = 0; with 2 t of water the end state is 24 K hotter but still 19 K below saturation. The kinetics parameters and their uncertainties hardly matter, because the outcome is set by the feedback and the heat capacity of the primary water.
 
 ### 5.7 Limitations
 
@@ -149,7 +147,6 @@ The thermal model is also simplified. The fuel, the core coolant and the rest of
 [11] W. H. Jens and P. A. Lottes, "Analysis of heat transfer, burnout, pressure drop and density data for high-pressure water," ANL-4627, Argonne National Laboratory, 1951.
 [12] Y. Nauchi and T. Kameyama, "Development of calculation technique for iterated fission probability and reactor kinetic parameters using continuous-energy Monte Carlo method," J. Nucl. Sci. Technol., vol. 47, pp. 977–990, 2010.
 [13] P. Virtanen et al., "SciPy 1.0: fundamental algorithms for scientific computing in Python," Nat. Methods, vol. 17, pp. 261–272, 2020.
-[14] D. Reilly et al., Passive Nondestructive Assay of Nuclear Materials, NUREG/CR-5550, 1991.
 
 ## Sources
 

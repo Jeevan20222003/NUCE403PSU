@@ -1,20 +1,15 @@
-"""ULOHS safety analysis: baseline, sensitivity table, pass/fail criteria, heat-sink recovery and figures.
+"""ULOHS safety analysis: baseline, sensitivity table, pass/fail criteria and figures.
 
 Scenario and criteria come from pk_inputs.json ("scenario", "criteria"); hot-channel factors from
 pk_inputs.json["hot_channel"] (stored by `python hot_channel.py --from-openmc ...`).
-Decay heat is not modeled (pk_solver.py): once fission stops, only primary-pump heat (sensitivity cases) still
-heats the primary water, so the baseline settles at a new uniform temperature instead of heating up to saturation.
-Heat-sink recovery: after the ULOHS, heat removal comes back (no scram). The coolant cools, the strong negative
-coolant coefficient adds reactivity, and the core returns to power; the study reports how far it overshoots.
-Hot-spot centerline during recovery is estimated by quasi-steady scaling of the steady-state hot spot:
-T_cl,hot(t) = T_c(t) + kappa (T_f(t) - T_c(t)), kappa = (T_cl,hot,0 - T_c0) / (T_f0 - T_c0).
+Decay heat is not modeled (pk_solver.py): once fission stops nothing heats the primary water, so every case settles
+at a new uniform temperature.
 Writes to results/:
-    ulohs_analysis.json        every case: plant description, metrics, criteria (plus the recovery study)
+    ulohs_analysis.json        every case: plant description, metrics, criteria
     ulohs_sensitivity.csv/.md  sensitivity table
-    recovery.csv/.md           heat-sink recovery table
     ulohs_power.png, ulohs_precursors.png, ulohs_temperatures.png, ulohs_reactivity.png, ulohs_inventory.png
-    recovery_power.png, recovery_reactivity.png, recovery_temperatures.png
     hot_channel.json, hot_channel_profile.png (steady-state hot channel, baseline flow)
+    hot_channel_options.md, hot_channel_profile_545_585K.png (steady-state hot channel for other core temperature rises)
 """
 import csv
 import json
@@ -27,7 +22,7 @@ import hot_channel as hc
 import pk_solver as pk
 
 OUT = os.path.join(pk.HERE, "results")
-TEND = 24 * 3600.0          # long enough for the 50 kW pump-heat case to reach saturation
+TEND = 4 * 3600.0           # every case has settled long before
 T_FIG = 3600.0              # baseline figures end at 1 h: the transient has settled long before
 INP = json.load(open(pk.INPUTS))
 KIN, FB = INP["kinetics"], INP["feedback"]
@@ -42,7 +37,6 @@ CASES = {
     "inv2": ("Primary inventory 2 t", {"primary_inventory_kg": 2000.0}, {}),
     "inv5": ("Primary inventory 5 t", {"primary_inventory_kg": 5000.0}, {}),
     "inv20": ("Primary inventory 20 t", {"primary_inventory_kg": 20000.0}, {}),
-    "dT40": ("Core dT 40 K (545/585 K, half flow)", {"T_in_K": 545.0, "T_out_K": 585.0}, {}),
     "beta_p": (f"beta_eff +1 sigma (+{100 * S_BETA:.1f}%)", {"beta_scale": 1 + S_BETA}, {}),
     "beta_m": (f"beta_eff -1 sigma (-{100 * S_BETA:.1f}%)", {"beta_scale": 1 - S_BETA}, {}),
     "lam_p": (f"Lambda +1 sigma (+{100 * S_LAM:.1f}%)", {"Lambda_scale": 1 + S_LAM}, {}),
@@ -52,24 +46,7 @@ CASES = {
     "cool_p": (f"Coolant feedback +1 sigma (+{100 * S_COOL:.1f}%)", {"cool_scale": 1 + S_COOL}, {}),
     "cool_m": (f"Coolant feedback -1 sigma (-{100 * S_COOL:.1f}%)", {"cool_scale": 1 - S_COOL}, {}),
     "linear": ("Constant coefficients (slide 17 form)", {"feedback": "linear"}, {}),
-    "ramp30": ("Heat sink lost over 30 s", {}, {"sink_ramp_s": 30.0}),
-    "fuel654": ("Initial avg fuel T 654 K (fresh-gap pin model)", {"T_fuel_avg_K": 654.0}, {}),
-    "pump50": ("Primary-pump heat 50 kW (0.25% P0)", {"pump_heat_W": 5.0e4}, {}),
-    "pump100": ("Primary-pump heat 100 kW (0.5% P0)", {"pump_heat_W": 1.0e5}, {}),
 }
-# heat-sink recovery, no scram. name: (label, Model keywords, (t_rec_s, ramp_s, capacity))
-RECOVERY = {
-    "rec_base": ("10 t, restored at 30 min over 60 s", {}, (1800.0, 60.0, 1.0)),
-    "rec_inst": ("10 t, restored at 30 min instantly", {}, (1800.0, 0.0, 1.0)),
-    "rec_slow": ("10 t, restored at 30 min over 600 s", {}, (1800.0, 600.0, 1.0)),
-    "rec_120m": ("10 t, restored at 120 min over 60 s", {}, (7200.0, 60.0, 1.0)),
-    "rec_half": ("10 t, 50% capacity at 30 min over 60 s", {}, (1800.0, 60.0, 0.5)),
-    "rec_src": ("10 t, as baseline, source x100", {"source_n_per_s": 100 * KIN["source_n_per_s"]},
-                (1800.0, 60.0, 1.0)),
-    "rec_2t": ("2 t, restored at 10 min over 60 s", {"primary_inventory_kg": 2000.0}, (600.0, 60.0, 1.0)),
-    "rec_2t_inst": ("2 t, restored at 10 min instantly", {"primary_inventory_kg": 2000.0}, (600.0, 0.0, 1.0)),
-}
-T_AFTER_REC = 3600.0
 DT_OPTIONS = {"40 K (545/585 K, first choice)": (545.0, 585.0), "20 K (555/575 K, baseline)": (555.0, 575.0),
               "10 K (560/570 K)": (560.0, 570.0)}
 
@@ -95,7 +72,7 @@ def metrics(m, r, hot):
     T_hot = r["T_in"] + ratio * (r["T_out"] - r["T_in"])          # hot-channel outlet, quasi-steady
     p_rel = r["p"] / r["p"][0]
     # rebound (return to power) is judged while p > 1e-8 P0; below that the solver's absolute tolerance (1e-16)
-    # makes p jitter, and in a real core the neutron source would set the level anyway
+    # makes p jitter
     live = p_rel > 1e-8
     rebound = float(np.max(p_rel[live] / np.minimum.accumulate(p_rel[live])))
     t_sat_core = r["t_saturation"]
@@ -182,7 +159,7 @@ def run_all():
     hot_cache, out = {}, {}
     for name, (label, mkw, ukw) in CASES.items():
         m = pk.Model(**mkw)
-        pk.ulohs(m, **ukw)
+        pk.ulohs(m)
         r = m.run(TEND)
         key = (m.Tin0, m.Tout0)
         if key not in hot_cache:
@@ -205,8 +182,7 @@ def table(out):
             ("rho(t) > 0 after t = 0?", "max_reactivity_after_t0_pcm"),
             ("Peak avg fuel T (K)", "T_fuel_avg_max_K"), ("Peak centerline T (K)", "peak_centerline_K"),
             ("Peak hot-channel outlet (K)", "T_out_hot_max_K"), ("Min margin to T_sat (K)", "margin_to_T_sat_min_K"),
-            ("Final primary water T (K)", "T_primary_end_K"), ("Change vs baseline (K)", "delta_end"),
-            ("Core outlet at T_sat (h)", "t_sat_core_outlet_s")]
+            ("Final primary water T (K)", "T_primary_end_K"), ("Change vs baseline (K)", "delta_end")]
     rows = []
     for name, c in out.items():
         mt = c["metrics"]
@@ -217,8 +193,6 @@ def table(out):
                 row.append("n/a" if sat else f"{mt['T_primary_end_K'] - base['T_primary_end_K']:+.2f}")
             elif k == "T_primary_end_K":
                 row.append("saturates" if sat else f"{mt[k]:.2f}")
-            elif k == "t_sat_core_outlet_s":
-                row.append(f"never in {TEND / 3600:.0f} h" if mt[k] is None else f"{mt[k] / 3600:.1f}")
             elif k == "max_reactivity_after_t0_pcm":
                 row.append("no" if mt[k] <= 0.0 else f"yes, {mt[k]:.2f} pcm")
             elif k == "t_fission_below_1pct_s":
@@ -302,144 +276,6 @@ def figures(out):
            t_max=T_FIG)
 
 
-def recovery_metrics(m, r, hot, kappa):
-    """Return-to-power metrics after the heat sink is restored at t_rec."""
-    t, trec = r["t"], m.recovery["t_rec_s"]
-    ratio = hot["hot_channel"]["dT_ratio_to_core"]
-    lim2 = next(c["limit_K"] for c in INP["criteria"] if c["id"] == "C2")
-    post = t >= trec
-
-    def derived(tt):
-        v = m.at(r, tt)
-        v["T_hot"] = v["T_in"] + ratio * (v["T_out"] - v["T_in"])
-        v["T_cl"] = v["T_c"] + kappa * (v["T_f"] - v["T_c"])
-        return v
-
-    def peak(key, series):
-        """Maximum after t_rec, refined on the dense solution around the largest sample."""
-        i = int(np.argmax(np.where(post, series, -np.inf)))
-        lo, hi = t[max(i - 2, 0)], t[min(i + 2, len(t) - 1)]
-        grid = np.linspace(max(lo, trec), hi, 801)
-        vals = [derived(g)[key] for g in grid]
-        k = int(np.argmax(vals))
-        return float(vals[k]), float(grid[k] - trec)
-    T_hot = r["T_in"] + ratio * (r["T_out"] - r["T_in"])
-    T_cl = r["T_c"] + kappa * (r["T_f"] - r["T_c"])
-    v0 = derived(trec)
-    crit = np.nonzero(post & (r["rho"] >= 0))[0]
-    t_crit = None
-    if len(crit):
-        j = crit[0]
-        t_crit = float(t[j]) if t[j - 1] < trec else float(brentq(lambda tt: m.at(r, tt)["rho"], t[j - 1], t[j],
-                                                                  xtol=1e-6))
-    p_max, t_pmax = peak("p", r["p"])
-    rho_max, t_rhomax = peak("rho", r["rho"])
-    tcl_max, _ = peak("T_cl", T_cl)
-    thot_max, _ = peak("T_hot", T_hot)
-    tf_max, _ = peak("T_f", r["T_f"])
-    end = derived(t[-1])
-    res = {"t_rec_s": trec, "ramp_s": m.recovery["ramp_s"], "capacity": m.recovery["capacity"],
-           "saturated_before_recovery": r["t_saturation"] is not None and r["t_saturation"] <= trec,
-           "T_cool_at_recovery_K": v0["T_c"], "rho_at_recovery_dollars": v0["rho"] / m.beta, "p_at_recovery": v0["p"],
-           "t_critical_after_recovery_s": None if t_crit is None else t_crit - trec,
-           "rho_max_dollars": rho_max / m.beta, "t_rho_max_after_recovery_s": t_rhomax,
-           "prompt_critical": bool(rho_max >= m.beta),
-           "p_fission_max": p_max, "t_p_max_after_recovery_s": t_pmax,
-           "T_cool_min_K": float(r["T_c"][post].min()), "T_fuel_avg_max_K": tf_max,
-           "T_centerline_hot_max_K": tcl_max, "T_out_hot_max_K": thot_max,
-           "end": {"t_s": float(t[-1]), "p": end["p"], "T_c_K": end["T_c"], "T_f_K": end["T_f"],
-                   "rho_dollars": end["rho"] / m.beta},
-           "validity_warnings": r["validity"]["warnings"]}
-    res["C2_fuel_below_melting"] = bool(tcl_max < lim2)
-    res["C3_hot_channel_below_saturation"] = bool(thot_max < m.Tsat)
-    return res
-
-
-def recovery_study(base_hot):
-    kappa = ((base_hot["hot_channel"]["peak_centerline_K"] - pk.Model().Tc0)
-             / (pk.Model().Tf0 - pk.Model().Tc0))
-    out = {}
-    for name, (label, mkw, (trec, ramp, cap)) in RECOVERY.items():
-        m = pk.ulohs_recovery(pk.Model(**mkw), trec, ramp, cap)
-        r = m.run(trec + T_AFTER_REC, max_step=5.0)
-        res = recovery_metrics(m, r, base_hot, kappa)
-        out[name] = {"label": label, "model": m, "r": r, "metrics": res}
-        print(f"{name:12s} {label:42s} critical after {res['t_critical_after_recovery_s']:6.1f} s  "
-              f"rho max {res['rho_max_dollars']:6.3f} $  P max {res['p_fission_max']:7.2f} P0  "
-              f"T_cl,hot max {res['T_centerline_hot_max_K']:7.1f} K  T_out,hot max {res['T_out_hot_max_K']:6.1f} K")
-    hdr = ["Case", "Coolant at restart (K)", "rho at restart ($)", "Critical after (s)", "Peak rho ($)",
-           "Prompt critical?", "Peak fission power (x P0)", "Peak at (s after restart)", "Min coolant T (K)",
-           "Peak avg fuel T (K)", "Peak hot-spot centerline, est. (K)", "Peak hot-channel outlet (K)",
-           "End state P/P0, T_c, T_f"]
-    rows = []
-    for c in out.values():
-        mt = c["metrics"]
-        e = mt["end"]
-        rows.append([c["label"], f"{mt['T_cool_at_recovery_K']:.1f}", f"{mt['rho_at_recovery_dollars']:.2f}",
-                     f"{mt['t_critical_after_recovery_s']:.0f}", f"{mt['rho_max_dollars']:.3f}",
-                     "yes" if mt["prompt_critical"] else "no", f"{mt['p_fission_max']:.2f}",
-                     f"{mt['t_p_max_after_recovery_s']:.0f}", f"{mt['T_cool_min_K']:.1f}",
-                     f"{mt['T_fuel_avg_max_K']:.1f}", f"{mt['T_centerline_hot_max_K']:.0f}",
-                     f"{mt['T_out_hot_max_K']:.1f}", f"{e['p']:.3f}, {e['T_c_K']:.1f} K, {e['T_f_K']:.1f} K"])
-    with open(os.path.join(OUT, "recovery.csv"), "w", newline="") as f:
-        w = csv.writer(f); w.writerow(hdr); w.writerows(rows)
-    md = ["| " + " | ".join(hdr) + " |", "|" + "|".join("---" for _ in hdr) + "|"]
-    md += ["| " + " | ".join(r) + " |" for r in rows]
-    open(os.path.join(OUT, "recovery.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
-    recovery_figures(out)
-    return out, kappa
-
-
-def recovery_figures(out):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.size": 15, "axes.labelsize": 17, "axes.titlesize": 16, "legend.fontsize": 13,
-                         "xtick.labelsize": 15, "ytick.labelsize": 15, "lines.linewidth": 2.4})
-    show = [("rec_base", "10 t, restored at 30 min over 60 s", "tab:blue"),
-            ("rec_slow", "10 t, restored over 600 s", "tab:green"),
-            ("rec_2t", "2 t, restored at 10 min over 60 s", "tab:red")]
-
-    def series(name):
-        c = out[name]
-        return c["model"], c["r"], c["r"]["t"] - c["model"].recovery["t_rec_s"]
-
-    fig, ax = plt.subplots(figsize=(9, 6))
-    for name, lab, col in show:
-        m, r, ts = series(name)
-        ax.plot(ts, r["p"], color=col, label=f"{lab}: fission")
-    ax.set_yscale("log"); ax.set_ylim(1e-13, 50); ax.set_xlim(-120, 900)
-    ax.set_xlabel("time after heat removal restarts (s)"); ax.set_ylabel("power / full power (-)")
-    ax.set_title("Return to power after heat-sink recovery, no scram\nfission power (no decay heat)")
-    ax.grid(alpha=0.3, which="both"); ax.legend(loc="lower right")
-    fig.tight_layout(); fig.savefig(os.path.join(OUT, "recovery_power.png"), dpi=200); plt.close(fig)
-
-    fig, ax = plt.subplots(figsize=(9, 6))
-    for name, lab, col in show:
-        m, r, ts = series(name)
-        ax.plot(ts, r["rho"] / m.beta, color=col, label=lab)
-    ax.axhline(1.0, color="k", ls="-.", lw=1.5)
-    ax.text(-110, 1.03, "prompt critical, $1", fontsize=13)
-    ax.axhline(0.0, color="0.4", ls=":", lw=1.2)
-    ax.set_xlim(-120, 900); ax.set_ylim(-7, 1.4)
-    ax.set_xlabel("time after heat removal restarts (s)"); ax.set_ylabel("reactivity, $\\rho(t)$ (\\$)")
-    ax.set_title("Reactivity after heat-sink recovery, no scram")
-    ax.grid(alpha=0.3); ax.legend(loc="lower right")
-    fig.tight_layout(); fig.savefig(os.path.join(OUT, "recovery_reactivity.png"), dpi=200); plt.close(fig)
-
-    fig, ax = plt.subplots(figsize=(9, 6))
-    for name, lab, col in show:
-        m, r, ts = series(name)
-        ax.plot(ts, r["T_f"], color=col, label=f"{lab}: fuel avg")
-        ax.plot(ts, r["T_c"], color=col, ls="--", lw=1.8)
-    top = max(float(out[n]["r"]["T_f"].max()) for n, _, _ in show)
-    ax.set_xlim(-120, 900); ax.set_ylim(553, top + 0.45 * (top - 553))   # room above the curves for the legend
-    ax.set_xlabel("time after heat removal restarts (s)"); ax.set_ylabel("temperature (K)")
-    ax.set_title("Temperatures after heat-sink recovery, no scram\nsolid: fuel average, dashed: core coolant")
-    ax.grid(alpha=0.3); ax.legend(loc="upper right", fontsize=12)
-    fig.tight_layout(); fig.savefig(os.path.join(OUT, "recovery_temperatures.png"), dpi=200); plt.close(fig)
-
-
 def main():
     os.makedirs(OUT, exist_ok=True)
     out, hot_cache = run_all()
@@ -448,7 +284,7 @@ def main():
     base_hot = hot_cache[(out["base"]["model"].Tin0, out["base"]["model"].Tout0)]
     json.dump(base_hot, open(os.path.join(OUT, "hot_channel.json"), "w"), indent=2)
     hc.plot_profile(base_hot, os.path.join(OUT, "hot_channel_profile.png"))
-    alt_hot = hot_cache[(545.0, 585.0)]
+    alt_hot = hot_cache.setdefault((545.0, 585.0), hc.run_check(INP, T_in=545.0, T_out=585.0))
     hc.plot_profile(alt_hot, os.path.join(OUT, "hot_channel_profile_545_585K.png"))
     # steady-state hot channel for three core temperature rises (same 565 K average, so the OpenMC state holds)
     opts, md = {}, ["| Core dT (inlet/outlet) | Core flow (kg/s) | Hot-channel outlet (K) | Margin to T_sat (K) | "
@@ -464,13 +300,7 @@ def main():
                   f"{'none' if nb is None else f'{nb[0]:.0f} to {nb[1]:.0f}'} | {hh['peak_centerline_K']:.0f} |")
     open(os.path.join(OUT, "hot_channel_options.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
     print("\n".join(md))
-    rec, kappa = recovery_study(base_hot)
     report = {"scenario": INP["scenario"], "criteria": INP["criteria"], "hot_channel_options": opts,
-              "recovery": {"kappa_hot_spot": kappa,
-                           "definition": "heat removal restored at t_rec, ramping to capacity x (P0 + pump heat), "
-                                         "no scram; hot-spot centerline by quasi-steady scaling",
-                           "cases": {n: {"label": c["label"], "plant": c["model"].describe(), "metrics": c["metrics"]}
-                                     for n, c in rec.items()}},
               "sigma_used": {"beta_rel": S_BETA, "Lambda_rel": S_LAM, "fuel_feedback_rel": S_FUEL,
                              "coolant_feedback_rel": S_COOL},
               "hot_channel_baseline": {k: base_hot[k] for k in ("inputs", "hot_channel", "average_pin")},

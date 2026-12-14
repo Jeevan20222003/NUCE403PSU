@@ -1,9 +1,9 @@
 [
   {
     "check": "1a. end state: fuel, core coolant and loop at one temperature (spread, K)",
-    "value": 2.2458834791905247e-09,
+    "value": 0.0,
     "reference": 0.0,
-    "error": 2.2458834791905247e-09,
+    "error": 0.0,
     "tolerance": 0.01,
     "kind": "abs",
     "pass": true,
@@ -11,9 +11,9 @@
   },
   {
     "check": "1b. end temperature from a hand energy balance (K)",
-    "value": 574.9114512374944,
-    "reference": 574.9114898708831,
-    "error": -3.8633388726339035e-05,
+    "value": 574.9114511352682,
+    "reference": 574.9114897686744,
+    "error": -3.8633406234112044e-05,
     "tolerance": 0.05,
     "kind": "abs",
     "pass": true,
@@ -21,9 +21,9 @@
   },
   {
     "check": "2. time to saturation at constant power, no feedback (s)",
-    "value": 145.86021848064536,
+    "value": 145.86021848183717,
     "reference": 144.72008379584838,
-    "error": 0.007878206361497999,
+    "error": 0.00787820636973326,
     "tolerance": 0.03,
     "kind": "rel",
     "pass": true,
@@ -31,9 +31,9 @@
   },
   {
     "check": "3. energy balance over the whole baseline transient (rel.)",
-    "value": 672591355.5513127,
-    "reference": 672591355.5513865,
-    "error": -1.0971082161982372e-13,
+    "value": 672591349.8190417,
+    "reference": 672591349.8189547,
+    "error": 1.2938433031512334e-13,
     "tolerance": 1e-05,
     "kind": "rel",
     "pass": true,
@@ -101,9 +101,9 @@
   },
   {
     "check": "8. d ln P/dt at 900 s vs inhour + prompt-jump term, rho = -0.52 $ (1/s)",
-    "value": -0.012236658134019862,
-    "reference": -0.012235695952250271,
-    "error": 7.863727354339238e-05,
+    "value": -0.012236694819907967,
+    "reference": -0.012235695951293696,
+    "error": 8.163561911372066e-05,
     "tolerance": 0.05,
     "kind": "rel",
     "pass": true,
@@ -111,9 +111,9 @@
   },
   {
     "check": "9. e-folding time of fission power, 0.01 -> 0.001 P0, vs 1/lambda_1 (s)",
-    "value": 75.36927898696462,
+    "value": 75.36927878280676,
     "reference": 74.98500299940012,
-    "error": 0.005124704570160079,
+    "error": 0.0051247018475109,
     "tolerance": 0.1,
     "kind": "rel",
     "pass": true,
@@ -121,9 +121,9 @@
   },
   {
     "check": "9. e-folding time of fission power, 0.001 -> 0.0001 P0, vs 1/lambda_1 (s)",
-    "value": 80.78044151184086,
+    "value": 80.78043939558337,
     "reference": 74.98500299940012,
-    "error": 0.0772879680019097,
+    "error": 0.0772879397794998,
     "tolerance": 0.1,
     "kind": "rel",
     "pass": true,
@@ -141,9 +141,9 @@
   },
   {
     "check": "11a. end temperature, rtol 1e-8 vs 1e-10 + 5 s step cap (K)",
-    "value": 574.9114512374944,
-    "reference": 574.9114512372006,
-    "error": 2.937667886726558e-10,
+    "value": 574.9114511352682,
+    "reference": 574.9114511352681,
+    "error": 1.1368683772161603e-13,
     "tolerance": 0.001,
     "kind": "abs",
     "pass": true,
@@ -151,9 +151,9 @@
   },
   {
     "check": "11b. fission power at 60 s from the dense solution, rtol 1e-8 vs 1e-10 (rel.)",
-    "value": 0.17452539264121125,
-    "reference": 0.1745253926663243,
-    "error": -1.4389339078013398e-10,
+    "value": 0.1745253926382391,
+    "reference": 0.17452539266453468,
+    "error": -1.5066905981778734e-10,
     "tolerance": 1e-06,
     "kind": "rel",
     "pass": true,
@@ -198,55 +198,5 @@
     "kind": "abs",
     "pass": true,
     "detail": "(difference = statistical noise in single 2-cm nodes; raw is the conservative value)"
-  },
-  {
-    "check": "14. recovery: time to criticality vs cooling to T* (s)",
-    "value": 11.325041864948162,
-    "reference": 9.990033853806324,
-    "error": 0.13363398269498192,
-    "tolerance": 0.15,
-    "kind": "rel",
-    "pass": true,
-    "detail": "(T* = 571.32 K zero-power critical; coolant 574.9 K at restart; nodes not uniform -> 15%)"
-  },
-  {
-    "check": "15a. recovery: fission power 1 h after restart (P/P0)",
-    "value": 1.0000000000000338,
-    "reference": 1.0,
-    "error": 3.375077994860476e-14,
-    "tolerance": 0.01,
-    "kind": "abs",
-    "pass": true,
-    "detail": ""
-  },
-  {
-    "check": "15b. recovery: core coolant 1 h after restart (K)",
-    "value": 565.0000000000268,
-    "reference": 565.0,
-    "error": 2.6830093702301383e-11,
-    "tolerance": 0.5,
-    "kind": "abs",
-    "pass": true,
-    "detail": ""
-  },
-  {
-    "check": "15c. recovery: average fuel 1 h after restart (K)",
-    "value": 900.0000000000355,
-    "reference": 900.0,
-    "error": 3.54702933691442e-11,
-    "tolerance": 0.5,
-    "kind": "abs",
-    "pass": true,
-    "detail": ""
-  },
-  {
-    "check": "16. recovery: energy balance through the restart (J)",
-    "value": 0.0017312215146828129,
-    "reference": 0.0014441185479603697,
-    "error": 0.0002871029667224432,
-    "tolerance": 720000.0000000001,
-    "kind": "abs",
-    "pass": true,
-    "detail": "(tol 1e-5 of the heat removed in 1 h)"
   }
 ]

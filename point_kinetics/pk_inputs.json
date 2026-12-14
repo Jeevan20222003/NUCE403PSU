@@ -28,11 +28,7 @@
       0.84949,
       2.853
     ],
-    "lambda_source": "U-235 delayed-neutron decay constants, ENDF/B-VIII.0 (U-238 values differ by <7%)",
-    "source_n_per_s": 38000.0,
-    "source_note": "intrinsic source of fresh fuel: U-238 spontaneous fission, 0.0136 n/s/g x 2.79 t U-238 = 3.8e4 n/s; (alpha,n) on oxygen adds about the same order. No startup source assumed. Only sets the deep-subcritical power floor (~1e-12 P0 at -$10)",
-    "nu_bar": 2.43,
-    "energy_per_fission_MeV": 200.0
+    "lambda_source": "U-235 delayed-neutron decay constants, ENDF/B-VIII.0 (U-238 values differ by <7%)"
   },
   "feedback": {
     "source": "100,000 particles x 300 batches, one temperature changed at a time, HFP 900 K two-bank critical state (openmc-work/hfp900)",
@@ -140,9 +136,7 @@
       20000.0
     ],
     "primary_inventory_note": "10 t baseline; 2-20 t studied as a sensitivity",
-    "T_in_out_note": "555/575 K (20 K core rise) chosen 2026-12-11 after the hot-channel check: with 545/585 K the hottest subchannel outlet was 623.6 K, above T_sat; 555/575 K gives 599.0 K. Both keep the 565 K core-average coolant temperature of the OpenMC HFP state",
-    "pump_heat_W": 0.0,
-    "pump_heat_note": "primary-pump heat added to the coolant; 0 in the baseline. Estimate for this loop: Delta-p 0.15-0.3 MPa x 0.26 m3/s / efficiency 0.8 = about 50-100 kW (0.25-0.5% of P0), studied as a sensitivity"
+    "T_in_out_note": "555/575 K (20 K core rise) chosen 2026-12-11 after the hot-channel check: with 545/585 K the hottest subchannel outlet was 623.6 K, above T_sat; 555/575 K gives 599.0 K. Both keep the 565 K core-average coolant temperature of the OpenMC HFP state"
   },
   "scenario": {
     "name": "Unprotected loss of heat sink (ULOHS)",

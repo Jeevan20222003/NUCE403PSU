@@ -15,9 +15,6 @@ solutions. Prints PASS/FAIL per check and writes results/sanity_checks.json.
 11. solver tolerance convergence (rtol 1e-8 vs 1e-10 with a 5 s step cap)
 12. hot-channel axial (30/60/120 nodes) and radial (21/81 rings) discretization
 13. sensitivity of the peak centerline to statistical noise in the axial shape (3-node smoothing)
-14. heat-sink recovery: time to criticality from the cooling rate and the zero-power critical temperature
-15. heat-sink recovery: the core settles back at the original operating point (the only critical state at P0)
-16. heat-sink recovery: energy conservation through the restart of heat removal
 """
 import json
 import os
@@ -211,28 +208,6 @@ peak_sm = max(n["T_centerline"] for n in ch_sm["nodes"])
 peak_raw = max(n["T_centerline"] for n in ref60["nodes"])
 check("13. peak centerline, raw vs smoothed axial shape (K)", peak_raw, peak_sm, 40.0,
       detail="(difference = statistical noise in single 2-cm nodes; raw is the conservative value)")
-
-# 14-16. heat-sink recovery at 30 min, restored instantly to full-power heat removal (10 t)
-mr = pk.ulohs_recovery(pk.Model(), 1800.0, 0.0)
-rr = mr.run(1800.0 + 3600.0, max_step=5.0)
-v = mr.at(rr, 1800.0)
-# zero-power critical temperature: fuel and coolant at the same T with zero total reactivity
-T_star = brentq(lambda T: (mr.rho_fuel(T) - mr.rho_fuel(mr.Tf0) + mr.rho_cool(T) - mr.rho_cool(mr.Tc0)), 555.0, 600.0)
-# cooling to T_star: all water and fuel lose their enthalpy above T_star at the restored full-power removal rate
-E_cool = (mr.Mf * dH_f(T_star, v["T_f"]) + mr.Mcc * dH_w(T_star, v["T_c"]) + mr.ML * dH_w(T_star, v["T_in"]))
-t_hand = E_cool / mr.Q_sink0
-crit = np.nonzero((rr["t"] >= 1800.0) & (rr["rho"] >= 0))[0]
-t_crit = brentq(lambda tt: mr.at(rr, tt)["rho"], rr["t"][crit[0] - 1], rr["t"][crit[0]]) - 1800.0
-check("14. recovery: time to criticality vs cooling to T* (s)", t_crit, t_hand, 0.15, "rel",
-      f"(T* = {T_star:.2f} K zero-power critical; coolant {v['T_c']:.1f} K at restart; nodes not uniform -> 15%)")
-end = mr.at(rr, rr["t"][-1])
-check("15a. recovery: fission power 1 h after restart (P/P0)", end["p"], 1.0, 0.01)
-check("15b. recovery: core coolant 1 h after restart (K)", end["T_c"], mr.Tc0, 0.5)
-check("15c. recovery: average fuel 1 h after restart (K)", end["T_f"], mr.Tf0, 0.5)
-stored = (mr.Mf * dH_f(rr["T_f"][0], rr["T_f"][-1]) + mr.Mcc * dH_w(rr["T_c"][0], rr["T_c"][-1])
-          + mr.ML * dH_w(rr["T_in"][0], rr["T_in"][-1]))
-check("16. recovery: energy balance through the restart (J)", rr["e_net_s"][-1] * mr.P0, stored,
-      1e-5 * abs(mr.Q_sink0 * 3600.0), detail="(tol 1e-5 of the heat removed in 1 h)")
 
 os.makedirs(os.path.join(pk.HERE, "results"), exist_ok=True)
 json.dump(checks, open(os.path.join(pk.HERE, "results", "sanity_checks.json"), "w"), indent=2)

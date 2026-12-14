@@ -111,9 +111,6 @@ add("worth per density", f"worth {fb['cool_g1_pcm_per_gcc'] / 1000:.0f} pcm at t
 add("ratio 6.2", f"{abs(fb['alpha_cool_linear_pcm_per_K']) / 14.99:.1f} times larger")
 add("dollar in K", f"about {1e5 * sum(kin['beta_i']) / abs(fb['alpha_cool_linear_pcm_per_K']):.1f} K of coolant")
 # 5.4
-add("source", f"S_n = {kin['source_n_per_s'] / 1e4:.1f} × 10^4 n/s")
-add("energy per fission", f"E_f = {kin['energy_per_fission_MeV']:.0f} MeV per fission")
-add("nu", f"ν = {kin['nu_bar']} neutrons per fission")
 add("M_f", f"M_f = {bp['M_fuel_kg']:,.0f} kg")
 add("M_c", f"M_c = {bp['M_core_coolant_kg']:.0f} kg")
 add("M_L", f"M_L = {bp['M_loop_kg']:,.0f} kg")
@@ -154,7 +151,7 @@ v600 = m.at(r, 600.0)
 settled = max(abs(v600[k] - bm["T_primary_end_K"]) for k in ("T_f", "T_c", "T_in")) < 0.1
 add("end state", f"settle at a common {bm['T_primary_end_K']:.1f} K within about 10 min" if settled else "CHECK")
 add("end margin", f"{bm['margin_to_T_sat_end_K']:.0f} K below saturation. The 10 t")
-E_fis = bm["net_heat_to_primary_after_t0_full_power_s"] * bp["P0_MW"]            # MJ (no pump heat in the baseline)
+E_fis = bm["net_heat_to_primary_after_t0_full_power_s"] * bp["P0_MW"]            # MJ
 from scipy.integrate import quad  # noqa: E402
 E_fuel = bp["M_fuel_kg"] * quad(pk.cp_uo2, bm["T_primary_end_K"], bp["T_f0_K"])[0] / 1e6
 add("fuel stored heat", f"absorbed the {E_fuel:.0f} MJ stored in the fuel")
@@ -175,7 +172,7 @@ add("hot margin", f"{hc['margin_to_T_sat_K']:.1f} K below saturation")
 add("centerline", f"peaks at {hc['peak_centerline_K']:.0f} K at z = −{abs(hc['peak_centerline_z_cm']):.0f} cm")
 add("margin to melting", f"Pass ({inp['criteria'][1]['limit_K'] - hc['peak_centerline_K']:.0f} K margin)")
 add("nucleate boiling", f"between z = −{abs(hc['nucleate_boiling_z_cm'][0]):.0f} and +{hc['nucleate_boiling_z_cm'][1]:.0f} cm")
-add("fresh gap", f"would give {an['cases']['fuel654']['plant']['T_f0_K']:.0f} K")
+add("fresh gap", f"would give {json.load(open(os.path.join(HERE, 'results', 'hot_channel.json')))['best_estimate']['fuel_avg_K_volume_weighted']:.0f} K")
 opt40 = an["hot_channel_options"]["40 K (545/585 K, first choice)"]["hot_channel"]["T_outlet_K"]
 add("545/585 option", f"at {opt40:.0f} K, above saturation")
 axial = np.array(hcin["core_axial_shape"])
@@ -186,13 +183,10 @@ add("base end", f"| Baseline, 10 t of primary water | {tend('base'):.1f} |")
 add("2 t", f"| 2 t | {tend('inv2'):.1f} |")
 add("5 t", f"| 5 t | {tend('inv5'):.1f} |")
 add("20 t", f"| 20 t | {tend('inv20'):.1f} |")
-add("pump heat", f"after {tsat_h('pump50'):.1f} h / {tsat_h('pump100'):.1f} h |")
-add("pump heat text", f"after {tsat_h('pump100'):.0f} to {tsat_h('pump50'):.0f} h")
-add("ramp 30 s", f"instantly | {tend('ramp30'):.1f} |")
 add("linear", f"Eq. (9) | {tend('linear'):.1f} |")
 d1s = max(abs(tend(cs) - tend("base")) for cs in ("beta_p", "beta_m", "lam_p", "lam_m", "fuel_p", "fuel_m", "cool_p", "cool_m"))
 add("±1σ", f"within {d1s:.2f} K of the baseline")
-mins = [an["cases"][c]["metrics"]["margin_to_T_sat_min_K"] for c in an["cases"] if not c.startswith(("pump", "dT40"))]
+mins = [an["cases"][c]["metrics"]["margin_to_T_sat_min_K"] for c in an["cases"]]
 add("smallest margin", f"smallest margin, {min(mins):.1f} K, in the hot channel")
 add("2 t hotter", f"end state is {tend('inv2') - tend('base'):.0f} K hotter but still "
     f"{an['cases']['inv2']['metrics']['margin_to_T_sat_end_K']:.0f} K below saturation")

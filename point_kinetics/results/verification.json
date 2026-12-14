@@ -57,14 +57,14 @@
   },
   {
     "check": "steady state, 1 h: max |P/P0 - 1|",
-    "error": 4.554134847012392e-12,
+    "error": 1.7763568394002505e-15,
     "tolerance": 1e-06,
     "pass": true,
     "detail": ""
   },
   {
     "check": "steady state, 1 h: max temperature drift",
-    "error": 6.024265530868433e-10,
+    "error": 3.410605131648481e-13,
     "tolerance": 1e-05,
     "pass": true,
     "detail": "K"
@@ -120,24 +120,10 @@
   },
   {
     "check": "energy balance, ULOHS 2 t, 600 s (rel.)",
-    "error": 7.818717303227832e-14,
+    "error": 7.477846794578156e-14,
     "tolerance": 1e-05,
     "pass": true,
     "detail": "(0.140 GJ stored)"
-  },
-  {
-    "check": "energy balance with 100 kW pump heat, ULOHS 2 t, 600 s (rel.)",
-    "error": 1.0785102987706962e-14,
-    "tolerance": 1e-05,
-    "pass": true,
-    "detail": ""
-  },
-  {
-    "check": "steady state with 100 kW pump heat, 1 h: max temperature drift",
-    "error": 6.024265530868433e-10,
-    "tolerance": 1e-05,
-    "pass": true,
-    "detail": "K"
   },
   {
     "check": "IAPWS 2008 viscosity, 298.15 K, 998 kg/m3",
@@ -201,12 +187,5 @@
     "tolerance": 0.001,
     "pass": true,
     "detail": ""
-  },
-  {
-    "check": "source equilibrium at -2 $ vs -Lambda q_s / rho (rel.)",
-    "error": 1.0127870031517716e-07,
-    "tolerance": 0.001,
-    "pass": true,
-    "detail": "(P/P0 1.738e-12 for a 3.8e+04 n/s source)"
   }
 ]
